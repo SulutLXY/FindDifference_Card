@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "scaffold",
+  "bundleName": "CatHomeSources",
+  "designSize": {
+    "width": 750,
+    "height": 1630
+  },
+  "pages": {
+    "home": "prefabs/pages/CatHomeScreen",
+    "travelPrepare": "prefabs/pages/TravelPrepareScreen"
+  },
+  "modals": {
+    "catSelect": "prefabs/modals/CatSelectModal",
+    "travelReward": "prefabs/modals/TravelRewardModal"
+  },
+  "items": {
+    "cat": "prefabs/items/CatCardItem",
+    "destination": "prefabs/items/DestinationCardItem",
+    "reward": "prefabs/items/RewardItem",
+    "postcard": "prefabs/items/PostcardItem"
+  }
+}

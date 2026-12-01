@@ -189,6 +189,8 @@ export interface LevelProgress {
 
 /** 存档（v3）：通关集合 + 积分。积分 = 已通关关卡数，每通关一关 +1。 */
 export interface SaveData {
+    /** 宠物页选中的猫咪卡片；不涉及养成货币或解锁资格。 */
+    catHomeSelection?: string;
     feed?: import('./Feed').FeedProgress;
     dailySignIn?: import('./DailySignIn').DailySignInProgress;
     /** 上次成功启动时的章节顺序快照，仅用于保留调整前已开放资格。 */

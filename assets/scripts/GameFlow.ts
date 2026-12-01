@@ -65,6 +65,7 @@ import { CollectScreen } from './ui/CollectScreen';
 import { GameScreen } from './ui/GameScreen';
 import { LevelSelectScreen } from './ui/LevelSelectScreen';
 import { LobbyScreen } from './ui/LobbyScreen';
+import { CatHomeScreen } from './cat-home/CatHomeScreen';
 import { RankScreen } from './ui/RankScreen';
 import { ResultModal } from './ui/ResultModal';
 import { SettingsModal } from './ui/SettingsModal';
@@ -141,6 +142,9 @@ export class GameFlow extends Component {
 
     @property({ type: CollectScreen, tooltip: '收藏页：从远程 LobbySources/SecondaryUI 创建，无需拖拽绑定' })
     public collect: CollectScreen | null = null;
+    private _catHome: CatHomeScreen | null = null;
+    private _catHomePending: Promise<CatHomeScreen> | null = null;
+    private _catHomePrefab: Prefab | null = null;
 
     @property({ type: ResultModal, tooltip: '结算弹窗：首次进关从 MainGameSources 动态创建，无需拖拽绑定' })
     public resultModal: ResultModal | null = null;
@@ -859,6 +863,79 @@ export class GameFlow extends Component {
         return this._openSecondaryPage('collect');
     }
 
+    /** 仅在玩家点击主页入口时加载宠物远程包，不增加启动下载。 */
+    public async showCatHome(): Promise<void> {
+        if (!this.isValid || this.feed?.isPreview || !this.lobby?.node.activeInHierarchy
+            || this._rewardPending || this._returnAdPending || this.platform.interstitialBusy) return;
+        this._prioritizeAssetDownloads(['CatHomeSources']);
+        this._cancelSecondaryNavigation();
+        const version = this._secondaryNavigationVersion;
+        const active = () => this.isValid && !this._secondaryDisposed && version === this._secondaryNavigationVersion;
+        if (!this._catHome?.isValid && this._loadingNode) {
+            this._secondaryPageLoading = true;
+            this._setLoadingProgress(0);
+            this._loadingNode.active = true;
+            this._loadingNode.setSiblingIndex(this._loadingNode.parent!.children.length - 1);
+        }
+        try {
+            const page = await this._ensureCatHome();
+            if (!active()) return;
+            this._setLoadingProgress(1);
+            this._switchTo(page);
+        } catch (error) {
+            if (!active()) return;
+            this._cancelSecondaryNavigation();
+            console.warn('[CatHome] 宠物页加载失败', error);
+            this.toast('宠物页面加载失败，请重试');
+        }
+    }
+
+    private _ensureCatHome(): Promise<CatHomeScreen> {
+        if (this._catHome?.isValid) return Promise.resolve(this._catHome);
+        if (this._catHomePending) return this._catHomePending;
+        this._catHomePending = (async () => {
+            const retained: { prefab: Prefab | null } = { prefab: null };
+            let created: Node | null = null;
+            try {
+                const prefab = await this._contentBundles.use('CatHomeSources', bundle => new Promise<Prefab>((resolve, reject) => {
+                    bundle.load('prefabs/pages/CatHomeScreen', Prefab, (error, loaded) => {
+                        if (error || !loaded) { reject(error ?? new Error('宠物页预制体不存在')); return; }
+                        if (!this.isValid || this._secondaryDisposed) { reject(new Error('游戏流程已销毁')); return; }
+                        loaded.addRef(); retained.prefab = loaded; resolve(loaded);
+                    });
+                }));
+                if (!this.isValid || this._secondaryDisposed) throw new Error('游戏流程已销毁');
+                const screens = this.node.parent?.getChildByName('Screens');
+                if (!screens) throw new Error('界面容器不存在');
+                created = instantiate(prefab);
+                created.active = false;
+                created.name = 'CatHome';
+                const page = created.getComponent(CatHomeScreen) ?? created.addComponent(CatHomeScreen);
+                created.parent = screens;
+                this._catHomePrefab?.decRef();
+                this._catHomePrefab = prefab;
+                this._catHome = page;
+                return page;
+            } catch (error) {
+                created?.destroy();
+                retained.prefab?.decRef();
+                throw error;
+            }
+        })().finally(() => { this._catHomePending = null; });
+        return this._catHomePending;
+    }
+
+    /** 调用方持有返回预制体的一次引用，关闭/销毁模块时归还。 */
+    public loadCatHomePrefab(path: string): Promise<Prefab> {
+        return this._contentBundles.use('CatHomeSources', bundle => new Promise<Prefab>((resolve, reject) => {
+            bundle.load(path, Prefab, (error, prefab) => {
+                if (error || !prefab) { reject(error ?? new Error('宠物资源不存在')); return; }
+                if (!this.isValid || this._secondaryDisposed) { reject(new Error('游戏流程已销毁')); return; }
+                prefab.addRef(); resolve(prefab);
+            });
+        }));
+    }
+
     /** 城市列表页。 */
     public showCitySelect(topicKey?: string): void | Promise<void> {
         this._prioritizeAssetDownloads(['LobbySources', 'chapter-covers']);
@@ -1428,7 +1505,7 @@ export class GameFlow extends Component {
         }, text, '');
     }
 
-    private _switchTo(screen: LobbyScreen | CitySelectScreen | LevelSelectScreen | GameScreen | RankScreen | CollectScreen | null): void {
+    private _switchTo(screen: LobbyScreen | CitySelectScreen | LevelSelectScreen | GameScreen | RankScreen | CollectScreen | CatHomeScreen | null): void {
         this._menuTutorial?.onPageChanged();
         this._cancelSecondaryNavigation();
         this._tutorial?.dismiss();
@@ -1450,7 +1527,7 @@ export class GameFlow extends Component {
         if (screen !== this.game) this._releaseChapterComboClips();
         // 任何界面切换都先关闭结算弹窗，避免弹窗残留在新界面上层
         this.resultModal?.close();
-        for (const item of [this.lobby, this.citySelect, this.levelSelect, this.game, this.rank, this.collect]) {
+        for (const item of [this.lobby, this.citySelect, this.levelSelect, this.game, this.rank, this.collect, this._catHome]) {
             if (item && item !== screen) item.close();
         }
         if (screen) {
@@ -1648,6 +1725,10 @@ export class GameFlow extends Component {
     private _disposeSecondaryPages(): void {
         this._secondaryDisposed = true;
         this._cancelSecondaryNavigation();
+        if (this._catHome?.isValid) { this._catHome.close(); this._catHome.node.destroy(); }
+        this._catHome = null;
+        this._catHomePrefab?.decRef();
+        this._catHomePrefab = null;
         for (const page of [this.rank, this.collect]) {
             if (page?.isValid) { page.close(); page.node.destroy(); }
         }

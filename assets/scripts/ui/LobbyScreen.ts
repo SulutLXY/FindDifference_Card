@@ -40,6 +40,9 @@ export class LobbyScreen extends UIScreen {
     @property({ type: Node, tooltip: '收藏按钮（命名 BtnCollect）' })
     public btnCollect: Node | null = null;
 
+    @property({ type: Node, tooltip: '宠物小窝入口（命名 BtnCat）' })
+    public btnCat: Node | null = null;
+
     @property({ type: Node, tooltip: '复用主页设计的七日签到入口；未绑定时查找 SevenDay，不生成额外按钮' })
     public btnDailySignIn: Node | null = null;
 
@@ -83,6 +86,7 @@ export class LobbyScreen extends UIScreen {
         this.wireButton(this.btnRank, 'BtnRank', () => this.flow.showRank());
         // 场景按钮名为 Btncollect（小写 c），命名查找与实际节点保持一致
         this.wireButton(this.btnCollect, 'Btncollect', () => this.flow.showCollect());
+        this.wireButton(this.btnCat, 'BtnCat', () => { void this.flow.showCatHome(); });
         void this._attachDailyEntry();
     }
 

@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "7932ab3b-1aa4-4490-9d43-799314e8832c",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "CatHomeSources",
+    "priority": 7,
+    "bundleConfigID": "CatHomeSourcesRemote"
+  }
+}

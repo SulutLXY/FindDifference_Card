@@ -42,6 +42,15 @@ export class SaveService {
         return this._data;
     }
 
+    public selectHomeCat(id: string): boolean {
+        if (!id || id.length > 80) return false;
+        const previous = this._data;
+        this._data = { ...previous, catHomeSelection: id };
+        if (this._persist()) return true;
+        this._data = previous;
+        return false;
+    }
+
     public updateFeedState(state: NonNullable<SaveData['feed']>): boolean {
         const previous = this._data;
         this._data = { ...previous, feed: { ...state, visited: [...state.visited], offered: [...state.offered], uploaded: [...state.uploaded],
