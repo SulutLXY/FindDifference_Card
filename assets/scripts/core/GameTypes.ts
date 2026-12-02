@@ -191,6 +191,7 @@ export interface LevelProgress {
 export interface SaveData {
     /** 宠物页选中的猫咪卡片；不涉及养成货币或解锁资格。 */
     catHomeSelection?: string;
+    catHomeTravel?: { catId: string; startedAt: number; endAt: number };
     feed?: import('./Feed').FeedProgress;
     dailySignIn?: import('./DailySignIn').DailySignInProgress;
     /** 上次成功启动时的章节顺序快照，仅用于保留调整前已开放资格。 */

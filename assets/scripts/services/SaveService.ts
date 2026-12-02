@@ -51,6 +51,33 @@ export class SaveService {
         return false;
     }
 
+    public startHomeTravel(durationSeconds: number, now = Date.now()): boolean {
+        if (this._data.catHomeTravel || !Number.isFinite(durationSeconds) || durationSeconds <= 0
+            || !Number.isSafeInteger(now) || now < 0) return false;
+        const previous = this._data;
+        this._data = { ...previous, catHomeTravel: { catId: previous.catHomeSelection ?? 'CatCard1',
+            startedAt: now, endAt: now + Math.ceil(durationSeconds) * 1000 } };
+        if (this._persist()) return true;
+        this._data = previous; return false;
+    }
+
+    public finishHomeTravelForPreview(now = Date.now()): boolean {
+        const trip = this._data.catHomeTravel;
+        if (!trip || trip.endAt <= now) return false;
+        const previous = this._data;
+        this._data = { ...previous, catHomeTravel: { ...trip, endAt: now } };
+        if (this._persist()) return true;
+        this._data = previous; return false;
+    }
+
+    public acknowledgeHomeTravel(now = Date.now()): boolean {
+        if (!this._data.catHomeTravel || this._data.catHomeTravel.endAt > now) return false;
+        const previous = this._data;
+        this._data = { ...previous, catHomeTravel: undefined };
+        if (this._persist()) return true;
+        this._data = previous; return false;
+    }
+
     public updateFeedState(state: NonNullable<SaveData['feed']>): boolean {
         const previous = this._data;
         this._data = { ...previous, feed: { ...state, visited: [...state.visited], offered: [...state.offered], uploaded: [...state.uploaded],

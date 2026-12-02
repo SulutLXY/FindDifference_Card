@@ -5,7 +5,8 @@ const compile = text => ts.transpileModule(text, {compilerOptions: {target: ts.S
 const tick = () => new Promise(setImmediate);
 class Vec3 {constructor(x=1,y=1,z=1) {Object.assign(this,{x,y,z});} clone() {return new Vec3(this.x,this.y,this.z);}}
 class Label {}
-class Sprite {}
+class Sprite {isValid = true; grayscale = false;}
+class Button {interactable = true;}
 class BlockInputEvents {}
 class Node {
     static EventType = {TOUCH_END:'end'};
@@ -15,6 +16,8 @@ class Node {
     get parent() {return this._parent;}
     getChildByName(name) {return this.children.find(child => child.name === name);}
     getComponent(type) {return this.components.get(type);}
+    getComponentInChildren(type) {return this.getComponent(type) || this.children.map(c=>c.getComponentInChildren(type)).find(Boolean);}
+    getComponentsInChildren(type) {return [...(this.getComponent(type)?[this.getComponent(type)]:[]),...this.children.flatMap(c=>c.getComponentsInChildren(type))];}
     addComponent(type) {const c = new type(); c.node = this; this.components.set(type, c); return c;}
     setSiblingIndex() {}
     on(type, action) {this.press = action;}
@@ -36,8 +39,11 @@ class UIScreen {
     onDestroy() {}
 }
 const exportsCat = {};
+const env = {PREVIEW:false};
+let now = Date.parse('2026-12-02T12:00:00+08:00');
+class TestDate extends Date {static now() {return now;}}
 vm.runInNewContext(compile(fs.readFileSync('assets/scripts/cat-home/CatHomeScreen.ts', 'utf8')), {exports: exportsCat,
-    require: name => name === 'cc' ? {Node, Label, Sprite, Vec3, instantiate,
+    Date:TestDate, require: name => name === 'cc/env' ? env : name === 'cc' ? {Node, Label, Sprite, Button, Vec3, instantiate,
         BlockInputEvents, Tween: {stopAllByTarget() {}}, tween: () => ({to() {return this;},start() {}}),
         _decorator: {ccclass: () => c => c, property: () => () => {}}} : {UIScreen}});
 const {CatHomeScreen} = exportsCat;
@@ -59,7 +65,9 @@ function instantiate(prefab) {
     if (file === catFile) instances++;
     const data = JSON.parse(fs.readFileSync(file,'utf8'));
     function make(id) {const entry = data[id], n = new Node(entry._name); n.active = entry._active;
-        for(const ref of entry._components){const c=data[ref.__id__];if(c.__type__==='cc.Label')n.addComponent(Label).string=c._string;}
+        for(const ref of entry._components){const c=data[ref.__id__];if(c.__type__==='cc.Label')n.addComponent(Label).string=c._string;
+            if(c.__type__==='cc.Sprite')n.addComponent(Sprite).grayscale=c._useGrayscale;
+            if(c.__type__==='cc.Button')n.addComponent(Button);}
         for (const child of entry._children) make(child.__id__).parent = n; return n;}
     return make(data[0].data.__id__);
 }
@@ -118,7 +126,7 @@ function fixture() {
     assert.equal(instances,3,'Only successful live loads instantiate pages');
     const storage = new Map(); let fail = false;
     const saveModule = {};
-    vm.runInNewContext(compile(fs.readFileSync('assets/scripts/services/SaveService.ts','utf8')), {exports:saveModule, console:{warn(){}},
+    vm.runInNewContext(compile(fs.readFileSync('assets/scripts/services/SaveService.ts','utf8')), {exports:saveModule, Date:TestDate, console:{warn(){}},
         require:()=>({sys:{localStorage:{getItem:k=>storage.get(k),setItem(k,v){if(fail)throw Error('disk');storage.set(k,v);}}}})});
     const ui = fixture(); ui.f.save = new saveModule.SaveService();
     const retainedViews = [];
@@ -140,13 +148,40 @@ function fixture() {
     deep(screen.node,'BtnPostcards').press();await tick();assert.equal(cats.active,true,'Album opens cat collection');
     deep(cats,'BtnClose').press();
     deep(screen.node,'Placeholder').press();await tick();const travel=screen._views.get('travel');
-    assert.equal(travel.active,true);assert.equal(deep(screen.node,'Room').active,false);
-    const travelSave=JSON.stringify(ui.f.save.data);deep(travel,'BtnStartTravel').press();
-    assert.equal(JSON.stringify(ui.f.save.data),travelSave,'Preview travel neither starts a timer nor grants rewards');
+    assert.equal(travel.active,true);assert.equal(deep(screen.node,'Room').active,true,'Travel is a modal over the room');
     deep(travel,'BtnBack').press();assert.equal(travel.active,false);assert.equal(deep(screen.node,'Room').active,true);
     deep(screen.node,'BtnPrepareTravel').press();await tick();assert.equal(travel.active,true);
+    const money=ui.f.save.data.energy, hints=ui.f.save.data.freeHints;
+    fail=true;deep(travel,'BtnStartTravel').press();fail=false;
+    assert.equal(ui.f.save.data.catHomeTravel,undefined,'Failed trip save leaves modal open');assert.equal(travel.active,true);
+    deep(travel,'BtnStartTravel').press();assert.equal(travel.active,false);
+    const trip=ui.f.save.data.catHomeTravel;assert.equal(trip.catId,'CatCard2');assert.ok(trip.endAt-now>=4*3600000 && trip.endAt-now<=8*3600000);
+    assert.equal(new saveModule.SaveService().data.catHomeTravel.endAt,trip.endAt,'Persist absolute end time for offline/restart');
+    assert.equal(ui.f.save.startHomeTravel(100),false,'No duplicate trips');
+    const prepare=deep(screen.node,'BtnPrepareTravel');assert.equal(prepare.getComponent(Button).interactable,false);
+    assert.ok(prepare.getComponentsInChildren(Sprite).every(sprite=>sprite.grayscale));
+    assert.equal(deep(prepare,'Label').getComponent(Label).string,'准备旅行','Main caption remains separate');
+    const timer=deep(prepare,'TravelCountdown');assert.match(timer.getComponent(Label).string,/旅行中 \d\d:\d\d:\d\d/);
+    assert.equal(deep(screen.node,'BtnCompleteTravel').active,false,'Release build hides debug completion');
+    deep(screen.node,'BtnCompleteTravel').press();assert.equal(ui.f.save.data.catHomeTravel.endAt,trip.endAt,'Release callback cannot skip trip');
+    now+=61000;screen.update(.3);assert.match(timer.getComponent(Label).string,/旅行中/);
+    env.PREVIEW=true;screen.update(.3);assert.equal(deep(screen.node,'BtnCompleteTravel').active,true);
+    fail=true;deep(screen.node,'BtnCompleteTravel').press();fail=false;assert.equal(ui.f.save.data.catHomeTravel.endAt,trip.endAt);
+    deep(screen.node,'BtnCompleteTravel').press();await tick();const reward=screen._views.get('reward');
+    assert.equal(reward.active,true,'Preview immediate completion opens result modal');
+    assert.equal(deep(reward,'RewardsRoot').active,false,'No placeholder rewards granted');
+    fail=true;deep(reward,'BtnClaim').press();fail=false;assert.equal(reward.active,true,'Failed acknowledgement remains retryable');
+    deep(reward,'BtnClaim').press();assert.equal(ui.f.save.data.catHomeTravel,undefined);
+    assert.equal(reward.active,false);assert.equal(prepare.getComponent(Button).interactable,true);assert.equal(timer.active,false);
+    assert.equal(ui.f.save.data.energy,money);assert.equal(ui.f.save.data.freeHints,hints,'Travel confirmation does not grant economy rewards');
+    assert.equal(ui.f.save.acknowledgeHomeTravel(),false,'Cannot acknowledge twice');
+    env.PREVIEW=false;await screen._open('travel');deep(travel,'BtnStartTravel').press();
+    now=ui.f.save.data.catHomeTravel.endAt+1;
+    screen.onClose();screen.onOpen();await tick();assert.equal(reward.active,true,'Return after offline completion opens result');
+    deep(reward,'button_close').press();assert.equal(ui.f.save.data.catHomeTravel,undefined);
+    assert.equal(ui.f.save.startHomeTravel(-1),false);
     screen.onClose();assert.equal(travel.active,false);assert.equal(deep(screen.node,'PageTitle').active,false,'Restore authored hidden nodes');
     screen.onDestroy();assert.ok(retainedViews.every(p=>p.refs===0),'Nested prefab references released');
     console.log('PASS cat home: actual BtnCat/BtnBack names, authored layout, lazy remote load, reuse, deduplication, failure/retry, stale navigation, destruction/ref cleanup and preview/ad guards');
-    console.log('PASS cat interactions: door/bottom travel, nested click propagation, album/select/confirm/close, locked cards, durable choice and failed save rollback, feed/pet feedback, no economy mutation, cleanup');
+    console.log('PASS cat interactions/travel: modal overlay, separate disabled countdown, persistent/offline completion, preview-only skip, result dismissal, failed writes/retry, no economic rewards, choice/feedback and cleanup');
 })().catch(error=>{console.error(error);process.exitCode=1;});
