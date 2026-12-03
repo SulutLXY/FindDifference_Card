@@ -1,0 +1,739 @@
+{
+  "chapter": "kai-xue-ri-ji",
+  "name": "开学日记",
+  "source": "D:\\CocosCreator\\关卡\\开学日记",
+  "sourceOrder": "01至30文件夹顺序",
+  "imageExport": {
+    "encoder": "Photoshop 13.0.0",
+    "quality": 8,
+    "qualityScale": 12,
+    "format": "JPEG",
+    "size": [
+      1024,
+      672
+    ],
+    "resize": "full-image-bicubic-no-crop"
+  },
+  "levels": [
+    {
+      "number": 1,
+      "id": "kai-xue-ri-ji/su-she-cha-qin",
+      "name": "宿舍查寝",
+      "folder": "su-she-cha-qin",
+      "sourceFolder": "1.宿舍查寝",
+      "sourceConfig": "宿舍查寝.json",
+      "configSha256": "86fc206b11ba206cd6d0820e15dc4caa7a0bcda8075459036e1696b29e20d7ce",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/su-she-cha-qin/scene-a.jpg",
+          "sha256": "e4886b666af5153eb398b57cbf26e7dafbbafa71de980eeef38f632af2418e0a",
+          "uuid": "0550575d-0653-5863-ae2c-ea6d2a9d60d7",
+          "sourceSha256": "d8702993cab684b099d9b3bedbf0896f715813ec247b69b8572c85677fa1ab45"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/su-she-cha-qin/scene-b.jpg",
+          "sha256": "96604ff3861c6a24358aad736f37d3b581eee77927d96ec254dce9aee7ee075a",
+          "uuid": "c220d0f6-2ec1-53f6-b416-2d6b6991faeb",
+          "sourceSha256": "9a56296f9f3d28d0df570b0656888265a18bdfaf5fae0030ab9073f0983fc2a9"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "kai-xue-ri-ji/tu-shu-guan-de-ju-xiang",
+      "name": "图书馆的巨响",
+      "folder": "tu-shu-guan-de-ju-xiang",
+      "sourceFolder": "2.图书馆的巨响",
+      "sourceConfig": "图书馆的巨响.json",
+      "configSha256": "7adb3241c48f8f9a7c3e417d6cbae82c0d1c9edc8f59d71d2454e6fbbbd18a6e",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/tu-shu-guan-de-ju-xiang/scene-a.jpg",
+          "sha256": "1e24bac3e45136177a595bb9c48221738969c6adb45ce49a106b735e129208a2",
+          "uuid": "860d0802-24be-52cd-b46d-b5e2c06a72a2",
+          "sourceSha256": "11701fd48487c7b3a2337ab81c73761eb5f9d0d9ecdb1e446ce5918bc332828e"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/tu-shu-guan-de-ju-xiang/scene-b.jpg",
+          "sha256": "153d7038bffa7a6f6a26c41de38c31b495778e53f9bc434524a8cef64e8b598d",
+          "uuid": "6837b382-ab55-56bb-96c6-69aad47d9a5f",
+          "sourceSha256": "28c2732c7ce7c441def2a2ed5220d711ca82c28ab6998cb05f5d156a7ed18f50"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "kai-xue-ri-ji/gao-shou-jing-shi-ta",
+      "name": "高手竟是她",
+      "folder": "gao-shou-jing-shi-ta",
+      "sourceFolder": "3.高手竟是她",
+      "sourceConfig": "高手竟是她.json",
+      "configSha256": "aa2d0c2db680824b1083e1a3b4682f747fac1684d5086abeaed118997791f7c1",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/gao-shou-jing-shi-ta/scene-a.jpg",
+          "sha256": "9c910fe345b3fedb16636a2cf1b3556eab1c0d53b993661e80d55209d06dfe98",
+          "uuid": "2c77ff3a-5fb2-5696-a976-ad19cee1ad05",
+          "sourceSha256": "34a9a5538eaaa8c87a46581dd06615fa09c4b37460004840d0f438a9dd181751"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/gao-shou-jing-shi-ta/scene-b.jpg",
+          "sha256": "3319232811de55fb9f90fe12f7e9adb3597c9cd36826ec08a97608d4d181da06",
+          "uuid": "8676d068-6c2b-50ae-9cb3-3b0a03038ab6",
+          "sourceSha256": "948a9398a982eb3e79d0ea7050c0064c3620fcc9a806c2c98f61b044b3d66284"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "id": "kai-xue-ri-ji/qi-mo-gan-zuo-ye",
+      "name": "期末赶作业",
+      "folder": "qi-mo-gan-zuo-ye",
+      "sourceFolder": "4.期末赶作业",
+      "sourceConfig": "期末赶作业.json",
+      "configSha256": "37e83c11010b661b178124c24b01317611840c892c11daa2892a4371f691cde2",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/qi-mo-gan-zuo-ye/scene-a.jpg",
+          "sha256": "6adc9482fa73e761e7eaea38555748c997a72d29ee607c4c03ff2c9688f9e889",
+          "uuid": "15d1f9b9-ddfc-5bee-8c93-88498345f51b",
+          "sourceSha256": "5a0dc35904d04f11547c5688d5bb5ebd0a91ee2f90c94df83bf45d85134bd01d"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/qi-mo-gan-zuo-ye/scene-b.jpg",
+          "sha256": "1dd6e2793cb294c0caea975fe3d5991b6a9a706ecd5e86b1f581d35aa26c1e49",
+          "uuid": "93727a1c-637a-5f6e-9214-40ce847c2de6",
+          "sourceSha256": "57219677eba2eff7a24e7c1c260e1cb0fc6b6c597e04266091902c10585c5673"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "id": "kai-xue-ri-ji/he-zhao-qiang-jing-tou",
+      "name": "合照抢镜头",
+      "folder": "he-zhao-qiang-jing-tou",
+      "sourceFolder": "5.合照抢镜头",
+      "sourceConfig": "合照抢镜头.json",
+      "configSha256": "07db502116a94cacac4f49cf57ab4febb6bed65c9d4352c6ba9b32d87fc88724",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/he-zhao-qiang-jing-tou/scene-a.jpg",
+          "sha256": "96f13381ba51990c0c0be6f9baecbd5165ff85ca77da2ecf9a3449352e2b2bbc",
+          "uuid": "7132cd80-49cd-5e03-a2ef-4787c9956f91",
+          "sourceSha256": "b4680c046a153509f2fcda126c0b84e3b323333025f675c331ee509556cf59fc"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/he-zhao-qiang-jing-tou/scene-b.jpg",
+          "sha256": "f9739589587ff428a7a014a56d45ad628d583b9e656ce3c0da88ef3e15852dc5",
+          "uuid": "ea5729c4-ce4c-590a-ad32-e0c7d5d33883",
+          "sourceSha256": "07c9ed20c60934309406d52330d7b91c37bf58fcbb989a4b16c4a00dd5efe143"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "id": "kai-xue-ri-ji/xiao-zu-hui-bao",
+      "name": "小组汇报",
+      "folder": "xiao-zu-hui-bao",
+      "sourceFolder": "6.小组汇报",
+      "sourceConfig": "小组汇报.json",
+      "configSha256": "57b0f8eba73c2fdd78b6b8f0bcf0e1f12c1a48ab65f262ca0e4ce9e72ff7cdb6",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xiao-zu-hui-bao/scene-a.jpg",
+          "sha256": "9f019ca602b6f2f306a8f62ecfb3a2417d735c1c0a1bbe6b8f4644b804c2a029",
+          "uuid": "8de64f21-9554-5f1a-a5e6-13a6f05f3d98",
+          "sourceSha256": "cde57046acc775a3ca7e4c1a28dfe1a61899219baafbe3d85181c596309f56dd"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xiao-zu-hui-bao/scene-b.jpg",
+          "sha256": "704749c4bb558e41d512c7313e3ada67efb2076585fdb1360f5583bb8c2d69b2",
+          "uuid": "f55b2416-02dd-5d64-bc08-c531f1d12f2f",
+          "sourceSha256": "9074bcc5afe5eca1274ae45359f54fa9be7540f7d840c9d713c5e650d7672df8"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "id": "kai-xue-ri-ji/xi-yi-fang-wu-long",
+      "name": "洗衣房乌龙",
+      "folder": "xi-yi-fang-wu-long",
+      "sourceFolder": "7.洗衣房乌龙",
+      "sourceConfig": "洗衣房乌龙.json",
+      "configSha256": "187c10788cb9833ca5515b807dc302227d3fc73691148a4f4e9ec7a2719d28a6",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xi-yi-fang-wu-long/scene-a.jpg",
+          "sha256": "ab44ffeb3554fcd250d6e999f4a6aa46834962ccb420d469c6ec344287d3d465",
+          "uuid": "94f31ab3-7eb6-5e83-9518-c48e228c0618",
+          "sourceSha256": "9c900d48ab424fb9f5b6804c438d6077e335b291b2f2dfcb89e4224c23972b62"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xi-yi-fang-wu-long/scene-b.jpg",
+          "sha256": "457589ac71ee12972a0401fd14e1c2a3cb48e53f43374569325574d5561c69f4",
+          "uuid": "dd776b23-b3a2-5311-a3e2-1c6848e63914",
+          "sourceSha256": "27c5a8629c611b423d7ae2ca9f5b14fbc71de0205a5de834f68ef2743d2c4f4d"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "id": "kai-xue-ri-ji/bao-ling-qiu-yue-hui",
+      "name": "保龄球约会",
+      "folder": "bao-ling-qiu-yue-hui",
+      "sourceFolder": "8.保龄球约会",
+      "sourceConfig": "保龄球约会.json",
+      "configSha256": "0b6325ab7c1c777941bcadc821547885d053eb71782d5b032d23a4756ddba829",
+      "differenceCount": 16,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/bao-ling-qiu-yue-hui/scene-a.jpg",
+          "sha256": "5ce36d5e40026ae0642afe42112061519b11d699a14493e1fbfc049110ad04cc",
+          "uuid": "81df480d-5f99-55ba-b9d5-8a5b5c440eb8",
+          "sourceSha256": "41ad6500f1122b07962f540b8caa40dce0c2f524755cf68f7d40f178458d09a7"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/bao-ling-qiu-yue-hui/scene-b.jpg",
+          "sha256": "b8c73330fe9a893f0fbfcb52eff863d4d62557ee9c95be4cae74ea931e27613e",
+          "uuid": "9e82348f-284f-568a-837f-75ad5a118331",
+          "sourceSha256": "568ae7e75a7ae93138214e6e1c17586729c1f1ed7146969e8c6abf68a80bb849"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "id": "kai-xue-ri-ji/kuai-di-zhan-xun-bao",
+      "name": "快递站寻宝",
+      "folder": "kuai-di-zhan-xun-bao",
+      "sourceFolder": "9.快递站寻宝",
+      "sourceConfig": "快递站寻宝.json",
+      "configSha256": "a47ddf6dc8db9e971489031a7cd9cc0895cd6919295840ba17f08613d5701ee4",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/kuai-di-zhan-xun-bao/scene-a.jpg",
+          "sha256": "ca86f83b8ffe42b3bb8a48d05e134d86c4a9862a0016c807147253992ce36454",
+          "uuid": "8a667c8f-bee1-5b49-a3a4-84d4fdc5eb4f",
+          "sourceSha256": "28f641402048261cca3f715a301df816302d6e5cdd0d1045eabf08dee0f359dc"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/kuai-di-zhan-xun-bao/scene-b.jpg",
+          "sha256": "2d51ca10358021e556d5892437eca19e0534182ae2f81717cdb6104a0b44b685",
+          "uuid": "30b9c147-d197-5081-952b-eee9eecfa8cc",
+          "sourceSha256": "5afe37bb66ad1198a3a6e08e4ddbac7a9351b82904fa3c51c2256b7e493bd676"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "id": "kai-xue-ri-ji/huo-guo-tiao-zhan",
+      "name": "火锅挑战",
+      "folder": "huo-guo-tiao-zhan",
+      "sourceFolder": "10.火锅挑战",
+      "sourceConfig": "火锅挑战.json",
+      "configSha256": "c5fc2fcc8f462467378a9f44aeef826894f80700e5742cc59e4d029f3d25fae5",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/huo-guo-tiao-zhan/scene-a.jpg",
+          "sha256": "e6b22bc48b67982c9df1882fbd1fdb2c5313ec2a483caf2a5fe51a926296f0d6",
+          "uuid": "29deec15-9c42-5f86-890c-9fdca9628a23",
+          "sourceSha256": "3803fa282a159a9918b2f00e72dc186c35e7b97d22d331bc7c9c04bdb395c6b8"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/huo-guo-tiao-zhan/scene-b.jpg",
+          "sha256": "be7235973dcce98a8782fc52f20978f28e84a7164f2858657802d4f9324cbbea",
+          "uuid": "66e514d4-1076-5a76-872c-6f330fd157b2",
+          "sourceSha256": "e206e21643ac5ebb56b8204a380a57d516cf0fd4fe21e5fae0f4a0c277634c33"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "id": "kai-xue-ri-ji/xiao-yuan-chao-shi",
+      "name": "校园超市",
+      "folder": "xiao-yuan-chao-shi",
+      "sourceFolder": "11.校园超市",
+      "sourceConfig": "校园超市.json",
+      "configSha256": "2f43e70a4830a3a8645136604b8b3790538dce9c6ec4d3bac6e5956b73a1f3bd",
+      "differenceCount": 16,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xiao-yuan-chao-shi/scene-a.jpg",
+          "sha256": "2ab71efbd2af41690b3d220215b7bbb1660b132087354b2844ae56a265c01434",
+          "uuid": "301b10c0-bf3a-50fa-9a86-1e8600f6f66a",
+          "sourceSha256": "7021159e961bb818ece369151a45dd09a68b7589ab0722ca9a1aac4ac9be13da"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xiao-yuan-chao-shi/scene-b.jpg",
+          "sha256": "6393d9569b6af4fc698497b696e824738cd601871cdd3c260ca496d53b9d3510",
+          "uuid": "53d82f5d-f58c-5b21-9ce8-20020aa68d9a",
+          "sourceSha256": "07e52034f0b488ec839d69eebd15bc2df40d91afc8b2c22393863c4d651160dc"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "id": "kai-xue-ri-ji/zhi-you-yi-ba-san",
+      "name": "只有一把伞",
+      "folder": "zhi-you-yi-ba-san",
+      "sourceFolder": "12.只有一把伞",
+      "sourceConfig": "只有一把伞.json",
+      "configSha256": "16f4f857be1b3b1b7b017474c006f8badf29b59e371b56ba61ed39c1e1c0c31b",
+      "differenceCount": 18,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zhi-you-yi-ba-san/scene-a.jpg",
+          "sha256": "380e084302aeb54f0117ee68ef230eecb2e9e1ba82852a3fac2767018624f34f",
+          "uuid": "2e000b37-0e05-5c42-980c-dba42e85c635",
+          "sourceSha256": "52ff920076927231ca7ee81fdd5f8b6b1dd7f4e5d38c21e13a1a24df77924525"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zhi-you-yi-ba-san/scene-b.jpg",
+          "sha256": "0bb61db8a69bb949de86da4638945906fce67d4872c512baa702b0e0b82d47e3",
+          "uuid": "3cbd909b-0d37-5e18-8413-fef2e9de5434",
+          "sourceSha256": "002cf7ea0ff47589c4b6fa5ca93e343ed7454d52136266500d68bacbc8fe7d31"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "id": "kai-xue-ri-ji/zi-xing-che-diao-lian-zi",
+      "name": "自行车掉链子",
+      "folder": "zi-xing-che-diao-lian-zi",
+      "sourceFolder": "13.自行车掉链子",
+      "sourceConfig": "自行车掉链子.json",
+      "configSha256": "b6c97036b830dcec12646447773cc13a96ec0727b237e37ea5f5e7cc0de19263",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zi-xing-che-diao-lian-zi/scene-a.jpg",
+          "sha256": "647bca6b749814ba87ca91e8952da13532ddcb567694be8213b12b3ab2875c58",
+          "uuid": "f952929b-33a7-56b7-8479-945395ca7cca",
+          "sourceSha256": "dda5f2d7a4bc74a10bcbec5780a7d112081f0c77884ec80b674ac742d60c56e0"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zi-xing-che-diao-lian-zi/scene-b.jpg",
+          "sha256": "5e3859b285cb5aadd7392d76c0912b6ace08aaf4ab52d0683e9b5068d4af3488",
+          "uuid": "420adcc3-e251-5919-8ee8-43348f4f2e16",
+          "sourceSha256": "f881ef63a4857f9dde0f6f66d4ee536922fe11dffe10dee8bf8a8fafc19a817a"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "id": "kai-xue-ri-ji/lu-yu-xiao-yuan-xiao-mao",
+      "name": "路遇校园小猫",
+      "folder": "lu-yu-xiao-yuan-xiao-mao",
+      "sourceFolder": "14.路遇校园小猫",
+      "sourceConfig": "路遇校园小猫.json",
+      "configSha256": "7f41a2314d46008ef10548d95539d518788c667e13e7a256e4b460dc43cbbdfc",
+      "differenceCount": 16,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/lu-yu-xiao-yuan-xiao-mao/scene-a.jpg",
+          "sha256": "b12f35a55b357f363047c9da677365f4202a80dd2da538d368d7f947dc421a57",
+          "uuid": "77f09330-db0c-56c0-a237-bdb94faf8dc1",
+          "sourceSha256": "4206227c107d9edd6c67bd7c1fa7b691b9482a7a56287735d499e6d36370a86a"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/lu-yu-xiao-yuan-xiao-mao/scene-b.jpg",
+          "sha256": "61e325cfe852ea19a2d61364b461d392fc0c15beac9b24b57faf47dea838ffdc",
+          "uuid": "1dc0c410-1768-555d-b490-f5ab1804e148",
+          "sourceSha256": "a79fc0179a63e07ce3ae4a12281fa5f8d7281082d5919ada52d12d4573507e23"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "id": "kai-xue-ri-ji/zheng-jian-zhao-pai-she-xian-chang",
+      "name": "证件照拍摄现场",
+      "folder": "zheng-jian-zhao-pai-she-xian-chang",
+      "sourceFolder": "15.证件照拍摄现场",
+      "sourceConfig": "证件照拍摄现场.json",
+      "configSha256": "446c0e7310b1394e5afcd77a287d2684cf63b0a02251993a2566c4d29fb06bb2",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zheng-jian-zhao-pai-she-xian-chang/scene-a.jpg",
+          "sha256": "57ba03104d331f7ba6e74ff9de2d3a7300e51fc829ff08f36a41e4b361f1b02a",
+          "uuid": "ce8fb145-9770-52ef-9bca-e0c9b36ae706",
+          "sourceSha256": "8e59b4e361e63fc1e3c2d65c39c359fa4ccdd5f3cbe3836451d139f7e10f0d7f"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zheng-jian-zhao-pai-she-xian-chang/scene-b.jpg",
+          "sha256": "6202b153f5722bd99f24933c746e199ab74040daad3e6a0d06afe1ac8fc73693",
+          "uuid": "444fd546-3dd3-5d83-8f02-23c7125ef452",
+          "sourceSha256": "7058fb8459985959d995ccb46a0e42fca5345e13ba1ee88a1672c3dfe677bd31"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "id": "kai-xue-ri-ji/tiao-zao-shi-chang-bai-tan-ri",
+      "name": "跳蚤市场摆摊日",
+      "folder": "tiao-zao-shi-chang-bai-tan-ri",
+      "sourceFolder": "16.跳蚤市场摆摊日",
+      "sourceConfig": "跳蚤市场摆摊日.json",
+      "configSha256": "778e3a6eab85af97ab407dc9c9b525f34d77eb3e2aa5e842b635ebeb24b07ac1",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/tiao-zao-shi-chang-bai-tan-ri/scene-a.jpg",
+          "sha256": "a4baec8d04592b605fc36961ad6d3b4b9f106dbd610e373f6ca3cb2c7f4f5f80",
+          "uuid": "808eb29e-16fc-5d8c-8e6a-72fde486ae5b",
+          "sourceSha256": "8f27aae76b71dad9b22d860f01c3f94af97afc0f459b73625f466ea347376057"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/tiao-zao-shi-chang-bai-tan-ri/scene-b.jpg",
+          "sha256": "78b69b8bab3589a6e6342bb4c1aa66b0f4d6ab861c206fcf5a4ba673df49ed57",
+          "uuid": "66d12018-a673-5d32-b208-79f041e8fdcf",
+          "sourceSha256": "b5824a00c10d31c03cd04c83a28e24dc9940026c8450abfceafd945ef5505d3e"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "id": "kai-xue-ri-ji/she-tuan-zhao-xin-ge-xian-shen-tong",
+      "name": "社团招新各显神通",
+      "folder": "she-tuan-zhao-xin-ge-xian-shen-tong",
+      "sourceFolder": "17.社团招新各显神通",
+      "sourceConfig": "社团招新各显神通.json",
+      "configSha256": "0bfe8d0446b1e675d4e8aa6e69dd58746f00273ebdb4913ca6d644396a13c99b",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/she-tuan-zhao-xin-ge-xian-shen-tong/scene-a.jpg",
+          "sha256": "86ed391f2a5722ac9658a0200fabede1693c831ff6a437d41adf255428da2fc4",
+          "uuid": "6d28341c-ac11-5bf1-bac7-8177e52183a4",
+          "sourceSha256": "e9faa400c09ad3aaa005912f5de9a3fb4359f0711c9c23c030fe49e67d814205"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/she-tuan-zhao-xin-ge-xian-shen-tong/scene-b.jpg",
+          "sha256": "a55e789440d11dae3ca1e6222cfc1f9c4c0ce4e2ddfe452d98daa33338234054",
+          "uuid": "945cdb57-5348-5f44-bb06-ad8ec4b2e46d",
+          "sourceSha256": "6d401b57ed691f28a43191f3aa328d123e864b63dd2448e70c96ede04060f089"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "id": "kai-xue-ri-ji/lin-shi-bao-fo-jiao",
+      "name": "临时抱佛脚",
+      "folder": "lin-shi-bao-fo-jiao",
+      "sourceFolder": "18.临时抱佛脚",
+      "sourceConfig": "临时抱佛脚.json",
+      "configSha256": "a7debf8ad5c5f2f0def7f004993bca5cc08c998434649eb016fc62c7f720b1d8",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/lin-shi-bao-fo-jiao/scene-a.jpg",
+          "sha256": "d59b5d51baff903ab724ba490374f4b3d22d88797ee74ccf77f04d447de12f6d",
+          "uuid": "daec3ec6-dff3-5da4-b824-563cc0dc77bd",
+          "sourceSha256": "927e8c433ff59a8eec7f852e0103717e9f45e51703dc4bf8cb5d9247c4ef0eda"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/lin-shi-bao-fo-jiao/scene-b.jpg",
+          "sha256": "efd2eaf1b778d152497a4bb08b78a717d05aa3b280a98295b0ba21502cd01153",
+          "uuid": "5b9d0c0c-8e27-52b1-b326-b32cdeb2e5ba",
+          "sourceSha256": "d76f1894a47e2ecb3f5a9066491ffedd6ee2d48715333a046ef3102375da76bc"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "id": "kai-xue-ri-ji/ge-shou-bi-sai-ying-yuan-tuan",
+      "name": "歌手比赛应援团",
+      "folder": "ge-shou-bi-sai-ying-yuan-tuan",
+      "sourceFolder": "19.歌手比赛应援团",
+      "sourceConfig": "歌手比赛应援团.json",
+      "configSha256": "bee0761d33cb624be87d3f7f9e37bcedf551d591e5704c700faeef421d23d501",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/ge-shou-bi-sai-ying-yuan-tuan/scene-a.jpg",
+          "sha256": "d04216b83a27c07b22d4a6ab8d6b8c7d21e8c39ce4c779ff362fdb56b4a51a93",
+          "uuid": "04faa48a-2ca3-5896-977c-06df02df47a4",
+          "sourceSha256": "023944b44a22a1f0c0c3450d91c18bfdc74edc250a9b10a41bf74dd86999fcc6"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/ge-shou-bi-sai-ying-yuan-tuan/scene-b.jpg",
+          "sha256": "7c54454773ee9028f1e788787c90e6f6a4813ef17d6288a27f587d7ef221b7f1",
+          "uuid": "234cb295-50cf-5bf9-94d2-9a6f3f9abbca",
+          "sourceSha256": "35f47ae28725ae8438ad857cb3d0fd3125f8edfbf1e2d8e54bdb36013ba12db1"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "id": "kai-xue-ri-ji/yun-dong-hui-xian-yan-bao",
+      "name": "运动会显眼包",
+      "folder": "yun-dong-hui-xian-yan-bao",
+      "sourceFolder": "20.运动会显眼包",
+      "sourceConfig": "运动会显眼包.json",
+      "configSha256": "0cafa89ae444263f03819cd12dd1e2613e6838e1e32744c53d383617170cc164",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/yun-dong-hui-xian-yan-bao/scene-a.jpg",
+          "sha256": "c035315fa8e6c5be3b88503943670361d127ae8b8550d450ca2976f1b7a07a79",
+          "uuid": "9b58d759-0cfe-5b40-a4e7-aaca01665fea",
+          "sourceSha256": "ccd45b451ea6be9bd2a9285b6fae81b453b2e0ab839e3998043c01a3a14f1ef9"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/yun-dong-hui-xian-yan-bao/scene-b.jpg",
+          "sha256": "7cb8e844b7ee59a2470e880c5252473c3bef824bc7cb2fab2ade126187c2f557",
+          "uuid": "6433f2ae-ad28-504b-a4fc-ac247952d775",
+          "sourceSha256": "dfdc39bdaf28989a06e6330b62e084f040b8cc03919d6bc689f9090cf382b393"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "id": "kai-xue-ri-ji/cao-ping-yin-yue-hui",
+      "name": "草坪音乐会",
+      "folder": "cao-ping-yin-yue-hui",
+      "sourceFolder": "21.草坪音乐会",
+      "sourceConfig": "草坪音乐会.json",
+      "configSha256": "f0c8805a613aaecc29d10ecb9c519340118a8256a13df9a3d202de502a0c9b13",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/cao-ping-yin-yue-hui/scene-a.jpg",
+          "sha256": "be04202ca2384dc165d2fdef70192012d522027ced146f22c7d8099acf48b3af",
+          "uuid": "85d993f3-7ad9-5858-a65a-3539988aa382",
+          "sourceSha256": "6d5aeeefc319be489b77071d592bf8b9767c9cc207e261a33566e275a92e48a2"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/cao-ping-yin-yue-hui/scene-b.jpg",
+          "sha256": "efd21daf0ef0384d2f4c798d4263571d722682ccee5e8ef8b10e0f9eff68e9df",
+          "uuid": "c8dbdc97-4303-5a99-a5b5-9839ae2aafe8",
+          "sourceSha256": "485f3179e79d12964420b823c97e53131cb9a984064e5e7160d7da02bbcfbd6f"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "id": "kai-xue-ri-ji/han-fu-she-de-wai-pai",
+      "name": "汉服社的外拍",
+      "folder": "han-fu-she-de-wai-pai",
+      "sourceFolder": "22.汉服社的外拍",
+      "sourceConfig": "汉服社的外拍.json",
+      "configSha256": "961ffec351eb0776f1ee55c235e750c3e6a8a9b4e5f4cceefa9f81c07bee603c",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/han-fu-she-de-wai-pai/scene-a.jpg",
+          "sha256": "73b3768455e4d350c74f042ad5175fe76ac81defb79b6992f9c1d05fafdd5aaf",
+          "uuid": "44490416-5c89-52b8-a82e-6c0c67975b20",
+          "sourceSha256": "a399781f23dacdf14c2b08ba8675bf9f97629bbeb42338602a466e482d278f70"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/han-fu-she-de-wai-pai/scene-b.jpg",
+          "sha256": "dbc8a195b7fd61a6598a9a8f09715f86cd5caeadb7b921620570be538ff6c838",
+          "uuid": "cfe2ac73-8ed7-5f72-8606-b32b99605e10",
+          "sourceSha256": "e0cfe23538932500eab693be86bab8d7e70bb25c89d5cf51a0f4d7b4095f1df6"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "id": "kai-xue-ri-ji/zhi-yuan-huo-dong-chi-dao",
+      "name": "志愿活动迟到",
+      "folder": "zhi-yuan-huo-dong-chi-dao",
+      "sourceFolder": "23.志愿活动迟到",
+      "sourceConfig": "志愿活动迟到.json",
+      "configSha256": "185f791a50a77ff5e5162aebde4a194cdc6ce723c36fe8c2fbf02a94e5eced68",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zhi-yuan-huo-dong-chi-dao/scene-a.jpg",
+          "sha256": "a6087c32ffaf37118099906e91698f71fd34c15cbf9f8609b2fa0b533ddb3903",
+          "uuid": "2afce1eb-77db-5023-8eff-f5115b08f147",
+          "sourceSha256": "541f8cfdc154f746e604fcbe5feb6a8782e724a60babb63659ecda2859e6abe6"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zhi-yuan-huo-dong-chi-dao/scene-b.jpg",
+          "sha256": "c8319c44e7c91ada679c335ef20b727cf2644fd97183de329c1a45001d6c7a7e",
+          "uuid": "b14b524c-a9e1-5a57-831b-0044d16886b8",
+          "sourceSha256": "6379ad7a0e48d5ffd8d69f2233f4c575ef715a117b382cfd3d515e19792c5dce"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "id": "kai-xue-ri-ji/xiao-yuan-wen-hua-jie",
+      "name": "校园文化节",
+      "folder": "xiao-yuan-wen-hua-jie",
+      "sourceFolder": "24.校园文化节",
+      "sourceConfig": "校园文化节.json",
+      "configSha256": "4528896672de67a016088527ae4ae8bc73c8971373db273c38b084a6eeec6fd0",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xiao-yuan-wen-hua-jie/scene-a.jpg",
+          "sha256": "77628ffe1dedbf2bd55cc36fa668afc4f0d741d284032851fa6627ed145e09ec",
+          "uuid": "a84e22f7-e017-52f0-927e-599e75386ef0",
+          "sourceSha256": "1dd8f852c05d9a6f806386580bc11f69d06668df80dfda9a1da88c167f82fa9e"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/xiao-yuan-wen-hua-jie/scene-b.jpg",
+          "sha256": "f09f5da343d08a32cbeae80acd789972d202a869ede5b15c5de9f9f81290764f",
+          "uuid": "221e07d0-2d50-517a-b52d-700e0419f6f9",
+          "sourceSha256": "3b58ce7ac2dde1aa298063e173aa6977bda80b95cf1ac076e44ac03850987831"
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "id": "kai-xue-ri-ji/zhou-mo-qu-na",
+      "name": "周末去哪",
+      "folder": "zhou-mo-qu-na",
+      "sourceFolder": "25.周末去哪",
+      "sourceConfig": "周末去哪.json",
+      "configSha256": "bd98002be71d8c2f3e1fc0e59c34f246a1d1fda61009f0691479979e2f73e288",
+      "differenceCount": 16,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zhou-mo-qu-na/scene-a.jpg",
+          "sha256": "072b4cbdb35f2b7f9d668a3d62ac82d0737c0b7bccf556af4ee343f7e3de8d4b",
+          "uuid": "d529e4d4-329d-5291-b163-2e9a7baa5b78",
+          "sourceSha256": "13db6a3075ba32acbac1ae4cc5e036c15d901ab3c7d68de0337a911ccb2cc665"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/zhou-mo-qu-na/scene-b.jpg",
+          "sha256": "f802b3690dcaa9496eeb3a034f6b2ac1f15682addb5bfdba541de50abe9811ea",
+          "uuid": "a039c2b4-e433-5fca-ba35-64307f5af84f",
+          "sourceSha256": "3afcb11e929481131aba3dd16ab4dfbacc419da81be25b0fc86b39460f41af65"
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "id": "kai-xue-ri-ji/deng-ren-ban-xiao-shi",
+      "name": "等人半小时",
+      "folder": "deng-ren-ban-xiao-shi",
+      "sourceFolder": "26.等人半小时",
+      "sourceConfig": "等人半小时.json",
+      "configSha256": "0675a04639de788767fb645d1ed9dd62f27a579134cc7ef3c58d30e86183ed81",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/deng-ren-ban-xiao-shi/scene-a.jpg",
+          "sha256": "0795b1fc4cc5d5714190a65dfdd4c3cea340c9f044ce5b964b27e620fedb13c4",
+          "uuid": "c19726ef-486f-5f3d-939b-337c25ce093e",
+          "sourceSha256": "bd8923290c09026332310c9fb1c56ab7f4a64f876cd5226ac8dc7f3edb33342e"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/deng-ren-ban-xiao-shi/scene-b.jpg",
+          "sha256": "164d09b0b09f0c1e7b9c935eda4928976a1e050d02b9d4fdf57a44ffd5e12f31",
+          "uuid": "1cedaf03-99f5-5894-b2b6-0dfe1f6b4e58",
+          "sourceSha256": "7b949ac126d35c3a96b0ea22b575fdce9144914a688cbd752f8bbbb93fa1701b"
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "id": "kai-xue-ri-ji/di-tie-zuo-guo-zhan",
+      "name": "地铁坐过站",
+      "folder": "di-tie-zuo-guo-zhan",
+      "sourceFolder": "27.地铁坐过站",
+      "sourceConfig": "地铁坐过站.json",
+      "configSha256": "7c0d31f90727548a93c703f374d716a4bdda57a130c27c281e7c426ff7a299a1",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/di-tie-zuo-guo-zhan/scene-a.jpg",
+          "sha256": "6e8dcb04363ab1292f28212cc011f57ccab3c38c016acbaae97d9c0881eb4d44",
+          "uuid": "e2ccf0a2-b622-5560-8975-97fabd33894c",
+          "sourceSha256": "1390843c6d357ec9dd7424ee32d4489437ccbacb2fb8529eeb1ee4fe1d26f80b"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/di-tie-zuo-guo-zhan/scene-b.jpg",
+          "sha256": "9069c1b895c0e726b1c47e098e178853576454ffc636465cdfbd1aa05f854163",
+          "uuid": "8e081c13-689f-59ba-a642-8edccef4691d",
+          "sourceSha256": "aa933a51d473d5d7f528f7479a149870c07ef87b72e3f931fb159c28b363bd34"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "id": "kai-xue-ri-ji/mi-shi-tao-tuo",
+      "name": "密室逃脱",
+      "folder": "mi-shi-tao-tuo",
+      "sourceFolder": "28.密室逃脱",
+      "sourceConfig": "密室逃脱.json",
+      "configSha256": "c6f934a56601f60f0b3ee08c86a179b10983b375a6dd8b4d05a2ace626944500",
+      "differenceCount": 16,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/mi-shi-tao-tuo/scene-a.jpg",
+          "sha256": "d0da38231b2f7853b513c5def66d42d700119daf0e9f2ef4dcfbe7f431258031",
+          "uuid": "2033b24a-170c-5dce-a214-41a550b52c89",
+          "sourceSha256": "dc41f5987cecf582a6d7cd18c9ac934176c5959d098e46cd2213cad7a22ca41d"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/mi-shi-tao-tuo/scene-b.jpg",
+          "sha256": "8ca01058a00ef90284d684231e260f5e71f60b99c829e5ed8a796447d0bd07fc",
+          "uuid": "90c07f6e-5027-5346-a603-9e8d2f54323c",
+          "sourceSha256": "8df31cb8c8fba97820f92c85d1eb66c14546492cdbfc57d7ac6e0bf9c6909553"
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "id": "kai-xue-ri-ji/ktv-yin-cang-ge-wang",
+      "name": "KTV隐藏歌王",
+      "folder": "ktv-yin-cang-ge-wang",
+      "sourceFolder": "29.KTV隐藏歌王",
+      "sourceConfig": "KTV隐藏歌王.json",
+      "configSha256": "5878e1bc86506a88f61fb9e9c042f10de91c6a078ce4b59201ceb6d66b57afe9",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/ktv-yin-cang-ge-wang/scene-a.jpg",
+          "sha256": "a9e3a96546fa1a7c91bd01922a16571538c86146ed1a5efaa176b82b7f2a1e55",
+          "uuid": "39d25e88-d16f-5f15-9c71-1595d0d48d61",
+          "sourceSha256": "e1fb5df2869abac45c0009361f66675c4aff8cd165ab004057a136421f488265"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/ktv-yin-cang-ge-wang/scene-b.jpg",
+          "sha256": "0f90a0edc35b45d99caeb88f16ed9f90f40276be156dc279a93983f93f40a204",
+          "uuid": "a63ce09a-580a-5f58-8ae2-3b1325efdad7",
+          "sourceSha256": "de2b375fe12d286834ab07b1836268500983528ab5a28713e45a66b1d0618e35"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "id": "kai-xue-ri-ji/guo-shan-che-chu-ti-yan",
+      "name": "过山车初体验",
+      "folder": "guo-shan-che-chu-ti-yan",
+      "sourceFolder": "30.过山车初体验",
+      "sourceConfig": "过山车初体验.json",
+      "configSha256": "c8ad105879e2b60dda06704c2e6cab55a7a7265d686fcc4d5a48c0b02ad53b38",
+      "differenceCount": 15,
+      "images": [
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/guo-shan-che-chu-ti-yan/scene-a.jpg",
+          "sha256": "ec554011c7901678872c50874f7993ae41762b9ffa96b17eecd0f0368a2692d6",
+          "uuid": "f6fa99f5-d6ea-5abd-b697-3480b275be72",
+          "sourceSha256": "da059a4da2105e1a2fbde0086d933177ae58fd0977444c5eb516a60af0d25f8f"
+        },
+        {
+          "path": "assets/Bundle/levels/kai-xue-ri-ji/guo-shan-che-chu-ti-yan/scene-b.jpg",
+          "sha256": "aaa470afc879a8aaccbef6ad936fc6e53a2f638228b64e26d80ad772188cdd82",
+          "uuid": "123f16de-bae2-5080-9a4d-05480f85ca84",
+          "sourceSha256": "b4959f1acb8e27c153092755e1084dcfdbd10243d6513d3759179a1bb312c54e"
+        }
+      ]
+    }
+  ]
+}

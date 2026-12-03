@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "name": "开学日记",
+  "banner": "chapter-covers/kai-xue-ri-ji-icon/spriteFrame",
+  "levels": [
+    {
+      "id": "kai-xue-ri-ji/su-she-cha-qin",
+      "name": "宿舍查寝",
+      "folder": "su-she-cha-qin"
+    },
+    {
+      "id": "kai-xue-ri-ji/tu-shu-guan-de-ju-xiang",
+      "name": "图书馆的巨响",
+      "folder": "tu-shu-guan-de-ju-xiang"
+    },
+    {
+      "id": "kai-xue-ri-ji/gao-shou-jing-shi-ta",
+      "name": "高手竟是她",
+      "folder": "gao-shou-jing-shi-ta"
+    },
+    {
+      "id": "kai-xue-ri-ji/qi-mo-gan-zuo-ye",
+      "name": "期末赶作业",
+      "folder": "qi-mo-gan-zuo-ye"
+    },
+    {
+      "id": "kai-xue-ri-ji/he-zhao-qiang-jing-tou",
+      "name": "合照抢镜头",
+      "folder": "he-zhao-qiang-jing-tou"
+    },
+    {
+      "id": "kai-xue-ri-ji/xiao-zu-hui-bao",
+      "name": "小组汇报",
+      "folder": "xiao-zu-hui-bao"
+    },
+    {
+      "id": "kai-xue-ri-ji/xi-yi-fang-wu-long",
+      "name": "洗衣房乌龙",
+      "folder": "xi-yi-fang-wu-long"
+    },
+    {
+      "id": "kai-xue-ri-ji/bao-ling-qiu-yue-hui",
+      "name": "保龄球约会",
+      "folder": "bao-ling-qiu-yue-hui"
+    },
+    {
+      "id": "kai-xue-ri-ji/kuai-di-zhan-xun-bao",
+      "name": "快递站寻宝",
+      "folder": "kuai-di-zhan-xun-bao"
+    },
+    {
+      "id": "kai-xue-ri-ji/huo-guo-tiao-zhan",
+      "name": "火锅挑战",
+      "folder": "huo-guo-tiao-zhan"
+    },
+    {
+      "id": "kai-xue-ri-ji/xiao-yuan-chao-shi",
+      "name": "校园超市",
+      "folder": "xiao-yuan-chao-shi"
+    },
+    {
+      "id": "kai-xue-ri-ji/zhi-you-yi-ba-san",
+      "name": "只有一把伞",
+      "folder": "zhi-you-yi-ba-san"
+    },
+    {
+      "id": "kai-xue-ri-ji/zi-xing-che-diao-lian-zi",
+      "name": "自行车掉链子",
+      "folder": "zi-xing-che-diao-lian-zi"
+    },
+    {
+      "id": "kai-xue-ri-ji/lu-yu-xiao-yuan-xiao-mao",
+      "name": "路遇校园小猫",
+      "folder": "lu-yu-xiao-yuan-xiao-mao"
+    },
+    {
+      "id": "kai-xue-ri-ji/zheng-jian-zhao-pai-she-xian-chang",
+      "name": "证件照拍摄现场",
+      "folder": "zheng-jian-zhao-pai-she-xian-chang"
+    },
+    {
+      "id": "kai-xue-ri-ji/tiao-zao-shi-chang-bai-tan-ri",
+      "name": "跳蚤市场摆摊日",
+      "folder": "tiao-zao-shi-chang-bai-tan-ri"
+    },
+    {
+      "id": "kai-xue-ri-ji/she-tuan-zhao-xin-ge-xian-shen-tong",
+      "name": "社团招新各显神通",
+      "folder": "she-tuan-zhao-xin-ge-xian-shen-tong"
+    },
+    {
+      "id": "kai-xue-ri-ji/lin-shi-bao-fo-jiao",
+      "name": "临时抱佛脚",
+      "folder": "lin-shi-bao-fo-jiao"
+    },
+    {
+      "id": "kai-xue-ri-ji/ge-shou-bi-sai-ying-yuan-tuan",
+      "name": "歌手比赛应援团",
+      "folder": "ge-shou-bi-sai-ying-yuan-tuan"
+    },
+    {
+      "id": "kai-xue-ri-ji/yun-dong-hui-xian-yan-bao",
+      "name": "运动会显眼包",
+      "folder": "yun-dong-hui-xian-yan-bao"
+    },
+    {
+      "id": "kai-xue-ri-ji/cao-ping-yin-yue-hui",
+      "name": "草坪音乐会",
+      "folder": "cao-ping-yin-yue-hui"
+    },
+    {
+      "id": "kai-xue-ri-ji/han-fu-she-de-wai-pai",
+      "name": "汉服社的外拍",
+      "folder": "han-fu-she-de-wai-pai"
+    },
+    {
+      "id": "kai-xue-ri-ji/zhi-yuan-huo-dong-chi-dao",
+      "name": "志愿活动迟到",
+      "folder": "zhi-yuan-huo-dong-chi-dao"
+    },
+    {
+      "id": "kai-xue-ri-ji/xiao-yuan-wen-hua-jie",
+      "name": "校园文化节",
+      "folder": "xiao-yuan-wen-hua-jie"
+    },
+    {
+      "id": "kai-xue-ri-ji/zhou-mo-qu-na",
+      "name": "周末去哪",
+      "folder": "zhou-mo-qu-na"
+    },
+    {
+      "id": "kai-xue-ri-ji/deng-ren-ban-xiao-shi",
+      "name": "等人半小时",
+      "folder": "deng-ren-ban-xiao-shi"
+    },
+    {
+      "id": "kai-xue-ri-ji/di-tie-zuo-guo-zhan",
+      "name": "地铁坐过站",
+      "folder": "di-tie-zuo-guo-zhan"
+    },
+    {
+      "id": "kai-xue-ri-ji/mi-shi-tao-tuo",
+      "name": "密室逃脱",
+      "folder": "mi-shi-tao-tuo"
+    },
+    {
+      "id": "kai-xue-ri-ji/ktv-yin-cang-ge-wang",
+      "name": "KTV隐藏歌王",
+      "folder": "ktv-yin-cang-ge-wang"
+    },
+    {
+      "id": "kai-xue-ri-ji/guo-shan-che-chu-ti-yan",
+      "name": "过山车初体验",
+      "folder": "guo-shan-che-chu-ti-yan"
+    }
+  ]
+}

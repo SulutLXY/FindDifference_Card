@@ -147,6 +147,12 @@ def main():
     ascii_text = ''.join(chr(code) for code in range(0x20, 0x7f))
     text = ''.join(sorted(set(''.join(names) + ascii_text + PUNCTUATION), key=ord))
     required = {ord(char) for char in text}
+    # 增量更新保留已发布字体字形，避免旧关卡/存档名称不再出现在当前清单时缺字。
+    installed = ROOT / 'assets/PleyGame/fonts/FDTitleBobohei-Bold.ttf'
+    if installed.exists():
+        with TTFont(installed) as previous_font:
+            required.update(previous_font.getBestCmap().keys())
+        text = ''.join(map(chr, sorted(required)))
     font = TTFont(original, recalcTimestamp=False)
     missing = sorted(required - font.getBestCmap().keys())
     if missing:

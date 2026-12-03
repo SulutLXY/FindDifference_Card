@@ -1,0 +1,20 @@
+{
+  "chapter": "kai-xue-ri-ji",
+  "date": "2026-12-03",
+  "beforeSha256": "2f88322f1e5ee239cb3afc826390af1553970a38069a493a624acb9209edcfc7",
+  "afterSha256": "2dedc6b152ac4feaf5a172cd3b37840af7efaee28c43c860ff855b8af0188b25",
+  "beforeBytes": 273524,
+  "afterBytes": 288812,
+  "beforeCharacters": 1081,
+  "afterCharacters": 1137,
+  "addedCharacters": "业临件伞体佛初化半各周响哪坪她宿市应志愿把抱拍招掉摄显服期查歌比汇汉照现眼社竟等组脚舍蚤证跳过迟逃通遇铁链镜隐龄",
+  "preservedAllExistingCharacters": true,
+  "missingCharacters": [],
+  "verification": {
+    "outlinesAndMetricsPassed": 1137,
+    "titleWidthsPassed": 485,
+    "rasterPixelIdentical": 101,
+    "rasterAutoHintDifferences": 384,
+    "rasterNote": "FreeType auto-hinting may differ after subsetting; outlines and advances verified identical."
+  }
+}

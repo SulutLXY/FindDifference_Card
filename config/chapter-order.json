@@ -4,6 +4,7 @@
     "qing-hua-ci",
     "chong-wu-gu-shi",
     "xun-song-ji",
+    "kai-xue-ri-ji",
     "qu-wei-duan-ju",
     "meng-chong-san-guo",
     "nian-du-re-geng",
@@ -15,13 +16,15 @@
     "meng-chong-san-guo": "hard",
     "lian-ai-mei-shi": "collect",
     "xun-song-ji": "new",
-    "qu-wei-duan-ju": "new"
+    "qu-wei-duan-ju": "new",
+    "kai-xue-ri-ji": "new"
   },
   "chapters": [
     "wang-luo-re-dian",
     "qing-hua-ci",
     "chong-wu-gu-shi",
     "xun-song-ji",
+    "kai-xue-ri-ji",
     "qu-wei-duan-ju",
     "meng-chong-san-guo",
     "nian-du-re-geng",

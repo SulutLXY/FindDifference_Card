@@ -27,8 +27,8 @@ const Flow = methods('assets/scripts/GameFlow.ts', ['_prioritizeAssetDownloads',
     f.citySelect = { isValid: true, node: { activeInHierarchy: true }, rebuild() { rebuilds++; } };
     f._switchTo = () => { f._secondaryNavigationVersion++; }; f.returnToLobby = () => home++;
     f.showLevelSelect = async city => entered.push(city.key); f.toast = () => {};
-    assert.equal(f.chapterSelections.length, 8);
-    assert.deepEqual(Array.from(f.chapterSelections, item => item.name), ['网络热点', '青花瓷', '萌宠故事', '寻宋记', '趣味短剧', '萌宠三国', '年度热梗', '恋爱美食']);
+    assert.equal(f.chapterSelections.length, 9);
+    assert.deepEqual(Array.from(f.chapterSelections, item => item.name), ['网络热点', '青花瓷', '萌宠故事', '寻宋记', '开学日记', '趣味短剧', '萌宠三国', '年度热梗', '恋爱美食']);
     assert.equal(f._cityIndex.badges['qing-hua-ci'], 'collect');
     const porcelain = f._cities.find(city => city.key === 'qing-hua-ci');
     assert.equal(f.isCityUnlocked(f._cities.indexOf(porcelain)), true);
@@ -39,6 +39,10 @@ const Flow = methods('assets/scripts/GameFlow.ts', ['_prioritizeAssetDownloads',
     assert.equal(f.isLevelUnlocked(f._cities.indexOf(song), 0), true);
     assert.equal(f.isLevelUnlocked(f._cities.indexOf(song), 1), false);
     const drama = f._cities.find(city => city.key === 'qu-wei-duan-ju');
+    const diary = f._cities.find(city => city.key === 'kai-xue-ri-ji');
+    assert.equal(f.isCityUnlocked(f._cities.indexOf(diary)), true);
+    assert.equal(f.isLevelUnlocked(f._cities.indexOf(diary), 0), true);
+    assert.equal(f.isLevelUnlocked(f._cities.indexOf(diary), 1), false);
     assert.equal(f.isCityUnlocked(f._cities.indexOf(drama)), true);
     assert.equal(f.isLevelUnlocked(f._cities.indexOf(drama), 0), true);
     assert.equal(f.isLevelUnlocked(f._cities.indexOf(drama), 1), false);
@@ -106,5 +110,5 @@ const Flow = methods('assets/scripts/GameFlow.ts', ['_prioritizeAssetDownloads',
     const cityArrow = {}; nodes.Cityaim.click(cityArrow);
     assert.equal(cityArrow.propagationStopped, true); assert.equal(selected.at(-1), cities[3].key);
     const event = {}; nodes.BtnUnlock.click(event); assert.equal(event.propagationStopped, true); assert.equal(selected.at(-1), cities[3].key);
-    console.log('PASS: eight ordered root topics/eight cities, porcelain/song/drama first levels free, Beijing free, seven city gates, permanent complete-only rewards, duplicate/error/cancel/write failure, stale navigation, back stack and legacy progress.');
+    console.log('PASS: nine ordered root topics/eight cities, porcelain/song/diary/drama first levels free, Beijing free, seven city gates, permanent complete-only rewards, duplicate/error/cancel/write failure, stale navigation, back stack and legacy progress.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
