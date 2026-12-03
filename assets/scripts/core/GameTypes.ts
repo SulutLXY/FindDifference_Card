@@ -120,6 +120,8 @@ export interface CityMeta {
     levels: Array<string | ChapterLevelEntry>;
     nextChapter?: string;
     legacyKeys?: string[];
+    /** 已合并章节的原首关，用于只记得旧章节、不含布局快照的老存档。 */
+    legacyEntries?: Record<string, string>;
 }
 
 /** 数组位置决定推关顺序；id 永久不变，name 和 folder 可独立修改。 */

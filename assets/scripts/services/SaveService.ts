@@ -336,7 +336,10 @@ export class SaveService {
         let lastPlayedLevelKey = previous.lastPlayedLevelKey;
         // 只记得旧章节、尚未记录具体关卡的玩家，也从该章原有内容继续。
         if (!lastPlayedLevelKey && lastPlayedCityKey && !cities.some(city => city.key === lastPlayedCityKey)) {
-            const oldIds = oldLayout[lastPlayedCityKey] ?? [];
+            const entry = cities.map(city => city.legacyEntries?.[lastPlayedCityKey!]).find(Boolean);
+            const owner = entry && cities.find(city => city.levels.some(dir => (city.levelIds?.[dir] ?? `${city.key}/${dir}`) === entry));
+            const ownerIds = owner ? owner.levels.map(dir => owner.levelIds?.[dir] ?? `${owner.key}/${dir}`) : [];
+            const oldIds = oldLayout[lastPlayedCityKey] ?? (entry ? ownerIds.slice(ownerIds.indexOf(entry)) : []);
             lastPlayedLevelKey = oldIds.find(id => unlocked.has(id) && !this.isCompleted(id)) ?? oldIds[0];
         }
         for (const city of cities) {

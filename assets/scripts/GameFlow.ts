@@ -2888,6 +2888,7 @@ export class GameFlow extends Component {
             levelNames,
             nextChapter: meta.nextChapter,
             legacyKeys: meta.legacyKeys,
+            legacyEntries: meta.legacyEntries,
             levelsLoaded: false,
             levelConfigs: [],
         };

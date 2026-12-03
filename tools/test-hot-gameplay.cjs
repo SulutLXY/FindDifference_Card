@@ -11,9 +11,10 @@ const revisions = new Map(fs.existsSync(revisionsRoot) ? fs.readdirSync(revision
     .filter(file => file.endsWith('.json') && !file.endsWith('.before.json')).sort()
     .flatMap(file => read(`${revisionsRoot}/${file}`).updatedLevels ?? []).map(row => [row.target, row]) : []);
 const chapter = index.chapters[map.chapter], root = `assets/Bundle/levels/${map.chapter}`;
-assert.equal(chapter.levels.length, 40);
+assert.equal(chapter.levels.length, 95);
 assert.deepEqual(chapter.levels.slice(0, 2), map.preservedLevels.slice(0, 2));
-assert.deepEqual(chapter.levels.slice(12), map.preservedLevels.slice(2));
+const mergedIds = new Set(read('config/hot-annual-merge-2026-12-03.json').sourceBefore.levels.map(e => e.id));
+assert.deepEqual(chapter.levels.filter(e => !mergedIds.has(e.id)).slice(12), map.preservedLevels.slice(2));
 const currentOrder = ['模仿小猴姿勢', '抽纸挑战', '沙县爱情故事', '功夫小咪', '选到一样就买',
     '上课偷吃挑战', '挑战切超长蛋挞', '秋日收藏', '异世界来了个年轻人', '词不一样就跑步'];
 assert.deepEqual(chapter.levels.slice(2, 12).map(entry => entry.id), currentOrder.map(name => map.levels.find(entry => entry.name === name).id));
@@ -22,7 +23,7 @@ assert.deepEqual(map.levels.map(entry => entry.name), ['模仿小猴姿勢', '�
     '选到一样就买', '上课偷吃挑战', '挑战切超长蛋挞', '秋日收藏', '词不一样就跑步']);
 assert.equal(map.imageExport.quality, 8); assert.equal(map.imageExport.qualityScale, 12);
 assert.ok(map.imageExport.encoder.startsWith('Photoshop '));
-assert.equal(new Set(Object.values(index.chapters).flatMap(chapter => chapter.levels.map(entry => entry.id))).size, 436);
+assert.equal(new Set(Object.values(index.chapters).flatMap(chapter => chapter.levels.map(entry => entry.id))).size, 466);
 let differences = 0;
 for (const row of map.levels) {
     const source = path.join(map.source, row.sourceFolder, row.sourceConfig);
