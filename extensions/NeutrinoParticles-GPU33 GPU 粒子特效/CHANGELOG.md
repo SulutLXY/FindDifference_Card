@@ -1,0 +1,9 @@
+# Changelog
+
+## CurrentVersion
+
+- Initial release of `neutrinoparticles-gpu33`: GPU33 effects of the NeutrinoParticles Editor in Cocos Creator 3.8 web builds (WebGL2), the editor's Scene view and the preview. An effect is a component generated for every exported `.shader`; in 3D it takes its place in the transparent queue and is hidden by opaque geometry, in 2D (under a Canvas) it draws in sibling order with masks and Sorting2D. Every camera that renders it draws it, render textures included. Textures come from the project's assets (sprite frames, atlases); in a build they load from an asset bundle — the bundle that holds the effect folder, or, for a folder outside any bundle, its `textures/` folder, which the extension marks as a bundle of its own. The core is WebAssembly by default; asm.js can be chosen per project. Both the legacy pipeline (3.8.x) and the custom pipeline (3.8.4 and newer) are supported; native builds and WebGL1 are not (issue #429)
+
+- A 2D effect that no camera sees (its node on a layer outside every camera's visibility, such as `DEFAULT` under a Canvas) warns once in the console instead of silently drawing nothing. The **Pipeline Mode** choices read `Auto`, `Screen 2D` and `World 3D`, so they are not taken for the Cocos layers of similar names (`NeutrinoGpuPipelineMode.SCREEN_2D` in code) (issue #429)
+
+- The effect component has the script API of the PIXI GPU33 `Effect`: emitter properties (`setPropertyInAllEmitters`, `setPropertyInEmitter`, `getPropertyFromAllEmitters`, `enumerateEmitterProperties`), `pauseGenerators`/`unpauseGenerators`, `resetPosition`, particle counting (`trackNumParticles`, `getNumParticles`) and `hasActiveParticles`. Values set before the effect is built (in `onLoad`/`start`) or before a rebuild are kept and applied to every build from its first frame (issue #429)

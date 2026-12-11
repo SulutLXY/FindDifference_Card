@@ -18,3 +18,13 @@
 原生自动加载、展示后重建、未展示不可销毁及平台频控依据：[抖音插屏广告注意事项](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/ads/interstitial-ad/interstitial-ad-notice)。本次未进行新构建或真机广告展示验证。
 
 官方当前限制：启动前 30 秒禁止插屏，两次插屏间隔 60 秒，展示过激励视频后展示插屏也需间隔 60 秒。立即请求不等于保证每次都能展示；频控或无填充由平台返回，不能通过客户端取消保护来绕过。
+
+## 2026-12-01 PC 直播伴侣激励兼容
+
+依据[直播伴侣接入指南](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/pc-game/tutorial)，伴侣为无广模式，激励动作默认完成；[普通 PC 抖音](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/pc-game/game-tutorial)则不支持广告接口。PC 不弹真实广告属于平台限制。
+
+原先激励流程仅按手机接口检查 `canIUse` / `isEnded`，伴侣环境可能显示“当前环境不支持激励视频广告，请使用真机预览”或无法完成奖励。现新增 `pcAdRuntime`：以官方场景 `029003` 或 `windows + Douyin` 识别伴侣，直接返回标记 `simulated=true` 的完成结果，沿用 `GameFlow.requestReward` 的并发、预览、资格及奖励持久化规则；日志为 `[RewardedAd] PC直播伴侣无广完成`。不会产生真实广告播放或广告收入。
+
+`douyin_web` 优先识别为普通 PC 抖音；只有 Windows 而没有伴侣证据时也不会自动发奖，改为明确提示 PC 不支持广告。手机及 IDE 继续校验真实广告回调，取消/失败/缺少完成标记均不发奖。PC 插屏继续跳过。旧属性 `isPcCompanion` 保留既有广义 PC 能力限制语义，广告分支使用新属性区分具体宿主。
+
+验证：`node tools/test-pc-ad-runtime.cjs` 覆盖伴侣能力探测失败时仍按无广规则完成、普通 PC 不发奖、系统/场景读取独立容错、提示/加时/复活/体力/解锁/签到回调单次执行、预览和互斥，以及手机/IDE 广告完成、取消、错误。需重新构建部署后，在直播伴侣点击对应入口确认奖励及新日志；本次尚未进行 PC 客户端实测。

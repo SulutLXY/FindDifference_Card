@@ -100,12 +100,24 @@ export class PlatformService {
         });
     }
 
+    /** 广告必须区分直播伴侣（官方无广发奖）与 PC 抖音（接口不支持）。 */
+    public get pcAdRuntime(): 'companion' | 'desktop' | null {
+        if (this.kind !== 'douyin') return null;
+        let info: any = {}, scene = '';
+        try { info = this._host.tt.getSystemInfoSync?.() ?? {}; } catch { /* 仍可独立检查入口 */ }
+        try { scene = String(this._host.tt.getLaunchOptionsSync?.().scene ?? ''); } catch { /* 仍可检查宿主 */ }
+        const platform = String(info.platform ?? '').toLowerCase();
+        const appName = String(info.appName ?? '').toLowerCase();
+        if (platform === 'devtools' || platform === 'ios' || platform === 'android') return null;
+        if (appName === 'douyin_web') return 'desktop';
+        if (scene === '029003' || (platform === 'windows' && appName === 'douyin')) return 'companion';
+        // 只有 Windows、没有伴侣证据时不自动发奖。
+        return platform === 'windows' ? 'desktop' : null;
+    }
+
+    /** 兼容既有 PC 能力限制调用点；广告使用 pcAdRuntime 区分具体宿主。 */
     public get isPcCompanion(): boolean {
-        if (this.kind !== 'douyin') return false;
-        try {
-            return this._host.tt.getSystemInfoSync?.().platform === 'windows'
-                || String(this._host.tt.getLaunchOptionsSync?.().scene) === '029003';
-        } catch { return false; }
+        return this.pcAdRuntime !== null;
     }
 
     /** Prepare login before a click, so subscription retains the user gesture. */
@@ -449,6 +461,17 @@ export class PlatformService {
         if (this._interstitialLoading) this._finishInterstitial?.();
         if (this._interstitialBusy) return { success: false, completed: false, simulated: false, reason: '请先关闭插屏广告' };
         if (this._rewardedBusy) return { success: false, completed: false, simulated: false, reason: '请先完成当前视频' };
+
+        const pcRuntime = this.pcAdRuntime;
+        if (pcRuntime === 'companion') {
+            // 官方伴侣规则：无真实广告，直接完成激励动作；仍由业务层校验资格并持久化奖励。
+            console.info('[RewardedAd] PC直播伴侣无广完成', { placement: _placement, simulated: true });
+            return { success: true, completed: true, simulated: true };
+        }
+        if (pcRuntime === 'desktop') {
+            console.info('[RewardedAd] PC抖音不支持广告', { placement: _placement });
+            return { success: false, completed: false, simulated: false, reason: 'PC抖音暂不支持广告，请在手机抖音中领取' };
+        }
 
         const kind = this.kind;
         const sdk = kind === 'wechat' ? this._host.wx : this._host.tt;

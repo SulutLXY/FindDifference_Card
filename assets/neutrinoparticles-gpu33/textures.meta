@@ -1,0 +1,12 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "53b739c4-ed1d-493b-89ed-3d830db5a453",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "neutrinoparticles-gpu33-textures-a6c588ff"
+  }
+}

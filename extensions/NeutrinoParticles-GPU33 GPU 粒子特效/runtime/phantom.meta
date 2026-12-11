@@ -1,0 +1,12 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "04958b79-dfbd-4a5b-bc7f-f2123aa11081",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "neutrinoparticles-gpu33-phantom"
+  }
+}

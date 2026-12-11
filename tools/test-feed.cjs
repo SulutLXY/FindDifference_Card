@@ -56,9 +56,9 @@ function methods(file, names, globals = {}) {
     assert.equal(config.contents.filter(c => c.scene === 1).length, 7);
     assert.equal(config.contents.filter(c => c.scene === 3).length, 7);
     assert.equal(config.acquisitionEnabled, true);
-    assert.equal(config.acquisitionContents.length, 20);
+    assert.equal(config.acquisitionContents.length, 21);
     const allIds = [...config.contents, ...config.acquisitionContents].map(c => c.contentID);
-    assert.equal(new Set(allIds).size, 41);
+    assert.equal(new Set(allIds).size, 42);
     const energyPlan = setup({ subscribed: true });
     energyPlan.service.configure(config, dailyConfig);
     await energyPlan.service.onLevelEntered('first');
