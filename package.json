@@ -5,13 +5,24 @@
   "creator": {
     "version": "3.8.8"
   },
-  "dependencies": {},
   "scripts": {
     "version:sync": "node tools/sync-app-version.cjs",
     "test:version": "node tools/test-app-version.cjs",
     "web:package": "node tools/package-web-release.cjs",
     "remote:package": "node tools/package-remote-update.cjs",
     "test:remote-update": "node tools/test-remote-update.cjs",
-    "test:event-tips": "node tools/test-event-tips.cjs"
+    "test:event-tips": "node tools/test-event-tips.cjs",
+    "wechat:doctor": "node tools/wechat-dev.cjs doctor",
+    "wechat:build": "node tools/wechat-dev.cjs build",
+    "wechat:check": "node tools/wechat-dev.cjs check",
+    "wechat:preview": "node tools/wechat-dev.cjs preview",
+    "wechat:logs": "node tools/wechat-dev.cjs logs",
+    "wechat:screenshot": "node tools/wechat-dev.cjs screenshot",
+    "wechat:stop": "node tools/wechat-dev.cjs stop",
+    "test:wechat": "node tools/test-wechat.cjs"
+  },
+  "devDependencies": {
+    "ejs": "3.1.10",
+    "typescript": "5.8.3"
   }
 }

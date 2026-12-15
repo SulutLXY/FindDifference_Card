@@ -1,3 +1,5 @@
+'use strict';
+
 function __initApp () {  // init app
 globalThis.__wxRequire = require;  // FIX: require cannot work in separate engine 
 require('./web-adapter');
@@ -24,8 +26,8 @@ if (canvas){
     canvas.width = _w;
     canvas.height = _h;
 }
-// Adjust initial canvas size
-if (canvas && window.devicePixelRatio >= 2) {canvas.width *= info.devicePixelRatio; canvas.height *= info.devicePixelRatio;}
+// Cocos 3.8.8's screen adapter owns framebuffer sizing and applies pixelRatio.
+// Multiplying here duplicates DPR; info.devicePixelRatio is not a wx system field.
 
 const importMap = require("<%= importMapFile%>").default;
 System.warmup({
