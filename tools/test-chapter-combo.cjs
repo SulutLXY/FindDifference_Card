@@ -12,13 +12,18 @@ class AudioClip {
     decRef() { assert.ok(this.refs > 0); this.refs--; }
 }
 const files = new Map(), requests = [], scans = [], warnings = [];
-for (const [chapter, group] of [['qing-hua-ci', 'Combo _F_type_QHC01'], ['meng-chong-san-guo', 'Combo _F_type_SG01']]) {
+const chapters = {
+    'qing-hua-ci': {group:'Combo _F_type_QHC01', tiers:[2,3,2,3,3]},
+    'meng-chong-san-guo': {group:'Combo _F_type_SG01', tiers:[2,3,1,3,2]},
+    'xun-song-ji': {group:'Combo _F_type_XSJ01', tiers:[4,4,4,4,4]},
+};
+for (const [chapter, {group, tiers}] of Object.entries(chapters)) {
     const root = `assets/Bundle/levels/${chapter}/Combo _F_type/${group}`;
     const paths = fs.readdirSync(root).filter(file => /\.mp3$/i.test(file)).map(file => {
         assert.equal(JSON.parse(fs.readFileSync(`${root}/${file}.meta`)).importer, 'audio-clip');
         return `Combo _F_type/${group}/${file.replace(/\.mp3$/i, '')}`;
     });
-    assert.equal(paths.length, chapter === 'qing-hua-ci' ? 13 : 11);
+    assert.equal(paths.length, tiers.reduce((total, count) => total + count, 0));
     files.set(chapter, paths);
 }
 files.set('plain', []);
@@ -71,13 +76,13 @@ function finish(error = null) {
 }
 (async () => {
     const f = flow();
-    for (const chapter of ['qing-hua-ci', 'meng-chong-san-guo']) {
+    for (const chapter of Object.keys(chapters)) {
         f._chapterComboGroup = await f._resolveChapterComboGroup({ key: chapter }, 'select');
         assert.equal(f._chapterComboGroup.chapterBundle, chapter);
         assert.equal(requests.length, 0, 'Index scans must not download all audio');
         const previous = f._chapterComboGroup;
         assert.equal((await f._resolveChapterComboGroup({ key: chapter }, 'retry')).name, previous.name);
-        assert.deepEqual(Array.from(previous.variants, ([stage, paths]) => paths.length), chapter === 'qing-hua-ci' ? [2,3,2,3,3] : [2,3,1,3,2]);
+        assert.deepEqual(Array.from(previous.variants, ([stage, paths]) => paths.length), chapters[chapter].tiers);
         for (let stage = 1; stage <= 5; stage++) {
             const pending = f._loadComboClip(stage); await flush();
             assert.ok(f._contentBundles.users.has(chapter), 'Hold bundle during asynchronous load');
@@ -110,7 +115,7 @@ function finish(error = null) {
         f.playSuccessTone(99); await flush();
         assert.ok(f.played.at(-1).endsWith('_05'), 'Combo over five stays at stage five');
     }
-    assert.equal(f._chapterComboClips.size, 24);
+    assert.equal(f._chapterComboClips.size, 44);
     f._chapterComboGroup = await f._resolveChapterComboGroup({ key: 'plain' }, 'select');
     assert.equal(f._chapterComboGroup, null);
     f._updateComboGroup(f._cities[0], 0);
@@ -163,6 +168,6 @@ function finish(error = null) {
     const destroy = cls.members.find(m => m.name?.getText(tree) === 'onDestroy').getText(tree);
     assert.ok(destroy.includes('for (const clip of this._chapterComboClips) clip.decRef()'));
     for (const owner of [f, g]) { for (const clip of owner._chapterComboClips) clip.decRef(); owner._chapterComboClips.clear(); }
-    assert.deepEqual([...new Set(scans)].sort(), ['meng-chong-san-guo', 'partial', 'plain', 'qing-hua-ci', 'sparse']);
-    console.log('PASS: actual QHC/SG five-stage assets, chapter-only discovery/loading, scoped cache/ref lifetime, retry, fallback, mute and stale-playback guards.');
+    assert.deepEqual([...new Set(scans)].sort(), ['meng-chong-san-guo', 'partial', 'plain', 'qing-hua-ci', 'sparse', 'xun-song-ji']);
+    console.log('PASS: actual QHC/SG/XSJ five-stage assets, chapter-only discovery/loading, scoped cache/ref lifetime, retry, fallback, mute and stale-playback guards.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

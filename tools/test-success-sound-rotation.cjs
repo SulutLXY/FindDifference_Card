@@ -9,7 +9,8 @@ class AudioClip {
     decRef() { this.refs--; }
 }
 const roots = {MainGameSources: 'assets/PleyGame', 'qing-hua-ci': 'assets/Bundle/levels/qing-hua-ci',
-    'meng-chong-san-guo': 'assets/Bundle/levels/meng-chong-san-guo'};
+    'meng-chong-san-guo': 'assets/Bundle/levels/meng-chong-san-guo', 'xun-song-ji': 'assets/Bundle/levels/xun-song-ji'};
+const dedicatedChapters = ['qing-hua-ci', 'meng-chong-san-guo', 'xun-song-ji'];
 const files = new Map();
 function scan(root, prefix = '') {
     return fs.readdirSync(root, {withFileTypes: true}).flatMap(entry => {
@@ -70,7 +71,7 @@ function noAdjacent(values) {
         assert.ok(values.every(path => path.endsWith(`_0${stage}`)), 'Keep the requested combo tier');
         noAdjacent(values);
     }
-    for (const chapter of ['qing-hua-ci', 'meng-chong-san-guo']) {
+    for (const chapter of dedicatedChapters) {
         const b = setup();
         b.f._chapterComboGroup = await b.f._resolveChapterComboGroup({key: chapter}, 'select');
         assert.equal(b.queue.length, 0, 'Discover metadata without preloading every sound');
@@ -123,7 +124,7 @@ function noAdjacent(values) {
     assert.equal(e.queue.length, 0);
     assert.equal(JSON.stringify(Array.from(e.f._successSoundBags)), bag, 'Muted answers neither download nor consume sound choices');
     const switched=setup();
-    for(const chapter of ['qing-hua-ci','meng-chong-san-guo']) {
+    for(const chapter of dedicatedChapters) {
         switched.f._chapterComboGroup=await switched.f._resolveChapterComboGroup({key:chapter},'select');
         switched.f.playRightSound();await switched.settle();assert.ok(switched.played.at(-1).startsWith(chapter+':'));
     }

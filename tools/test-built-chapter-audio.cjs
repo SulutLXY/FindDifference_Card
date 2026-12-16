@@ -35,14 +35,14 @@ async function audit(buildDirectory) {
     const context = { console, ...Object.fromEntries([...aliases].map(name => [name, AudioClip])) };
     const functions = Object.fromEntries([...methods].map(([name, source]) => [name, vm.runInNewContext(`(${source})`, context)]));
     const result = [];
-    for (const chapter of ['qing-hua-ci', 'meng-chong-san-guo']) {
+    for (const [chapter, expectedCount] of [['qing-hua-ci', 13], ['meng-chong-san-guo', 11], ['xun-song-ji', 20]]) {
         const relative = `${chapter}/config.${settings.assets.bundleVers[chapter]}.json`;
         const configFile = [path.join(build, 'remote', relative), path.join(path.dirname(build), 'remote', relative)]
             .find(fs.existsSync);assert.ok(configFile, `Missing matching ${chapter} bundle config`);
         const config = read(configFile), paths = Object.values(config.paths)
             .filter(value => config.types[value[1]] === 'cc.AudioClip' && /^Combo _F_type\/.+_0[1-5]$/.test(value[0]))
             .map(value => value[0]).sort();
-        assert.equal(paths.length, chapter === 'qing-hua-ci' ? 13 : 11);
+        assert.equal(paths.length, expectedCount);
         const variants = new Map(), stages = new Map();
         for (const value of paths) {
             const tier = Number(value.slice(-1));if (!variants.has(tier)) variants.set(tier, []);

@@ -1,0 +1,371 @@
+{
+  "chapter": "xun-song-ji",
+  "encoder": "ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "bitrateKbps": 128,
+  "sampleRate": 44100,
+  "channels": 2,
+  "files": [
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ01_01.WAV",
+      "sourceSha256": "763c9576acac124e66bbc962a6a8500cc738798a70ce09394ae6fc64a6db1350",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ01_01.mp3",
+      "tier": 1,
+      "sha256": "2192481deeec0b2167c345721596b8ba033426205fe163abcde60cdcd375208a",
+      "uuid": "f9707976-0986-532d-b2cb-9d1ea57c7821",
+      "beforeBytes": 143438,
+      "afterBytes": 14254,
+      "before": {
+        "duration": 0.8126984126984127,
+        "rms": 0.1563944786957965
+      },
+      "after": {
+        "duration": 0.8126984126984127,
+        "rms": 0.14853202139314117
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ01_02.WAV",
+      "sourceSha256": "8b46c4a399e64ab271ea87cfff784f6551a29b7283e4fb230b35ee58325474ea",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ01_02.mp3",
+      "tier": 2,
+      "sha256": "d2e12303246626a87c769c4463217761f4d6369d0b3383626f31bb24dd8e8b78",
+      "uuid": "ff9e9dae-8ace-582c-a3c7-2573dd22df0a",
+      "beforeBytes": 106574,
+      "afterBytes": 10911,
+      "before": {
+        "duration": 0.603718820861678,
+        "rms": 0.16465897127092705
+      },
+      "after": {
+        "duration": 0.603718820861678,
+        "rms": 0.15647752073905213
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ01_03.WAV",
+      "sourceSha256": "0b850b48545f475cbfb9cb11ebe3babb7790c8b9caf1a5c16e8c9770761e2160",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ01_03.mp3",
+      "tier": 3,
+      "sha256": "dd963b151721c71ac8dcf8ad26a0727d2fc98ba3fcbebf47c4cae81671d3d9bd",
+      "uuid": "1a0e2112-a06b-5313-a0be-773f3156d170",
+      "beforeBytes": 131150,
+      "afterBytes": 13000,
+      "before": {
+        "duration": 0.7430385487528345,
+        "rms": 0.2017395099305316
+      },
+      "after": {
+        "duration": 0.7430385487528345,
+        "rms": 0.1916509649024927
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ01_04.WAV",
+      "sourceSha256": "89a165be5c54bed3e3e4da94077c2ba68ff0edeadca31576bbe98127d83b17d5",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ01_04.mp3",
+      "tier": 4,
+      "sha256": "35deced1f17edada30c5a0b25a183546d2be1603a95b9ac2f4337cb2eab553ee",
+      "uuid": "8ba9981e-14b4-56a9-92fe-057a13b5fd29",
+      "beforeBytes": 143438,
+      "afterBytes": 14254,
+      "before": {
+        "duration": 0.8126984126984127,
+        "rms": 0.22050846166836818
+      },
+      "after": {
+        "duration": 0.8126984126984127,
+        "rms": 0.20945462866394654
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ01_05.WAV",
+      "sourceSha256": "a00bd2176f43f85e9fbdbee9763ac2ed3da82103b0a860a80490af3fba9f395b",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ01_05.mp3",
+      "tier": 5,
+      "sha256": "31ef6c8c90a481e7cbe418b7306b6a0886befab451393ced61c8a5b7ee4b7f93",
+      "uuid": "2eab35c8-146d-5c10-b345-c5fa8ebb6c9e",
+      "beforeBytes": 155726,
+      "afterBytes": 15090,
+      "before": {
+        "duration": 0.8823582766439909,
+        "rms": 0.1798501889085158
+      },
+      "after": {
+        "duration": 0.8823582766439909,
+        "rms": 0.17090301487611592
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ02_01.WAV",
+      "sourceSha256": "e254ffaebb9fa905cb649f8cc40ce69be9a2dd8f8ea8b4b10885c1ba985d6678",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ02_01.mp3",
+      "tier": 1,
+      "sha256": "de8dd977dd0c6a28de9915bb7ed4075ffb74b18a01c5a5dc8677e089ad34270c",
+      "uuid": "c2b4a918-e2c5-5cc2-9a87-173e9643b167",
+      "beforeBytes": 131150,
+      "afterBytes": 13000,
+      "before": {
+        "duration": 0.7430385487528345,
+        "rms": 0.19187900547121442
+      },
+      "after": {
+        "duration": 0.7430385487528345,
+        "rms": 0.18218928449050925
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ02_02.WAV",
+      "sourceSha256": "df081d32268bf7215c05fb73288efc13c95381034932160ccbfe7734143e1661",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ02_02.mp3",
+      "tier": 2,
+      "sha256": "8d6d9121a2647429931204c8f00370c2d8a54cca98ee9f53ed66d2190f91c425",
+      "uuid": "234dc290-2bab-5708-8608-184a87d7b117",
+      "beforeBytes": 249934,
+      "afterBytes": 23867,
+      "before": {
+        "duration": 1.4164172335600906,
+        "rms": 0.09063253492213777
+      },
+      "after": {
+        "duration": 1.4164172335600906,
+        "rms": 0.08613735619759784
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ02_03.WAV",
+      "sourceSha256": "065fb0ead3d7a993dc61bbe81ddc576b1a10b0c5f04b9ff8e2328a1f073887ac",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ02_03.mp3",
+      "tier": 3,
+      "sha256": "e402239e9abfa2745407c0b2793a6db0fbcdac039f599533db133c6f88526c8d",
+      "uuid": "913a9596-6602-5bce-9cde-f8ab1af0afbe",
+      "beforeBytes": 118862,
+      "afterBytes": 11746,
+      "before": {
+        "duration": 0.6733786848072563,
+        "rms": 0.1680749277763542
+      },
+      "after": {
+        "duration": 0.6733786848072563,
+        "rms": 0.15960484387163978
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ02_04.WAV",
+      "sourceSha256": "ad38ec4046aa08d04ca31cb128d5045950407f6f4cd0ebe4d98786e9e07a4140",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ02_04.mp3",
+      "tier": 4,
+      "sha256": "1e8b82e3922d6ba7684a191d51e440247424478140d23c85db9fc30d9ab42515",
+      "uuid": "c92fa068-d371-5092-980b-56024ace1682",
+      "beforeBytes": 168014,
+      "afterBytes": 16344,
+      "before": {
+        "duration": 0.9520181405895691,
+        "rms": 0.17277054679390244
+      },
+      "after": {
+        "duration": 0.9520181405895691,
+        "rms": 0.16420115022143578
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ02_05.WAV",
+      "sourceSha256": "0b6188192dc224ef4c5e728117088a6dfef91be3ec7700b0345305da20363ab5",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ02_05.mp3",
+      "tier": 5,
+      "sha256": "5bb974be800951e2d7fd71580da8131910181614d55a61050f09e871fa56666b",
+      "uuid": "3540620a-03bd-5dc2-8e7f-ad425cda43dc",
+      "beforeBytes": 172110,
+      "afterBytes": 16762,
+      "before": {
+        "duration": 0.9752380952380952,
+        "rms": 0.18898333118018995
+      },
+      "after": {
+        "duration": 0.9752380952380952,
+        "rms": 0.17948595891310026
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ03_01.WAV",
+      "sourceSha256": "2ea8a77ac79a93719c53627d9a2fe13ad835c3796b0d598c60f488f259621015",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ03_01.mp3",
+      "tier": 1,
+      "sha256": "bd7175accd494de525cf10b5e286ac3f34a0c95f76931cfb54aa891ef87dca10",
+      "uuid": "af2f8b84-658a-5c6e-a1fe-c18366652653",
+      "beforeBytes": 147534,
+      "afterBytes": 14254,
+      "before": {
+        "duration": 0.8359183673469388,
+        "rms": 0.22505076234440444
+      },
+      "after": {
+        "duration": 0.8359183673469388,
+        "rms": 0.21379995947958058
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ03_02.WAV",
+      "sourceSha256": "2f4d72bcd9c44a4c2b6f84d954ab7944832c6de18c838452b0a1c8728736f7ba",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ03_02.mp3",
+      "tier": 2,
+      "sha256": "bce9b3fd483c445548b12febe86f11469507cd6660998161dd89f96bd69df57c",
+      "uuid": "05016433-b39d-5c12-839e-f50b3bfe91dd",
+      "beforeBytes": 143438,
+      "afterBytes": 14254,
+      "before": {
+        "duration": 0.8126984126984127,
+        "rms": 0.18473641744384034
+      },
+      "after": {
+        "duration": 0.8126984126984127,
+        "rms": 0.17542882729415935
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ03_03.WAV",
+      "sourceSha256": "509053030ff614949fd6745ccd8c4297f530e98ddee0f7bec786812d7c9e2b97",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ03_03.mp3",
+      "tier": 3,
+      "sha256": "a17843950f3152f42fcc6ccaf0505801c213ccb8f2dd9294af3eff459951c8b4",
+      "uuid": "c0c92001-00ab-5605-9ed8-c84f93363f0a",
+      "beforeBytes": 168014,
+      "afterBytes": 16344,
+      "before": {
+        "duration": 0.9520181405895691,
+        "rms": 0.1866625902468115
+      },
+      "after": {
+        "duration": 0.9520181405895691,
+        "rms": 0.1773038845355847
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ03_04.WAV",
+      "sourceSha256": "903587deb64b1597d9596a0f5979a7a649c438b7d4af8f75c1eac2913a3a1611",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ03_04.mp3",
+      "tier": 4,
+      "sha256": "760b00fabbb55b534a52c59bb3be893fde92e38c99110417fba4a3908fd765eb",
+      "uuid": "f81bab12-6738-5544-a879-3485de3c254e",
+      "beforeBytes": 155726,
+      "afterBytes": 15090,
+      "before": {
+        "duration": 0.8823582766439909,
+        "rms": 0.1302893540357065
+      },
+      "after": {
+        "duration": 0.8823582766439909,
+        "rms": 0.12374131680047756
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ03_05.WAV",
+      "sourceSha256": "b0fe435d58aed41b3653c17b6e8ea47cc3013d451865cde3c728d22300f7c660",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ03_05.mp3",
+      "tier": 5,
+      "sha256": "90116ef4a1afe92b60f29b3f8f7edc7db74f93579c668d347b6e3668b76ed286",
+      "uuid": "8c79e206-3824-5ff6-b3e9-90e58651d823",
+      "beforeBytes": 188494,
+      "afterBytes": 18016,
+      "before": {
+        "duration": 1.0681179138321995,
+        "rms": 0.20429365448330697
+      },
+      "after": {
+        "duration": 1.0681179138321995,
+        "rms": 0.19417233875994655
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ04_01.WAV",
+      "sourceSha256": "8fee851da7eb8c59bfd3f2ddbe5eb6dc657860a15de339e8b438c198a9757d80",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ04_01.mp3",
+      "tier": 1,
+      "sha256": "00689b05f413814b7edb95f78376c39c006806c006a93cdd85d625241c4f15c1",
+      "uuid": "8142769e-9192-5654-b60a-ab61cac7792a",
+      "beforeBytes": 114766,
+      "afterBytes": 11328,
+      "before": {
+        "duration": 0.6501587301587302,
+        "rms": 0.101618839669434
+      },
+      "after": {
+        "duration": 0.6501587301587302,
+        "rms": 0.09651649987715497
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ04_02.WAV",
+      "sourceSha256": "d535eb645dfb21783fde6eb6a1c04ce10b8e2671cd0a9d183bbadcd37ed337ac",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ04_02.mp3",
+      "tier": 2,
+      "sha256": "6fdaaa9a9f4aa643b35f9fde46c10a0743f837e810676d6dddd6b46bb90a8153",
+      "uuid": "131a4d1a-5af4-53eb-ac69-d0025061039a",
+      "beforeBytes": 114766,
+      "afterBytes": 11328,
+      "before": {
+        "duration": 0.6501587301587302,
+        "rms": 0.1208649131355604
+      },
+      "after": {
+        "duration": 0.6501587301587302,
+        "rms": 0.11480642659439282
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ04_03.WAV",
+      "sourceSha256": "00d0747b8e597eede22c0c0bc443335e4f8d3508a907c24b5ee1e9b9f10c575d",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ04_03.mp3",
+      "tier": 3,
+      "sha256": "3d16fb369a7e5dafdcd31fefdd0a586260d6c90cc89b5510220c378a71f662c3",
+      "uuid": "332f0ca2-62bc-5ecb-828c-8d6aea9ce78a",
+      "beforeBytes": 139342,
+      "afterBytes": 13836,
+      "before": {
+        "duration": 0.7894784580498866,
+        "rms": 0.13197205011555452
+      },
+      "after": {
+        "duration": 0.7894784580498866,
+        "rms": 0.1254440845257943
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ04_04.WAV",
+      "sourceSha256": "8602c670ddb8d047c8273fd99596d8c9d48437fd628ae79a086fe6f21cda2187",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ04_04.mp3",
+      "tier": 4,
+      "sha256": "8494d370ef767a52e7b4bde24fbe60b19e8950f1f797aaff533679a0ff4351ca",
+      "uuid": "5182d729-1973-5693-a4d0-63d7816c7273",
+      "beforeBytes": 196686,
+      "afterBytes": 18852,
+      "before": {
+        "duration": 1.1145578231292517,
+        "rms": 0.1131504886677291
+      },
+      "after": {
+        "duration": 1.1145578231292517,
+        "rms": 0.10742300593373763
+      }
+    },
+    {
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\队长\\voice_Combo_type_XSJ04_05.WAV",
+      "sourceSha256": "f48baf36e25c683a9249c39fde5cbedfb03e878e6a439821c55fafafc68b5b1a",
+      "target": "assets/Bundle/levels/xun-song-ji/Combo _F_type/Combo _F_type_XSJ01/voice_Combo_type_XSJ04_05.mp3",
+      "tier": 5,
+      "sha256": "0ef5f9c2075422d75e25135cd3d002d251e7c4884e8d16dc62b148ef29fe94bc",
+      "uuid": "60e495be-35c9-573b-83d1-25460b69e4d2",
+      "beforeBytes": 155726,
+      "afterBytes": 15090,
+      "before": {
+        "duration": 0.8823582766439909,
+        "rms": 0.11018118321092363
+      },
+      "after": {
+        "duration": 0.8823582766439909,
+        "rms": 0.1046539034326
+      }
+    }
+  ],
+  "beforeBytes": 3044888,
+  "afterBytes": 297620
+}
