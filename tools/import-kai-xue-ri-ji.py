@@ -113,8 +113,10 @@ def run(apply=False, check=False, refresh_cover=False):
         writer.image(cover, resize(images[(rows[0]['folder'], 'scene-a')], (612, 400)))
     order = read(ROOT / 'config/chapter-order.json')
     for part in ['chapters', 'navigation']:
-        order[part] = [k for k in order[part] if k != KEY]
-        order[part].insert(order[part].index('xun-song-ji') + 1, KEY)
+        # 内容增量同步保留人工调整后的顺序；首次发布的新入口放在网络热点后。
+        if KEY not in order[part]:
+            anchor = 'wang-luo-re-dian' if part == 'navigation' else 'xun-song-ji'
+            order[part].insert(order[part].index(anchor) + 1, KEY)
     order.setdefault('badges', {})[KEY] = 'new'
     writer.json(ROOT / 'config/chapter-order.json', order)
     writer.json(ROOT / 'config/kai-xue-ri-ji-import.json', {'chapter': KEY, 'name': '开学日记', 'source': str(SOURCE),

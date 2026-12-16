@@ -117,6 +117,30 @@ class ManifestTests(unittest.TestCase):
                     self.assertEqual(manifest.main(), 1)
                     self.assertEqual(index.read_bytes(), baseline)
 
+    def test_hidden_chapter_keeps_content_and_rejects_bad_ownership(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'levels'
+            order, index = Path(directory) / 'order.json', Path(directory) / 'cities.json'
+            config = {'chapters': ['city-A', 'city-B'], 'navigation': ['city-A'], 'hiddenChapters': ['city-B']}
+            for key in config['chapters']:
+                folder = root / key / 'configs'
+                folder.mkdir(parents=True)
+                (folder / 'city.json').write_text(json.dumps({'name': key, 'levels': []}), encoding='utf-8')
+            with patch.object(manifest, 'LEVELS_ROOT', str(root)), \
+                    patch.object(manifest, 'CITY_INDEX_PATH', str(index)), \
+                    patch.object(manifest, 'CHAPTER_ORDER_PATH', str(order)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                order.write_text(json.dumps(config), encoding='utf-8')
+                self.assertEqual(manifest.main(), 0)
+                built = json.loads(index.read_text(encoding='utf-8'))
+                self.assertEqual(built['navigation'], ['city-A'])
+                self.assertEqual(set(built['chapters']), {'city-A', 'city-B'})
+                baseline = index.read_bytes()
+                for invalid in [['missing'], ['city-B', 'city-B'], ['city-A', 'city-B'], [], 'city-B']:
+                    order.write_text(json.dumps({**config, 'hiddenChapters': invalid}), encoding='utf-8')
+                    self.assertEqual(manifest.main(), 1)
+                    self.assertEqual(index.read_bytes(), baseline)
+
     def test_named_levels_follow_explicit_order_and_reject_duplicates_without_writes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'levels'

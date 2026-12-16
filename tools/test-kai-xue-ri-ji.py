@@ -14,8 +14,8 @@ chapter_root = ROOT / 'assets/Bundle/levels' / key
 chapter = read(chapter_root / 'configs/city.json')
 assert chapter['name'] == '开学日记' and len(chapter['levels']) == 30
 assert index['chapters'][key] == {'key': key, **chapter}
-for order in [index['cities'], index['navigation']]:
-    assert order.index(key) == order.index('xun-song-ji') + 1
+assert key in index['cities']
+assert index['navigation'].index(key) == index['navigation'].index('wang-luo-re-dian') + 1
 assert index['badges'][key] == 'new'
 ids = [level['id'] for c in index['chapters'].values() for level in c['levels']]
 assert len(ids) == len(set(ids))

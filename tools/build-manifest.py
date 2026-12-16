@@ -187,6 +187,10 @@ def main():
     navigation = order_config.get('navigation', city_dirs)
     topics, owned = [], set()
     try:
+        hidden = order_config.get('hiddenChapters', [])
+        if (not isinstance(hidden, list) or any(not isinstance(key, str) or key not in city_dirs for key in hidden)
+                or len(set(hidden)) != len(hidden)):
+            raise ValueError('隐藏章节必须是已有实体章节且不能重复')
         if not isinstance(navigation, list) or not navigation or len(set(navigation)) != len(navigation):
             raise ValueError('顶层章节索引为空或重复')
         for key in navigation:
@@ -209,7 +213,9 @@ def main():
                 if child not in city_dirs or child in owned:
                     raise ValueError(f'城市子章节不存在或被重复引用: {child}')
                 owned.add(child)
-        if owned != set(city_dirs):
+        if owned & set(hidden):
+            raise ValueError('隐藏章节不能同时出现在顶层入口或专题中')
+        if owned | set(hidden) != set(city_dirs):
             raise ValueError('有城市未纳入顶层章节索引或专题子章节')
     except (OSError, ValueError, TypeError) as error:
         print(f'错误: 专题层级配置无效: {error}')

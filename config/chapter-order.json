@@ -1,12 +1,11 @@
 {
   "navigation": [
     "wang-luo-re-dian",
-    "qing-hua-ci",
+    "kai-xue-ri-ji",
     "chong-wu-gu-shi",
     "xun-song-ji",
-    "kai-xue-ri-ji",
-    "qu-wei-duan-ju",
     "meng-chong-san-guo",
+    "qu-wei-duan-ju",
     "lian-ai-mei-shi"
   ],
   "badges": {
@@ -34,5 +33,8 @@
     "guang-zhou",
     "cheng-du",
     "xi-an"
+  ],
+  "hiddenChapters": [
+    "qing-hua-ci"
   ]
 }
