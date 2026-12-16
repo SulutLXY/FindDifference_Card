@@ -1,78 +1,78 @@
 {
   "encoder": "ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
-  "bitrateKbps": 64,
+  "bitrateKbps": 128,
   "sampleRate": 44100,
   "channels": 2,
   "files": [
     {
-      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips01.WAV",
-      "sourceSha256": "f006d257b1a96d6aab655d5e47fd47c6c7d8972985a72cc55fcc0f9e06e366b9",
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\喵\\喵.WAV",
+      "sourceSha256": "9ff6e1680068b2b3c36dbc0e342eda8bc7632793d7d5413eb75948650a591bde",
       "target": "assets/PleyGame/voice/GamePlay/CatTips01.mp3",
-      "sha256": "e8d6dc60bf64ec72400a6b26d3431e9467775652d93a4101e0ad64fd4da47cd8",
+      "sha256": "e4449e0c2a9bd53c3629faad3d223c5148d52fe57f38dd956151de2d4083c2b7",
       "uuid": "c62eeb8d-b0da-51fb-ba2b-7a718487ea4a",
-      "beforeBytes": 159822,
-      "afterBytes": 7776,
+      "beforeBytes": 172110,
+      "afterBytes": 16762,
       "before": {
-        "duration": 0.905578231292517,
-        "rms": 0.11529572027433428
+        "duration": 0.9752380952380952,
+        "rms": 0.09086869449974283
       },
       "after": {
-        "duration": 0.905578231292517,
-        "rms": 0.11030850470171814
+        "duration": 0.9752380952380952,
+        "rms": 0.08633329405626049
       }
     },
     {
-      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips02.WAV",
-      "sourceSha256": "d4168cfd3c438132874463dccb6f9f8ce03bb1eda385c777460a6035664b004e",
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\喵\\喵1.WAV",
+      "sourceSha256": "bee619e7cdee5b2f5083f420ec1d312db3890140b149fdc9e0017f84ca51bebd",
       "target": "assets/PleyGame/voice/GamePlay/CatTips02.mp3",
-      "sha256": "5ceaad47e8dad7635e733100c32d7dbadf6b9980b83a7484107cdb05fdd6bcc0",
+      "sha256": "1dcbf44f49a23a8b6bc0ff980708fcdb5e0909b9c229c04b25f4d4c73e9f89b7",
       "uuid": "caa222af-9b40-5b70-aaec-189c21133880",
-      "beforeBytes": 188494,
-      "afterBytes": 9030,
+      "beforeBytes": 200782,
+      "afterBytes": 19270,
       "before": {
-        "duration": 1.0681179138321995,
-        "rms": 0.06399622722114957
+        "duration": 1.1377777777777778,
+        "rms": 0.08262569032297194
       },
       "after": {
-        "duration": 1.0681179138321995,
-        "rms": 0.06149972835087542
+        "duration": 1.1377777777777778,
+        "rms": 0.07851274017459295
       }
     },
     {
-      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips03.WAV",
-      "sourceSha256": "e2ea617b69d4280e93e9eb2ea789130075baff05ac4db1fb44469beee782293a",
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\喵\\喵2.WAV",
+      "sourceSha256": "1d778722c4fb70b3fc0c540584cf6e55919cd98530f0ac58ddfd8e77c458520f",
       "target": "assets/PleyGame/voice/GamePlay/CatTips03.mp3",
-      "sha256": "1f1c590267817f5ee064da4d506fa73d8de3a1c5a028413a2ab63e45d5d8b344",
+      "sha256": "9ff322fd685cb5ec851c17177f8085a199ef663bad2cff7e3b0c87c0a170b1ab",
       "uuid": "fca9630c-1275-574a-9cd2-b113b0ca3555",
-      "beforeBytes": 114766,
-      "afterBytes": 5686,
+      "beforeBytes": 106574,
+      "afterBytes": 10911,
       "before": {
-        "duration": 0.6501587301587302,
-        "rms": 0.09515575912422705
+        "duration": 0.603718820861678,
+        "rms": 0.07507933363519438
       },
       "after": {
-        "duration": 0.6501587301587302,
-        "rms": 0.09004337176664952
+        "duration": 0.603718820861678,
+        "rms": 0.0713654521257652
       }
     },
     {
-      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips04.WAV",
-      "sourceSha256": "c3faee5200418763bf766e0e19e14cf7df90273e6a8ec273b5ade22e3e98fbed",
+      "source": "D:\\AppData\\WeixinSave\\xwechat_files\\wxid_ms7vi7fri1g321_9354\\msg\\file\\2026-12\\寻宋记音频\\音频\\喵\\喵5.WAV",
+      "sourceSha256": "1869deec8ee80f669236bd44f3f23f6fa6c618fd83bad2d337ef4ae123a9ebc7",
       "target": "assets/PleyGame/voice/GamePlay/CatTips04.mp3",
-      "sha256": "7587678e20b539ed35e008daf17f8075985b3548c7273c4ad0c471af7667e7fe",
+      "sha256": "256d2fa17a1fea4e9e48f129bba8520f84d212cc01129782f6a898687d9458d3",
       "uuid": "1e740eac-1f1e-5ddc-9879-d72161d3dce5",
-      "beforeBytes": 159822,
-      "afterBytes": 7776,
+      "beforeBytes": 155726,
+      "afterBytes": 15090,
       "before": {
-        "duration": 0.905578231292517,
-        "rms": 0.206952799858835
+        "duration": 0.8823582766439909,
+        "rms": 0.05431349269373535
       },
       "after": {
-        "duration": 0.905578231292517,
-        "rms": 0.19643660481928096
+        "duration": 0.8823582766439909,
+        "rms": 0.051714785545383536
       }
     }
   ],
-  "beforeBytes": 622904,
-  "afterBytes": 30268
+  "beforeBytes": 635192,
+  "afterBytes": 62033
 }

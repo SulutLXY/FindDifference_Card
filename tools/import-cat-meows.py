@@ -8,7 +8,9 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path(r'D:\CocosCreator\Projects\猫叫')
+SOURCE = Path(r'D:\AppData\WeixinSave\xwechat_files\wxid_ms7vi7fri1g321_9354\msg\file\2026-12\寻宋记音频\音频\喵')
+SOURCE_NAMES = ['喵.WAV', '喵1.WAV', '喵2.WAV', '喵5.WAV']
+BITRATE_KBPS = 128
 TARGET = ROOT / 'assets/PleyGame/voice/GamePlay'
 
 
@@ -25,11 +27,11 @@ def decoded(path):
 
 if __name__ == '__main__':
     rows = []
-    for i in range(1, 5):
-        source, target = SOURCE / f'CatTips{i:02}.WAV', TARGET / f'CatTips{i:02}.mp3'
+    for i, source_name in enumerate(SOURCE_NAMES, start=1):
+        source, target = SOURCE / source_name, TARGET / f'CatTips{i:02}.mp3'
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         run(['ffmpeg', '-v', 'error', '-y', '-i', str(source), '-map_metadata', '-1', '-vn',
-             '-c:a', 'libmp3lame', '-b:a', '64k', '-ar', '44100', '-ac', '2', str(target)])
+             '-c:a', 'libmp3lame', '-b:a', f'{BITRATE_KBPS}k', '-ar', '44100', '-ac', '2', str(target)])
         before, after = decoded(source), decoded(target)
         assert abs(before['duration'] - after['duration']) < 0.06
         assert before['rms'] * 0.8 < after['rms'] < before['rms'] * 1.2
@@ -44,7 +46,7 @@ if __name__ == '__main__':
             'sha256': hashlib.sha256(target.read_bytes()).hexdigest(), 'uuid': identity,
             'beforeBytes': source.stat().st_size, 'afterBytes': target.stat().st_size, 'before': before, 'after': after})
     report = {'encoder': run(['ffmpeg', '-version']).decode().splitlines()[0],
-              'bitrateKbps': 64, 'sampleRate': 44100, 'channels': 2, 'files': rows,
+              'bitrateKbps': BITRATE_KBPS, 'sampleRate': 44100, 'channels': 2, 'files': rows,
               'beforeBytes': sum(x['beforeBytes'] for x in rows), 'afterBytes': sum(x['afterBytes'] for x in rows)}
     (ROOT / 'config/surprise-cat-audio-import.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({k: report[k] for k in ['beforeBytes', 'afterBytes']}, ensure_ascii=False))

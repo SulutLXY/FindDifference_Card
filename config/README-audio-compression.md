@@ -1,5 +1,7 @@
 # 音频压缩
 
+2026-12-16 素材替换：改用用户提供的 `寻宋记音频/音频/喵` 文件夹下四段 WAV，按 `喵.WAV → CatTips01.mp3`、`喵1.WAV → CatTips02.mp3`、`喵2.WAV → CatTips03.mp3`、`喵5.WAV → CatTips04.mp3` 替换。此次提高至 128 kbps MP3，保持 44.1 kHz、立体声、原始时长，不裁剪或调整音量。总大小 635192 → 62033 字节，减少约90.2%；原始WAV、已有资源UUID、随机播放逻辑不变。最新来源及校验结果见 `config/surprise-cat-audio-import.json`。需重新构建并上传远程 `MainGameSources` 包后试听。
+
 2026-12-16：将 `D:\CocosCreator\Projects\猫叫` 的 CatTips01～04.WAV 转为 64 kbps、44.1 kHz、立体声 MP3，放入远程 `MainGameSources` 包的 `voice/GamePlay/CatTips01～04.mp3`。总大小 622904 → 30268 字节，减少约95.1%；解码时长及有效音量检查通过，源WAV保持原样。导入脚本为 `tools/import-cat-meows.py`，参数、原始/输出哈希、UUID与校验结果见 `config/surprise-cat-audio-import.json`。
 
 惊喜猫咪准备素材时预加载这四段声音，静音时跳过；有效点击领取时随机播放一段，避免相邻重复。手势取消、重复触摸、暂停或已失效猫咪不会重复触发。使用现有短音效通道，按音效设置播放，切页/换关/销毁后的迟到回调取消；奖励及广告逻辑保持现有行为。预览及发布前需重新构建上传 `MainGameSources` 并试听。验证命令：`node tools/test-surprise-cat-audio.cjs`、`node tools/test-surprise-assist.cjs`、`node tools/test-surprise-chapter-skins.cjs`。
