@@ -923,7 +923,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0.5950000000000273,
-      "y": -50.12049999999999,
+      "y": -116.17750000000001,
       "z": 0
     },
     "_lrot": {
@@ -3966,7 +3966,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 697.19,
-      "height": 951.086
+      "height": 1097.73
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -4043,7 +4043,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 750,
-      "height": 1334
+      "height": 1334.0000000000002
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
