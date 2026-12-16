@@ -1,5 +1,9 @@
 # 音频压缩
 
+2026-12-16：将 `D:\CocosCreator\Projects\猫叫` 的 CatTips01～04.WAV 转为 64 kbps、44.1 kHz、立体声 MP3，放入远程 `MainGameSources` 包的 `voice/GamePlay/CatTips01～04.mp3`。总大小 622904 → 30268 字节，减少约95.1%；解码时长及有效音量检查通过，源WAV保持原样。导入脚本为 `tools/import-cat-meows.py`，参数、原始/输出哈希、UUID与校验结果见 `config/surprise-cat-audio-import.json`。
+
+惊喜猫咪准备素材时预加载这四段声音，静音时跳过；有效点击领取时随机播放一段，避免相邻重复。手势取消、重复触摸、暂停或已失效猫咪不会重复触发。使用现有短音效通道，按音效设置播放，切页/换关/销毁后的迟到回调取消；奖励及广告逻辑保持现有行为。预览及发布前需重新构建上传 `MainGameSources` 并试听。验证命令：`node tools/test-surprise-cat-audio.cjs`、`node tools/test-surprise-assist.cjs`、`node tools/test-surprise-chapter-skins.cjs`。
+
 2026-10-01 压缩 assets 下 13 个音频，合计 2,883,538 → 1,622,238 字节。胜利、失败 WAV 改为 96 kbps 立体声 MP3，分别为 36,719 / 24,808 字节，解码时长仍为 3 / 2 秒。背景音乐和点击音效使用 64 kbps 立体声 MP3。未裁剪内容，保留混音声道。
 
 原文件和 .meta 备份位于 `temp/audio-compression/originals-1790836661162`，压缩清单位于 `temp/audio-compression/report.json`，均不进入 assets 构建资源。

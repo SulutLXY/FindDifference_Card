@@ -46,6 +46,7 @@ export class SurpriseAssist {
         if (this._loading) return this._loading;
         if (this._prefab && this._hintFrame && this._timeFrame && this._lifeFrame) return Promise.resolve();
         const chapterKey = this._chapterKey ?? '', version = this._skinVersion;
+        this.flow.preloadSurpriseCatSounds();
         const loading = Promise.all([
             this._hintFrame ? Promise.resolve(this._hintFrame)
                 : this.flow.loadGameSpriteFrame('Common/textures/UI_Sprite/V3/icons/icon_Idea/spriteFrame'),
@@ -204,6 +205,7 @@ export class SurpriseAssist {
             || this.flow.platform.interstitialBusy) return;
         this._claiming = true;
         const version = this._version;
+        this.flow.playSurpriseCatSound(() => !this._disposed && version === this._version && this.root.activeInHierarchy);
         const animation = flight.node.getComponent(Animation);
         if (animation?.defaultClip) animation.play(animation.defaultClip.name);
         try {

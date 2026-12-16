@@ -50,6 +50,8 @@ const { SurpriseAssist } = output;
 const level = { timeLimit: 100, maxLives: 3, differences: Array.from({ length: 10 }, (_, i) => ({ id: String(i) })) };
 async function setup(sequence = [], overrides = {}) {
     const flow = { remainingTime: 49, lives: 3, foundIds: new Set(), platform: { interstitialBusy: false }, isPaused: false, isGameOver: false,
+        preloadSurpriseCatSounds() {},
+        meows: 0, playSurpriseCatSound() { this.meows++; },
         async loadGamePrefab(name) { assert.equal(name, 'Item_Tips_surprise'); return {}; },
         async acquireSurpriseAssistPrefab() {
             return Object.assign(await this.loadGamePrefab('Item_Tips_surprise'), { decRef() {} });
@@ -74,7 +76,7 @@ function method(file, name, extra = {}) {
     // Real prefab bounds and source image proportions: replacing the reward must never stretch it.
     for (const path of [
         'assets/PleyGame/prefabs/Item_Tips_surprise.prefab',
-        ...['qing-hua-ci', 'meng-chong-san-guo', 'nian-du-re-geng'].map(key => `assets/Bundle/levels/${key}/prefabs/Item_Tips_surprise.prefab`),
+        ...['qing-hua-ci', 'meng-chong-san-guo', 'wang-luo-re-dian'].map(key => `assets/Bundle/levels/${key}/prefabs/Item_Tips_surprise.prefab`),
     ]) {
         const prefab = JSON.parse(fs.readFileSync(path, 'utf8'));
         const authored = prefab.find(n => n.__type__ === 'cc.Node' && n._name === 'icon_Time');
@@ -250,13 +252,16 @@ function method(file, name, extra = {}) {
         const e=event();clickBox.handlers[type](e);assert.equal(e.propagationStopped,true);
     }
     assert.equal(touchClaims,0,'A canceled touch must not award or request an ad');
+    assert.equal(flow.meows,0,'Canceled press does not meow');
     state.update(.1);assert.ok(flight.elapsed>heldElapsed,'Cancel resumes flight');
     clickBox.handlers.start(event(1));clickBox.handlers.start(event(2));
     clickBox.handlers.end(event(2));clickBox.handlers.cancel(event(2));
     assert.equal(touchClaims,0);assert.ok(state._pressedTouch,'A second finger cannot release the original press');
     const up=event(1);clickBox.handlers.end(up);assert.equal(up.propagationStopped,true);
     assert.equal(touchClaims,1,'ClikBox release triggers the real claim route');
+    assert.equal(flow.meows,1,'A valid cat click triggers one meow');
     flight.node.handlers.end(event(1));clickBox.handlers.end(event(1));assert.equal(touchClaims,1,'Parent/child or duplicate end cannot double claim');
+    assert.equal(flow.meows,1,'Bubbling or duplicate release must not duplicate audio');
     resolveTouch(false);await new Promise(setImmediate);
     flight.node.handlers.start(event(3));flight.node.handlers.end(event(3));assert.equal(touchClaims,2,'Root fallback also claims');
     resolveTouch(true);await new Promise(setImmediate);assert.equal(state._flight,null);

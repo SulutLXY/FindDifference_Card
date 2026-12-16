@@ -50,6 +50,7 @@ const level = { key: 'stable-level', differences: [], maxLives: 3, timeLimit: 30
 
     const loaded = [], spriteLoads = [];
     const liveFlow = { currentCity: { key: 'qing-hua-ci' },
+        preloadSurpriseCatSounds() {},
         async loadGameSpriteFrame(path) { spriteLoads.push(path); return { path }; },
         async acquireSurpriseAssistPrefab(key) { const prefab = asset(key, 1); loaded.push(prefab); return prefab; },
     };
@@ -70,6 +71,7 @@ const level = { key: 'stable-level', differences: [], maxLives: 3, timeLimit: 30
 
     const pending = new Map();
     const asyncFlow = { currentCity: { key: 'old' },
+        preloadSurpriseCatSounds() {},
         async loadGameSpriteFrame(path) { return { path }; },
         acquireSurpriseAssistPrefab(key) { return new Promise(resolve => pending.set(key, resolve)); },
     };

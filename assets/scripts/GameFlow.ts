@@ -2096,6 +2096,30 @@ export class GameFlow extends Component {
     }
 
     private readonly _tapClips = new Map<string, Promise<AudioClip>>();
+    private static readonly SURPRISE_CAT_SOUNDS = ['CatTips01', 'CatTips02', 'CatTips03', 'CatTips04'];
+    private _lastSurpriseCatSound = '';
+
+    public preloadSurpriseCatSounds(): void {
+        if (!this.save.data.soundEnabled || this.feed?.isPreview) return;
+        for (const name of GameFlow.SURPRISE_CAT_SOUNDS) {
+            void this._loadTapClip(name).catch(error => console.warn('[SurpriseCat] 猫叫预加载失败', name, error));
+        }
+    }
+
+    /** 有效点击随机选一段；共用短音效通道，不打断答对、音乐或奖励逻辑。 */
+    public playSurpriseCatSound(canPlay: () => boolean): void {
+        if (!this.save.data.soundEnabled || this.feed?.isPreview || !canPlay()) return;
+        const choices = GameFlow.SURPRISE_CAT_SOUNDS.filter(name => name !== this._lastSurpriseCatSound);
+        const name = choices[Math.floor(Math.random() * choices.length)];
+        this._lastSurpriseCatSound = name;
+        const round = this._levelLoadVersion;
+        void this._loadTapClip(name).then(clip => {
+            const source = this._clickSource;
+            if (!this.isValid || !this.enabledInHierarchy || !source?.isValid || !this.save.data.soundEnabled
+                || this.feed?.isPreview || round !== this._levelLoadVersion || !this.game?.node.activeInHierarchy || !canPlay()) return;
+            source.playOneShot(clip);
+        }).catch(error => console.warn('[SurpriseCat] 猫叫播放失败', name, error));
+    }
 
     private _loadTapClip(name: string): Promise<AudioClip> {
         const cached = this._tapClips.get(name);

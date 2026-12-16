@@ -1,0 +1,78 @@
+{
+  "encoder": "ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "bitrateKbps": 64,
+  "sampleRate": 44100,
+  "channels": 2,
+  "files": [
+    {
+      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips01.WAV",
+      "sourceSha256": "f006d257b1a96d6aab655d5e47fd47c6c7d8972985a72cc55fcc0f9e06e366b9",
+      "target": "assets/PleyGame/voice/GamePlay/CatTips01.mp3",
+      "sha256": "e8d6dc60bf64ec72400a6b26d3431e9467775652d93a4101e0ad64fd4da47cd8",
+      "uuid": "c62eeb8d-b0da-51fb-ba2b-7a718487ea4a",
+      "beforeBytes": 159822,
+      "afterBytes": 7776,
+      "before": {
+        "duration": 0.905578231292517,
+        "rms": 0.11529572027433428
+      },
+      "after": {
+        "duration": 0.905578231292517,
+        "rms": 0.11030850470171814
+      }
+    },
+    {
+      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips02.WAV",
+      "sourceSha256": "d4168cfd3c438132874463dccb6f9f8ce03bb1eda385c777460a6035664b004e",
+      "target": "assets/PleyGame/voice/GamePlay/CatTips02.mp3",
+      "sha256": "5ceaad47e8dad7635e733100c32d7dbadf6b9980b83a7484107cdb05fdd6bcc0",
+      "uuid": "caa222af-9b40-5b70-aaec-189c21133880",
+      "beforeBytes": 188494,
+      "afterBytes": 9030,
+      "before": {
+        "duration": 1.0681179138321995,
+        "rms": 0.06399622722114957
+      },
+      "after": {
+        "duration": 1.0681179138321995,
+        "rms": 0.06149972835087542
+      }
+    },
+    {
+      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips03.WAV",
+      "sourceSha256": "e2ea617b69d4280e93e9eb2ea789130075baff05ac4db1fb44469beee782293a",
+      "target": "assets/PleyGame/voice/GamePlay/CatTips03.mp3",
+      "sha256": "1f1c590267817f5ee064da4d506fa73d8de3a1c5a028413a2ab63e45d5d8b344",
+      "uuid": "fca9630c-1275-574a-9cd2-b113b0ca3555",
+      "beforeBytes": 114766,
+      "afterBytes": 5686,
+      "before": {
+        "duration": 0.6501587301587302,
+        "rms": 0.09515575912422705
+      },
+      "after": {
+        "duration": 0.6501587301587302,
+        "rms": 0.09004337176664952
+      }
+    },
+    {
+      "source": "D:\\CocosCreator\\Projects\\猫叫\\CatTips04.WAV",
+      "sourceSha256": "c3faee5200418763bf766e0e19e14cf7df90273e6a8ec273b5ade22e3e98fbed",
+      "target": "assets/PleyGame/voice/GamePlay/CatTips04.mp3",
+      "sha256": "7587678e20b539ed35e008daf17f8075985b3548c7273c4ad0c471af7667e7fe",
+      "uuid": "1e740eac-1f1e-5ddc-9879-d72161d3dce5",
+      "beforeBytes": 159822,
+      "afterBytes": 7776,
+      "before": {
+        "duration": 0.905578231292517,
+        "rms": 0.206952799858835
+      },
+      "after": {
+        "duration": 0.905578231292517,
+        "rms": 0.19643660481928096
+      }
+    }
+  ],
+  "beforeBytes": 622904,
+  "afterBytes": 30268
+}
