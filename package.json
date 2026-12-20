@@ -19,7 +19,7 @@
     "wechat:logs": "node tools/wechat-dev.cjs logs",
     "wechat:screenshot": "node tools/wechat-dev.cjs screenshot",
     "wechat:stop": "node tools/wechat-dev.cjs stop",
-    "test:wechat": "node tools/test-wechat.cjs"
+    "test:wechat": "node tools/test-wechat.cjs && node tools/test-wechat-runtime.cjs"
   },
   "devDependencies": {
     "ejs": "3.1.10",

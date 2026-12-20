@@ -1,6 +1,17 @@
 # weixin2026 微信小游戏适配试验
 
-项目为 Cocos Creator **3.8.8**，不是可以直接交给助手运行的 H5 目录。保留现有场景、界面按钮、玩法、素材和抖音/Web 构建配置；本轮只修复微信启动模板的画布像素比问题，并建立独立构建与助手预览入口。
+项目为 Cocos Creator **3.8.8**，不是可以直接交给助手运行的 H5 目录。微信分支沿用现有场景、界面按钮、玩法和素材，提供独立构建、助手预览、微信激励视频与好友分享适配。
+
+## 微信运行时适配（2026-12-20）
+
+- AppID：`wx7c7e3f35df755fdf`，构建默认配置已接通。
+- 微信激励视频复用广告实例；每次请求绑定自己的关闭/错误监听，完成、取消、失败时解除监听。重复点击不会启动并发广告。
+- 首次 `show` 失败后最多执行一次 `load → show`；同步异常、Promise 拒绝、无效广告实例均返回失败结果。加载/调起超过 15 秒会取消请求并释放实例，迟到的加载结果不会再次调起广告；展示成功后取消加载计时器，等待真实关闭回调。
+- 仅 `onClose` 明确返回 `isEnded: true` 时发奖。取消、缺少结束状态、错误与超时不发奖；微信不采用历史 `rewardOnAnyClose` 开关。提示、复活、解锁仍经现有 `GameFlow.requestReward` 处理暂停与奖励。
+- 配置加载后注册右上角「发送给朋友」菜单，读取当前关卡作为分享参数；按钮分享同步编码关卡 key，捕获 SDK 异常。分享只表示请求打开面板，不据此判定发送成功或发放奖励。
+- 场景销毁时取消微信广告请求、释放广告实例并解除菜单监听。抖音广告与 H5 无广告流程继续独立处理。
+
+`npm run test:wechat` 同时执行启动模板/构建校验和微信运行时 SDK 模拟测试。另已回归 H5、抖音手机/鸿蒙/PC 广告行为；这些测试不代表真实广告展示、真机分享或引擎构建已完成。
 
 ## 本机准备
 
@@ -63,3 +74,4 @@ npm run wechat:screenshot
 - Cocos 命令行构建：https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-in-command-line.html
 - Cocos 微信构建：https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-wechatgame.html
 - 微信小游戏开发者助手：https://marketplace.visualstudio.com/items?itemName=WeixinMiniGame.weixin-minigame-helper
+- 微信官方 API 类型与示例：https://github.com/wechat-miniprogram/minigame-api-typings/blob/master/test/game.test.ts

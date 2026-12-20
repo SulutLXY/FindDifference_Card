@@ -335,6 +335,7 @@ export class GameFlow extends Component {
         registerGameFlow(this);
         this._initMenuTutorial();
         this.platform.canUseInteractiveFeatures = () => !this.feed.isPreview;
+        this.platform.shareLevelKey = () => this._currentLevel?.key ?? '1';
         this.platform.beforeFeedSubscribe = () => this.feed.reserveSubscriptionAttempt();
         this.platform.onFeedSubscribeSuccess = () => { void this.feed.scheduleRevisit(); };
         this.save.onRewardClaimed = () => { void this.feed.scheduleRevisit(); };
@@ -1705,6 +1706,7 @@ export class GameFlow extends Component {
         this.node.off(AudioSource.EventType.ENDED, this._onResultAudioEnded, this);
         this._resultClips.clear();
         this.platform.sidebar.dispose();
+        this.platform.dispose();
         this._musicRequest++;
         this._comboSoundRequest++;
         this._comboSource?.stop();
