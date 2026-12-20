@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
 const ejs = require('ejs');
-const { validAppId, buildOptions, checkBuild } = require('./wechat-dev.cjs');
+const { validAppId, buildOptions, checkBuild, loadConfig } = require('./wechat-dev.cjs');
 const root = path.resolve(__dirname, '..');
 
 // Exercise the real project launch template. The engine itself needs Creator;
@@ -48,6 +48,17 @@ async function main() {
     for (const platform of ['ios', 'android', 'devtools']) for (const dpr of [1, 2, 3])
         for (const landscape of [false, true]) await launch(platform, dpr, landscape);
     assert.equal(validAppId('tt0123456789abcdef'), false);
+    const projectAppId = JSON.parse(fs.readFileSync(path.join(root, 'assets/resources/configs/platform-config.json'))).wechatAppId;
+    assert.ok(validAppId(projectAppId));
+    assert.equal(loadConfig(path.join(temp, 'missing.json')).appid, projectAppId);
+    write('local.json', { appid: '' });
+    assert.equal(loadConfig(path.join(temp, 'local.json')).appid, projectAppId);
+    write('local.json', { appid });
+    assert.equal(loadConfig(path.join(temp, 'local.json')).appid, appid);
+    const projectOptions = buildOptions(root, { ...loadConfig(path.join(temp, 'missing.json')), server: 'https://example.test/wx/' }, path.join(root, 'build/test'));
+    assert.equal(projectOptions.packages.wechatgame.appid, projectAppId);
+    for (const file of ['config/wechat.example.json', 'build-templates/wechatgame/project.config.json'])
+        assert.equal(JSON.parse(fs.readFileSync(path.join(root, file))).appid, projectAppId);
     assert.throws(() => buildOptions(root, { appid: '' }, path.join(root, 'build/test')), /AppID/);
     assert.throws(() => buildOptions(root, { appid, server: 'http://example.test/' }, path.join(root, 'build/test')), /HTTPS/);
     const options = buildOptions(root, { appid, server: 'https://example.test/wx/0.1.7' }, path.join(root, 'build/test'));

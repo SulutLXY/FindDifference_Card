@@ -14,7 +14,7 @@ npm install --global @weadmin/minigame-helper
 复制 `config/wechat.example.json` 为 `config/wechat.local.json`，填写：
 
 - `creator`：Creator 3.8.8 可执行文件的绝对路径。
-- `appid`：实际微信**小游戏** AppID，不能使用抖音 ID 或别人的测试 ID。
+- `appid`：已配置为 `wx7c7e3f35df755fdf`，并同步到微信构建模板与 `assets/resources/configs/platform-config.json`。本地配置未填写或留空时，构建脚本自动读取平台配置中的 `wechatAppId`；填写其他值可覆盖构建 AppID。此 ID 须对应微信**小游戏**，不能使用抖音 ID 或别人的测试 ID。
 - `server`：本次微信构建的 HTTPS 资源目录。建议单独使用例如 `https://你的域名/games/ndzdk/wx/0.1.7/`，不直接引用已有抖音产物。
 - `helper`：默认 `minigame-helper`；也可指定 npm 包内 `cli/index.js` 的绝对路径。
 

@@ -23,13 +23,14 @@ function executable(command, env = process.env) {
 function loadConfig(file = path.join(project, 'config/wechat.local.json')) {
     const config = fs.existsSync(file) ? read(file) : {};
     return { ...config,
+        appid: config.appid || read(path.join(project, 'assets/resources/configs/platform-config.json')).wechatAppId,
         creator: process.env.COCOS_CREATOR_PATH || config.creator || '',
         helper: process.env.MINIGAME_HELPER_PATH || config.helper || 'minigame-helper',
     };
 }
 
 function buildOptions(root, config, output) {
-    if (!validAppId(config.appid)) throw Error('请在 config/wechat.local.json 填写真实的 wx 开头小游戏 AppID');
+    if (!validAppId(config.appid)) throw Error('请在 platform-config.json 的 wechatAppId 或 config/wechat.local.json 的 appid 填写真实的 wx 开头小游戏 AppID');
     let server;
     try { server = new URL(config.server); } catch { throw Error('请配置本次微信资源的 HTTPS server 地址'); }
     if (server.protocol !== 'https:' || server.username || server.password || server.search || server.hash)
