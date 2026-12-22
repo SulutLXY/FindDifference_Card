@@ -74,7 +74,7 @@ function method(file, name, extra = {}) {
     // Real prefab bounds and source image proportions: replacing the reward must never stretch it.
     for (const path of [
         'assets/PleyGame/prefabs/Item_Tips_surprise.prefab',
-        ...['qing-hua-ci', 'meng-chong-san-guo', 'nian-du-re-geng'].map(key => `assets/Bundle/levels/${key}/prefabs/Item_Tips_surprise.prefab`),
+        ...['qing-hua-ci', 'meng-chong-san-guo', 'wang-luo-re-dian'].map(key => `assets/Bundle/levels/${key}/prefabs/Item_Tips_surprise.prefab`),
     ]) {
         const prefab = JSON.parse(fs.readFileSync(path, 'utf8'));
         const authored = prefab.find(n => n.__type__ === 'cc.Node' && n._name === 'icon_Time');

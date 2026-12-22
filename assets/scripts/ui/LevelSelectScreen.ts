@@ -222,7 +222,8 @@ export class LevelSelectScreen extends UIScreen {
         const unlocked = this.flow.isLevelUnlocked(cityIndex, levelIndex);
         const progress = this.flow.save.progressOf(level.key);
 
-        this._setCardLabel(card, 'CardNumber', unlocked ? `第${levelIndex + 1}关` : `第${levelIndex + 1}关 · 看视频解锁`);
+        this._setCardLabel(card, 'CardNumber', unlocked ? `第${levelIndex + 1}关`
+            : this.flow.platform.adsEnabled === false ? `第${levelIndex + 1}关 · 未解锁` : `第${levelIndex + 1}关 · 看视频解锁`);
         const numberLabel = card.getChildByName('CardNumber')?.getComponent(Label);
         if (numberLabel) {
             numberLabel.enableWrapText = false;

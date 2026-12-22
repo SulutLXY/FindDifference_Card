@@ -68,6 +68,7 @@ export class EnergyDisplay extends UIScreen {
     }
 
     private _onRewardClick(): void {
+        if (this.flow.platform.adsEnabled === false) return;
         // 点击时重新判断，避免在两次界面刷新之间恰好恢复满体力后仍打开广告。
         if (this.flow.save.energy >= this.flow.save.energyRecoveryLimit) return;
         void this.flow.requestEnergyReward();
@@ -109,6 +110,8 @@ export class EnergyDisplay extends UIScreen {
             const remaining = full ? '' : `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
             if (this.countdownLabel.string !== remaining) this.countdownLabel.string = remaining;
         }
-        if (this.videoIcon) this.videoIcon.active = !full;
+        const adsEnabled = this.flow.platform.adsEnabled !== false;
+        if (this.videoIcon) this.videoIcon.active = adsEnabled && !full;
+        if (this.rewardButton) this.rewardButton.active = adsEnabled;
     }
 }

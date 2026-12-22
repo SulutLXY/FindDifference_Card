@@ -139,7 +139,7 @@ export class ResultModal extends UIScreen {
 
         const revive = this.resolveNode(this.btnRevive, 'BtnRevive');
         if (revive) {
-            revive.active = !payload.win && payload.canRevive;
+            revive.active = this.flow.platform.adsEnabled !== false && !payload.win && payload.canRevive;
         }
 
         const share = this.resolveNode(this.btnShare, 'BtnShare');

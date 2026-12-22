@@ -92,6 +92,7 @@ export class DailySignInModal extends UIScreen {
         });
         for (const [node, path] of [[this.btnNormal, 'ResultCard/BtnNormal'], [this.btnDouble, 'ResultCard/BtnDouble']] as const) {
             const root = this.resolveNode(node, path);
+            if (root && path === 'ResultCard/BtnDouble') root.active = this.flow.platform.adsEnabled !== false;
             const button = root?.getComponent(Button);
             if (button) button.interactable = !this._pending && status.canClaim;
             const sprite = root?.getComponent(Sprite);
@@ -124,6 +125,7 @@ export class DailySignInModal extends UIScreen {
     }
 
     private _setDoublePulse(playing: boolean): void {
+        playing = playing && this.flow.platform.adsEnabled !== false;
         if (playing === this._doublePulsing) return;
         const animation = this._doubleAnimation;
         if (playing) {
@@ -189,6 +191,7 @@ export class DailySignInModal extends UIScreen {
     };
 
     private async _claim(double: boolean, nativeGesture = false): Promise<void> {
+        if (double && this.flow.platform.adsEnabled === false) return;
         const config = this._config ?? this.rewardConfig?.json as DailySignInConfig | null;
         if (this._pending || !config || !this.node.activeInHierarchy) return;
         const day = sidebarDay();

@@ -140,7 +140,7 @@ export class CitySelectScreen extends UIScreen {
         const unlockButton = this.findChildDeep(card, 'BtnUnlock');
         if (progressPoint) progressPoint.active = unlocked;
         if (unlockButton) {
-            unlockButton.active = !unlocked;
+            unlockButton.active = this.flow.platform.adsEnabled !== false && !unlocked;
             unlockButton.off(Input.EventType.TOUCH_END, undefined, this);
             if (!unlocked) unlockButton.on(Input.EventType.TOUCH_END, (event?: EventTouch) => {
                 if (event) event.propagationStopped = true;
@@ -153,7 +153,7 @@ export class CitySelectScreen extends UIScreen {
         this._setCardLabel(card, 'CityName', city.name);
         this._setCardLabel(card, 'CityProgress', `${progress.done}/${progress.total}`);
         this._setCardLabel(card, 'Levelnumber', group ? `${city.chapters.length}个城市 · ${progress.total}关`
-            : !unlocked ? '观看1个视频永久解锁' : progress.total > 0 ? `${city.name}1-${progress.total}关` : '');
+            : !unlocked ? this.flow.platform.adsEnabled === false ? '暂未开放' : '观看1个视频永久解锁' : progress.total > 0 ? `${city.name}1-${progress.total}关` : '');
         const rangeLabel = this.findChildDeep(card, 'Levelnumber')?.getComponent(Label);
         if (rangeLabel) {
             rangeLabel.enableWrapText = false;
@@ -176,7 +176,7 @@ export class CitySelectScreen extends UIScreen {
             const lock = this.findChildDeep(card, name);
             if (lock) lock.active = !unlocked;
         }
-        this._setCardLabel(card, 'CityLockTip', unlocked ? '' : '看视频解锁该城市');
+        this._setCardLabel(card, 'CityLockTip', unlocked ? '' : this.flow.platform.adsEnabled === false ? '暂未开放' : '看视频解锁该城市');
         const bannerSprite = this.findChildDeep(card, 'CityBanner')?.getComponent(Sprite);
         if (bannerSprite) bannerSprite.grayscale = !unlocked;
         void this._loadBanner(card, city.banner || `chapter-covers/${city.key}-icon/spriteFrame`, !unlocked);

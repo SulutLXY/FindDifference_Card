@@ -1,4 +1,6 @@
 {
+  "adsEnabled": false,
+  "rankingEnabled": false,
   "cdnBaseUrl": "",
   "apiBaseUrl": "",
   "shareLandingUrl": "",

@@ -6,6 +6,7 @@
     "version": "3.8.8"
   },
   "scripts": {
+    "test:disabled-features": "node tools/test-disabled-features.cjs",
     "version:sync": "node tools/sync-app-version.cjs",
     "test:version": "node tools/test-app-version.cjs",
     "web:package": "node tools/package-web-release.cjs",

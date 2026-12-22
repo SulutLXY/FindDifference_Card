@@ -37,6 +37,7 @@ export class PlatformService {
     public readonly sidebar = new SidebarService(this._host);
     public readonly playerInfo = new PlayerInfoService(() => this.kind, this._host);
     private _config: PlatformConfig = EMPTY_CONFIG;
+    public get adsEnabled(): boolean { return this._config.adsEnabled !== false; }
     private _interstitialBusy = false;
     private _rewardedBusy = false;
     private _disposed = false;
@@ -245,6 +246,7 @@ export class PlatformService {
 
     /** 只提前加载，不展示、不暂停玩法；未展示实例保留给下次入口复用。 */
     public preloadInterstitial(): void {
+        if (!this.adsEnabled || this._disposed) return;
         if (!this.canUseInteractiveFeatures() || this.kind !== 'douyin' || this.isPcCompanion
             || this._rewardedBusy || this._finishInterstitial || !this._config.douyinInterstitialAdUnitId) return;
         const tt = this._host.tt;
@@ -297,6 +299,7 @@ export class PlatformService {
     /** immediate 入口直接调用 SDK.show，不等待 load，也不安排加载完成后补弹。 */
     public async showInterstitial(canShow: () => boolean, bypassCooldown = false, bypassRoundProtection = false,
         placement = 'secondary-page', immediate = false): Promise<void> {
+        if (!this.adsEnabled || this._disposed) return;
         if (!this.canUseInteractiveFeatures()) return;
         const tt = this._host.tt;
         const adUnitId = this._config.douyinInterstitialAdUnitId;
@@ -425,7 +428,7 @@ export class PlatformService {
         return this.kind !== 'douyin' || (this.playerInfo.systemInfoKnown && !this.isHarmony);
     }
     public get supportsFeedSubscription(): boolean { return this.supportsSharing; }
-    public get supportsRanking(): boolean { return this.supportsSharing; }
+    public get supportsRanking(): boolean { return this._config.rankingEnabled !== false && this.supportsSharing; }
 
     private _harmonyPending: Promise<boolean> | null = null;
 
@@ -443,6 +446,10 @@ export class PlatformService {
         if (this._wechatRewardedAdUnitId && this._wechatRewardedAdUnitId !== config.wechatRewardedAdUnitId)
             this._releaseWechatRewardedAd();
         this._config = { ...EMPTY_CONFIG, ...config };
+        if (!this.adsEnabled) {
+            this._releaseWechatRewardedAd();
+            this._finishInterstitial?.();
+        }
         this._initWechatSharing();
         console.info('[PlatformService] 广告配置已加载', {
             platform: this.kind,
@@ -464,6 +471,7 @@ export class PlatformService {
     }
 
     public async showRewardedAd(_placement: RewardPlacement): Promise<RewardResult> {
+        if (!this.adsEnabled) return { success: false, completed: false, simulated: false, reason: '广告功能暂未开放' };
         if (this._disposed) return { success: false, completed: false, simulated: false, reason: '游戏已退出' };
         if (!this.canUseInteractiveFeatures()) return { success: false, completed: false, simulated: false, reason: '请进入游戏后再操作' };
         if (this.kind === 'h5') {

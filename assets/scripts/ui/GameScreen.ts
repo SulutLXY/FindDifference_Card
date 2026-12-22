@@ -352,8 +352,8 @@ export class GameScreen extends UIScreen {
             if (!root) continue;
             const tipsIcon = this.findChildDeep(root, 'icon_Tips01');
             const videoIcon = this.findChildDeep(root, 'icon_videoplay');
-            if (tipsIcon) tipsIcon.active = count > 0;
-            if (videoIcon) videoIcon.active = !unlimited && count === 0;
+            if (tipsIcon) tipsIcon.active = count > 0 || this.flow.platform.adsEnabled === false;
+            if (videoIcon) videoIcon.active = this.flow.platform.adsEnabled !== false && !unlimited && count === 0;
             const timesNode = root ? this.findChildDeep(root, 'Times') : null;
             if (timesNode) timesNode.active = count > 1;
             const times = timesNode?.getComponent(Label) ?? timesNode?.getComponentInChildren(Label);
