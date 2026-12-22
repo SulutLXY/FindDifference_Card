@@ -52,6 +52,7 @@ export class DailySignInModal extends UIScreen {
     }
 
     public present(config: DailySignInConfig): Promise<void> {
+        if (this.flow.platform.dailySignInEnabled === false) return Promise.resolve();
         if (this.node.activeInHierarchy && this._closed) return this._closed;
         this._config = config;
         this._desktopChecked = true;
@@ -191,6 +192,7 @@ export class DailySignInModal extends UIScreen {
     };
 
     private async _claim(double: boolean, nativeGesture = false): Promise<void> {
+        if (this.flow.platform.dailySignInEnabled === false) return;
         if (double && this.flow.platform.adsEnabled === false) return;
         const config = this._config ?? this.rewardConfig?.json as DailySignInConfig | null;
         if (this._pending || !config || !this.node.activeInHierarchy) return;

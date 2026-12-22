@@ -706,6 +706,7 @@ export class GameFlow extends Component {
 
     /** 签到属于远程主页包，仅在主页显示；可直接编辑独立预制体。 */
     public async openDailySignIn(automatic = false): Promise<boolean> {
+        if (this.platform.dailySignInEnabled === false) return false;
         if (this._dailyOpening || !this._dailyConfig || !this.lobby?.node.activeInHierarchy) return false;
         if (automatic && this._menuTutorial?.hasPending) return false;
         const day = sidebarDay();
@@ -732,10 +733,12 @@ export class GameFlow extends Component {
     }
 
     public promptDailySignIn(): void {
+        if (this.platform.dailySignInEnabled === false) return;
         if (!this._booting && !this._bootFailed && this.lobby?.node.activeInHierarchy) void this.openDailySignIn(true);
     }
 
     public get dailySignInAvailable(): boolean {
+        if (this.platform.dailySignInEnabled === false) return false;
         return !!this._dailyConfig && this.save.dailyStatus(sidebarDay(), this._dailyConfig).canClaim;
     }
 

@@ -127,7 +127,7 @@ export class ResultModal extends UIScreen {
         const entries = host?.getComponent(LobbyEntries) ?? host?.addComponent(LobbyEntries);
         entries?.bindRewardEntries(this.node);
         const moneyTool = this.findChildDeep(this.node, 'moneyTool');
-        if (moneyTool) moneyTool.active = true;
+        if (moneyTool) moneyTool.active = this.flow.platform.rewardEntriesEnabled !== false;
         this._refreshResultDetails(payload);
 
         // 金星按评级激活：Summary 下 icon_starL-00X 灰星底常显，盖住它的 icon_starW 金星按星级点亮，失败全灭

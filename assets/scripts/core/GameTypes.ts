@@ -172,6 +172,10 @@ export interface PlatformConfig {
     /** 临时功能开关：关闭后不调用广告 SDK、不模拟发奖。 */
     adsEnabled?: boolean;
     rankingEnabled?: boolean;
+    dailySignInEnabled?: boolean;
+    favoriteEnabled?: boolean;
+    desktopEnabled?: boolean;
+    rewardEntriesEnabled?: boolean;
     playStats?: import('./PlayStats').PlayStatsConfig;
     feed?: import('./Feed').FeedConfig;
     cdnBaseUrl: string;

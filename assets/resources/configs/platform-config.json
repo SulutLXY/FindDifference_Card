@@ -1,6 +1,10 @@
 {
   "adsEnabled": false,
   "rankingEnabled": false,
+  "dailySignInEnabled": false,
+  "favoriteEnabled": false,
+  "desktopEnabled": false,
+  "rewardEntriesEnabled": false,
   "cdnBaseUrl": "",
   "apiBaseUrl": "",
   "shareLandingUrl": "",

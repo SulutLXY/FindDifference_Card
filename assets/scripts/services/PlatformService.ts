@@ -38,6 +38,10 @@ export class PlatformService {
     public readonly playerInfo = new PlayerInfoService(() => this.kind, this._host);
     private _config: PlatformConfig = EMPTY_CONFIG;
     public get adsEnabled(): boolean { return this._config.adsEnabled !== false; }
+    public get dailySignInEnabled(): boolean { return this._config.dailySignInEnabled !== false; }
+    public get favoriteEnabled(): boolean { return this._config.favoriteEnabled !== false; }
+    public get desktopEnabled(): boolean { return this._config.desktopEnabled !== false; }
+    public get rewardEntriesEnabled(): boolean { return this._config.rewardEntriesEnabled !== false; }
     private _interstitialBusy = false;
     private _rewardedBusy = false;
     private _disposed = false;
@@ -148,11 +152,13 @@ export class PlatformService {
     }
 
     public addDesktop(): Promise<string> {
+        if (!this.desktopEnabled) return Promise.resolve('添加桌面功能暂未开放');
         return this._entryCall('addShortcut', {}, () => '桌面添加请求已完成，请检查桌面');
     }
 
     /** 在点击回调内同步发起收藏引导；成功调起与是否收藏分别处理。 */
     public favoriteGame(onGuideShown?: () => void): Promise<string> {
+        if (!this.favoriteEnabled) return Promise.resolve('收藏游戏功能暂未开放');
         return this._entryCall('showFavoriteGuide', { type: 'customize' },
             res => {
                 onGuideShown?.();

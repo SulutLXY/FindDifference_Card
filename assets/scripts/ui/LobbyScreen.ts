@@ -123,6 +123,10 @@ export class LobbyScreen extends UIScreen {
 
     private _refreshDailyEntry(): void {
         const entry = this._findDailyEntry();
+        if (this.flow.platform.dailySignInEnabled === false) {
+            if (entry) entry.active = false;
+            return;
+        }
         const dot = entry?.getChildByName('Available');
         if (dot) dot.active = this.flow.dailySignInAvailable;
         this.flow.promptDailySignIn();
@@ -138,6 +142,7 @@ export class LobbyScreen extends UIScreen {
     private _attachDailyEntry(): void {
         const entry = this._findDailyEntry();
         if (!entry) return;
+        if (this.flow.platform.dailySignInEnabled === false) { entry.active = false; return; }
         entry.off(Node.EventType.TOUCH_END, undefined, this);
         entry.on(Node.EventType.TOUCH_END, this.buttonTouchHandler(entry, () => { void this.flow.openDailySignIn(); }), this);
         this._refreshDailyEntry();

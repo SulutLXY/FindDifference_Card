@@ -26,7 +26,7 @@ const entries = new output.LobbyEntries();
 let gifts = 0, subscriptions = 0, desktops = 0;
 const gift = { openGift() { gifts++; } };
 const lobbyEntry = new Node('Gameflow'); lobbyEntry.gift = gift;
-entries.flow = { lobby: { node: new Node('Lobby', [lobbyEntry]) } };
+entries.flow = { lobby: { node: new Node('Lobby', [lobbyEntry]) }, platform: { rewardEntriesEnabled: true } };
 entries._openSubscription = () => { subscriptions++; };
 entries._openDesktop = () => { desktops++; };
 for (const outcome of ['win', 'lose']) {
@@ -50,7 +50,7 @@ const tool = new Node('moneyTool', buttons);
 const host = new Node('Canvas'); host.getComponent = () => entries;
 settings.node = new Node('Settings', [new Node('ResultCard', [tool])]);
 settings.node.parent = host; host.children.push(settings.node);
-settings.flow = { node: { parent: host }, save: { data: {} } };
+settings.flow = { node: { parent: host }, save: { data: {} }, platform: entries.flow.platform };
 // The host and gift remain usable while the lobby screen is hidden.
 entries.flow.lobby.node.activeInHierarchy = false;
 for (let visit = 0; visit < 3; visit++) {
@@ -66,6 +66,14 @@ buttons.forEach(button => { button.handlers = []; });
 settings.present(true);
 for (const button of buttons) { assert.equal(button.handlers.length, 1, 'Presentation repairs removed listeners'); button.handlers[0](); }
 assert.equal(gifts, 9); assert.equal(subscriptions, 9); assert.equal(desktops, 9);
+// Current release: repeated settings presentation must keep the group hidden and unbound.
+entries.flow.platform.rewardEntriesEnabled = false;
+buttons.forEach(button => { button.handlers = []; });
+for (const inGame of [true, false, true]) {
+    settings.present(inGame);
+    assert.equal(tool.active, false, 'Hidden entry group must not be restored by present()');
+    for (const button of buttons) assert.equal(button.handlers.length, 0);
+}
 const prefab = JSON.parse(fs.readFileSync('assets/PleyGame/prefabs/GameplaySupport.prefab', 'utf8'));
 const settingsNode = prefab.find(n => n.__type__ === 'cc.Node' && n._name === 'Settings');
 function find(root, name) {
@@ -75,10 +83,11 @@ function find(root, name) {
 const actualTool = find(settingsNode, 'moneyTool');
 const actualButtons = actualTool._children.map(ref => prefab[ref.__id__]).sort((a, b) => a._lpos.x - b._lpos.x);
 assert.deepEqual(actualButtons.map(node => node._name), ['Gameflow', 'AddDesktop', 'Subscription']);
-assert.ok(actualButtons.every(node => node._active), 'All three authored icons are enabled');
+assert.equal(actualTool._active, false, 'Authored entry group starts hidden');
+assert.equal(actualButtons.find(node => node._name === 'AddDesktop')._active, false);
 const texts = actualButtons.map(node => {
     const label = find(node, 'Label');
     return label._components.map(ref => prefab[ref.__id__]).find(c => c.__type__ === 'cc.Label')._string;
 });
 assert.deepEqual(texts, ['入口有奖', '添加桌面', '订阅']);
-console.log('PASS: win/lose and home/in-game settings dispatch all three actions, authored left-to-right order and text, hidden lobby, repeated presentations and listener recovery without duplicates.');
+console.log('PASS: enabled-mode bindings remain reusable; disabled-mode settings groups stay hidden and unbound on repeated presentation; authored group hidden, order/text retained.');

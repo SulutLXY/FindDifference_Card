@@ -20,7 +20,8 @@ function platform(kind) {
     let nativeCalls = 0;
     const forbidden = () => { nativeCalls++; throw Error('Disabled SDK called'); };
     const sdk = { createRewardedVideoAd: forbidden, createInterstitialAd: forbidden,
-        login: forbidden, getImRankList: forbidden, setImRankData: forbidden };
+        login: forbidden, getImRankList: forbidden, setImRankData: forbidden,
+        addShortcut: forbidden, showFavoriteGuide: forbidden };
     const exports = {};
     vm.runInNewContext(compile(read('assets/scripts/services/PlatformService.ts')), {
         exports, console: { info() {}, warn() {}, error() {} }, setTimeout, clearTimeout,
@@ -35,11 +36,16 @@ const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =
     entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]);
 async function main() {
     assert.equal(config.adsEnabled, false); assert.equal(config.rankingEnabled, false);
+    for (const name of ['dailySignInEnabled', 'favoriteEnabled', 'desktopEnabled', 'rewardEntriesEnabled'])
+        assert.equal(config[name], false);
     const Flow = methods('assets/scripts/GameFlow.ts', ['requestReward', 'showRank', 'requestLevelUnlock',
-        'requestHint', 'requestAddTime', 'unlimitedAssists', 'addTime']);
+        'requestHint', 'requestAddTime', 'unlimitedAssists', 'addTime', 'openDailySignIn', 'promptDailySignIn', 'dailySignInAvailable']);
     for (const kind of ['wechat', 'douyin', 'h5']) {
         const { p, nativeCalls } = platform(kind);
         assert.equal(p.adsEnabled, false); assert.equal(p.supportsRanking, false);
+        assert.equal(p.dailySignInEnabled, false); assert.equal(p.favoriteEnabled, false);
+        assert.equal(p.desktopEnabled, false); assert.equal(p.rewardEntriesEnabled, false);
+        await p.addDesktop(); await p.favoriteGame(() => { throw Error('Disabled favorite guide'); });
         p.preloadInterstitial();
         await p.showInterstitial(() => { throw Error('Disabled ads must not enter presentation flow'); });
         await p.onRoundFinished(() => { throw Error('Disabled round ads'); });
@@ -58,6 +64,9 @@ async function main() {
         await flow.requestReward('revive', () => { throw Error('Disabled ads cannot grant free rewards'); });
         assert.equal(flow._isPaused, false); assert.equal(flow._rewardPending, false);
         flow.showRank(); assert.equal(await flow.requestLevelUnlock(flow._cities[0], 1), false);
+        assert.equal(await flow.openDailySignIn(), false);
+        assert.equal(await flow.openDailySignIn(true), false);
+        flow.promptDailySignIn(); assert.equal(flow.dailySignInAvailable, false);
         let hints = 0, time = 0;
         flow.game = { node: { activeInHierarchy: true }, refreshHud() {}, playAddTimeFeedback() {} };
         flow._currentLevel = { differences: [{ id: 'a' }] }; flow._foundIds = new Set(); flow._remainingTime = 60;
@@ -90,6 +99,30 @@ async function main() {
     const Daily = methods('assets/scripts/ui/DailySignInModal.ts', ['_claim']);
     const daily = new Daily(); daily.flow = { platform: { adsEnabled: false } };
     await daily._claim(true); // Must return before inspecting or granting any reward.
+    daily.flow.platform.dailySignInEnabled = false; await daily._claim(false);
+
+    const Entries = methods('assets/scripts/ui/LobbyEntries.ts', ['_refreshPlatformEntries']);
+    const makeNode = (name, children = []) => {
+        const node = { name, children, active: true, isValid: true };
+        children.forEach(child => { child.parent = node; }); return node;
+    };
+    const lobby = makeNode('Lobby', ['SevenDay', 'CollectGame', 'AddDesktop', 'BtnRank', 'Btncollect', 'Shar', 'Subscription'].map(name => makeNode(name)));
+    const settings = makeNode('Settings', [makeNode('moneyTool', ['Gameflow', 'AddDesktop', 'Subscription'].map(name => makeNode(name)))]);
+    const result = makeNode('Result', [makeNode('moneyTool', ['Gameflow', 'AddDesktop', 'Subscription'].map(name => makeNode(name)))]);
+    const rootNode = makeNode('Canvas', [lobby, settings, result]);
+    const entries = new Entries(); entries.flow = { platform: platform('wechat').p };
+    entries._compatibilityActive = new WeakMap();
+    entries._refreshPlatformEntries(rootNode);
+    await new Promise(setImmediate); // Late environment detection must not reactivate hidden nodes.
+    for (const name of ['SevenDay', 'CollectGame', 'AddDesktop', 'BtnRank'])
+        assert.equal(lobby.children.find(node => node.name === name).active, false, name);
+    assert.equal(settings.children[0].active, false); assert.equal(result.children[0].active, false);
+    for (const name of ['Btncollect', 'Shar', 'Subscription'])
+        assert.equal(lobby.children.find(node => node.name === name).active, true, `${name} remains available`);
+    entries.flow.platform.dispose();
+    const Favorite = methods('assets/scripts/ui/FavoriteGift.ts', ['refresh', '_requestFavorite', '_open']);
+    const favorite = new Favorite(); favorite.flow = { platform: { favoriteEnabled: false } };
+    favorite.refresh(); favorite._requestFavorite(); favorite._open();
     const Surprise = methods('assets/scripts/ui/SurpriseAssist.ts', ['_spawn']);
     const surprise = new Surprise(); surprise.flow = { platform: { adsEnabled: false } };
     surprise._spawn({ kind: 'hint', amount: 2 }); surprise._spawn({ kind: 'add-time', amount: 3 });
@@ -106,12 +139,13 @@ async function main() {
         const videoNodes = new Set(data.filter(x => videoIds.has(x._spriteFrame?.__uuid__)).map(x => x.node.__id__));
         data.forEach((node, i) => {
             if (node.__type__ !== 'cc.Node') return;
-            if (videoNodes.has(i) || ['icon_videoplay', 'BtnRank', 'BtnRevive', 'BtnDouble', 'BtnEnergyVideo', 'BtnUnlock', 'BtnUnlockAll'].includes(node._name)) {
+            if (videoNodes.has(i) || ['icon_videoplay', 'BtnRank', 'BtnRevive', 'BtnDouble', 'BtnEnergyVideo', 'BtnUnlock', 'BtnUnlockAll',
+                'SevenDay', 'BtnDailySignIn', 'DailySignInEntry', 'CollectGame', 'AddDesktop', 'moneyTool'].includes(node._name)) {
                 assert.equal(node._active, false, `${file}: ${node._name} must be hidden`); hidden++;
             }
         });
     }
     assert.ok(hidden > 20);
-    console.log(`PASS: ads/rank disabled across 3 platforms; no SDK calls or simulated rewards; normal inventory preserved; dynamic icons stay hidden; ${hidden} authored icons/buttons hidden.`);
+    console.log(`PASS: ads/rank/sign-in/favorite/desktop disabled; settings/result entry groups stay hidden; sharing and collection retained; no SDK/reward side effects; ${hidden} authored icons/buttons hidden.`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
