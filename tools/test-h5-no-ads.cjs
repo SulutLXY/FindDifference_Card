@@ -14,7 +14,7 @@ function platform(env, host) {
             ? { SidebarService: class {} } : { PlayerInfoService: class {} },
     });
     const p = new exports.PlatformService();
-    p.configure({ adsEnabled: true, douyinRewardedAdUnitId: 'douyin', wechatRewardedAdUnitId: 'wechat', douyinInterstitialAdUnitId: 'interstitial' });
+    p.configure({ douyinRewardedAdUnitId: 'douyin', wechatRewardedAdUnitId: 'wechat', douyinInterstitialAdUnitId: 'interstitial' });
     return p;
 }
 const flowSource = fs.readFileSync('assets/scripts/GameFlow.ts', 'utf8');
@@ -104,7 +104,6 @@ const Flow = vm.runInNewContext(compile(`class Flow { ${method} }; Flow;`), { co
             return { onClose: cb => { close = cb; }, onError() {}, offClose() {}, offError() {}, show: async () => {} };
         } };
         const p = platform({ HTML5: false, BYTEDANCE: kind === 'douyin', WECHAT: kind === 'wechat' }, { tt: sdk, wx: sdk });
-        const instances = requests => kind === 'wechat' ? 1 : requests;
         assert.equal(p.kind, kind);
         flow.platform = p; flow._isGameOver = false; flow._isPaused = false;
         assert.equal(flow.unlimitedAssists, false);
@@ -114,12 +113,12 @@ const Flow = vm.runInNewContext(compile(`class Flow { ${method} }; Flow;`), { co
         assert.equal(created, 1, 'Per-level caps removed; native assists open ads');
         close({ isEnded: false }); await hintAd;
         const timeAd = flow.requestAddTime();
-        assert.equal(created, instances(2), 'No per-level cap on add-time; WeChat reuses its singleton');
+        assert.equal(created, 2, 'No per-level cap on add-time either');
         close({ isEnded: false }); await timeAd;
         assert.equal(hints, 20); assert.equal(flow._remainingTime, 1300);
         let granted = false;
         const reward = flow.requestReward('hint', () => { granted = true; });
-        assert.equal(granted, false); assert.equal(created, instances(3));
+        assert.equal(granted, false); assert.equal(created, 3);
         close({ isEnded: true }); await reward; assert.equal(granted, true);
         granted = false; flow.toast = () => {};
         const cancelled = flow.requestReward('hint', () => { granted = true; });
@@ -128,13 +127,13 @@ const Flow = vm.runInNewContext(compile(`class Flow { ${method} }; Flow;`), { co
         // Paused gameplay blocks assists; selection unlocks still allow reward ads.
         flow._isPaused = true;
         await flow.requestReward('hint', () => { throw Error('Paused gameplay must stay blocked'); });
-        assert.equal(created, instances(4));
+        assert.equal(created, 4);
 
         granted = false;
         const unlock = flow.requestReward('unlock-level', () => { granted = true; });
-        assert.equal(created, instances(5), 'Level selection must allow a native video while gameplay is paused');
+        assert.equal(created, 5, 'Level selection must allow a native video while gameplay is paused');
         await flow.requestReward('unlock-level', () => { throw Error('Duplicate unlock'); });
-        assert.equal(created, instances(5));
+        assert.equal(created, 5);
         close({ isEnded: true }); await unlock;
         assert.equal(granted, true); assert.equal(flow._isPaused, true);
         granted = false;
@@ -144,14 +143,14 @@ const Flow = vm.runInNewContext(compile(`class Flow { ${method} }; Flow;`), { co
 
         granted = false;
         const chapter = flow.requestReward('unlock-chapter', () => { granted = true; });
-        assert.equal(created, instances(7));
+        assert.equal(created, 7);
         close({ isEnded: true }); await chapter;
         assert.equal(granted, true); assert.equal(flow._isPaused, true);
 
         flow._isGameOver = true;
         const revive = flow.requestReward('revive', () => {});
         await flow.requestReward('revive', () => { throw Error('Duplicate revive'); });
-        assert.equal(created, instances(8), 'Game-over state must not bypass the pending ad guard');
+        assert.equal(created, 8, 'Game-over state must not bypass the pending ad guard');
         close({ isEnded: true }); await revive;
     }
     assert.ok(!flowSource.includes('_showSimulatedAd'), 'Remove obsolete simulation UI');

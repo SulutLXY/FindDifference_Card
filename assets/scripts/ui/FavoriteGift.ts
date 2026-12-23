@@ -18,7 +18,6 @@ export class FavoriteGift extends UIScreen {
 
     protected start(): void {
         this.bindLobby();
-        if (this.flow.platform.favoriteEnabled === false) return;
         this._unsubscribe = this.flow.platform.sidebar.subscribe(() => this.refresh());
         this.refresh();
     }
@@ -26,12 +25,10 @@ export class FavoriteGift extends UIScreen {
     public bindLobby(): void {
         const lobby = this.flow.lobby?.node;
         const entry = lobby ? this.findChildDeep(lobby, 'CollectGame') : null;
-        if (this.flow.platform.favoriteEnabled === false) { if (entry) entry.active = false; return; }
         if (entry && entry !== this._entry) { this._entry = entry; this._bind(entry, () => this._requestFavorite()); }
     }
 
     private _requestFavorite(): void {
-        if (this.flow.platform.favoriteEnabled === false) return;
         if (this._favoritePending) return;
         const entry = this._entry;
         if (!entry?.isValid || !entry.activeInHierarchy) return;
@@ -59,7 +56,6 @@ export class FavoriteGift extends UIScreen {
     }
 
     public refresh(): void {
-        if (this.flow.platform.favoriteEnabled === false) return;
         const day = sidebarDay();
         let storageError = false;
         let inventoryFull = false;
@@ -80,7 +76,6 @@ export class FavoriteGift extends UIScreen {
     }
 
     private _open(): void {
-        if (this.flow.platform.favoriteEnabled === false) return;
         if (!this._modal) {
             this._modal = this.findChildDeep(this.node, 'ADDCollectGame');
             if (!this._modal) { this.flow.toast('收藏游戏面板尚未配置'); return; }

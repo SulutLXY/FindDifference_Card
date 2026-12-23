@@ -255,7 +255,6 @@ export class GameFlow extends Component {
         const item = this._foods.find(food => food.id === id);
         if (!item) return false;
         if (this.save.isCollectibleObtained(item.id, item.levelKey)) return true;
-        if (this.platform.adsEnabled === false) { this.toast('通关对应关卡后可获得该收藏'); return false; }
         const city = this._cities.find(chapter => chapter.levels.some(folder =>
             (chapter.levelIds?.[folder] ?? `${chapter.key}/${folder}`) === item.levelKey));
         if (!item.levelKey || !city) { this.toast('该收藏暂未关联可玩关卡'); return false; }
@@ -336,7 +335,6 @@ export class GameFlow extends Component {
         registerGameFlow(this);
         this._initMenuTutorial();
         this.platform.canUseInteractiveFeatures = () => !this.feed.isPreview;
-        this.platform.shareLevelKey = () => this._currentLevel?.key ?? '1';
         this.platform.beforeFeedSubscribe = () => this.feed.reserveSubscriptionAttempt();
         this.platform.onFeedSubscribeSuccess = () => { void this.feed.scheduleRevisit(); };
         this.save.onRewardClaimed = () => { void this.feed.scheduleRevisit(); };
@@ -706,7 +704,6 @@ export class GameFlow extends Component {
 
     /** 签到属于远程主页包，仅在主页显示；可直接编辑独立预制体。 */
     public async openDailySignIn(automatic = false): Promise<boolean> {
-        if (this.platform.dailySignInEnabled === false) return false;
         if (this._dailyOpening || !this._dailyConfig || !this.lobby?.node.activeInHierarchy) return false;
         if (automatic && this._menuTutorial?.hasPending) return false;
         const day = sidebarDay();
@@ -733,12 +730,10 @@ export class GameFlow extends Component {
     }
 
     public promptDailySignIn(): void {
-        if (this.platform.dailySignInEnabled === false) return;
         if (!this._booting && !this._bootFailed && this.lobby?.node.activeInHierarchy) void this.openDailySignIn(true);
     }
 
     public get dailySignInAvailable(): boolean {
-        if (this.platform.dailySignInEnabled === false) return false;
         return !!this._dailyConfig && this.save.dailyStatus(sidebarDay(), this._dailyConfig).canClaim;
     }
 
@@ -826,7 +821,6 @@ export class GameFlow extends Component {
     }
 
     public showRank(): void {
-        if (this.platform.supportsRanking === false) return;
         if (this.platform.isHarmony) return;
         if (this.platform.kind === 'douyin') {
             void this._showNativeRank();
@@ -970,7 +964,6 @@ export class GameFlow extends Component {
     }
 
     public async requestEnergyReward(): Promise<void> {
-        if (this.platform.adsEnabled === false) return;
         if (this.save.energy >= this.save.energyRecoveryLimit) return;
         await this.requestReward('energy', () => {
             const before = this.save.energy;
@@ -985,9 +978,7 @@ export class GameFlow extends Component {
         this._cancelSecondaryNavigation();
         const target = city ?? this._currentCity ?? this._cities[0] ?? null;
         if (!target) return;
-        if (!this.isCityUnlocked(this._cities.indexOf(target))) {
-            this.toast(this.platform.adsEnabled === false ? '该城市暂未开放' : '请先观看视频解锁该城市'); return;
-        }
+        if (!this.isCityUnlocked(this._cities.indexOf(target))) { this.toast('请先观看视频解锁该城市'); return; }
         this._prioritizeAssetDownloads([target.key], target.levels.slice(0, 8).map(folder => `thumbnails/${folder}/`));
         const navigationVersion = this._secondaryNavigationVersion;
         this._currentCity = target;
@@ -1039,7 +1030,6 @@ export class GameFlow extends Component {
         const index = this._cities.indexOf(city);
         if (index < 0) return false;
         if (this.isCityUnlocked(index)) return true;
-        if (this.platform.adsEnabled === false) { this.toast('该城市暂未开放'); return false; }
         let granted = false;
         await this.requestReward('unlock-city', () => {
             granted = this.save.unlockCity(city.key);
@@ -1263,7 +1253,7 @@ export class GameFlow extends Component {
     public async startLevel(city: CityConfig, levelIndex: number, musicSource: 'select' | 'streak' | 'retry' = 'select', failureAction: 'lobby' | 'skip-next' = 'lobby'): Promise<void> {
         if (this._levelLoading || this._rewardPending || this._levelSelectEntryPending || this._returnAdPending) return;
         if (!this.isLevelUnlocked(this._cities.indexOf(city), levelIndex)) {
-            this.toast(this.platform.adsEnabled === false ? '请先通关上一关' : '请先通关上一关，或在选关页看视频解锁本关');
+            this.toast('请先通关上一关，或在选关页看视频解锁本关');
             return;
         }
         if (!this.feed?.isPreview && this.save.energy < 1) {
@@ -1488,8 +1478,6 @@ export class GameFlow extends Component {
     }
 
     private _presentAssistTutorial(kind: 'hint' | 'zoom' | 'add-time'): void {
-        if (this.platform.adsEnabled === false && kind !== 'zoom' && !this.unlimitedAssists
-            && (kind === 'hint' ? this.save.freeHints : this.save.freeAddTimes) <= 0) return;
         const game = this.game;
         const focus = game?.tutorialControl(kind);
         const node = this.node.parent?.getChildByPath('Screens/GameTips');
@@ -1717,7 +1705,6 @@ export class GameFlow extends Component {
         this.node.off(AudioSource.EventType.ENDED, this._onResultAudioEnded, this);
         this._resultClips.clear();
         this.platform.sidebar.dispose();
-        this.platform.dispose();
         this._musicRequest++;
         this._comboSoundRequest++;
         this._comboSource?.stop();
@@ -2206,7 +2193,6 @@ export class GameFlow extends Component {
             this.game.refreshHud();
             return;
         }
-        if (this.platform.adsEnabled === false) { this.toast('提示道具不足'); return; }
         const round = this._assistRoundVersion;
         await this.requestReward('hint', () => {
             if (!this.save.grantAssist('hint')) { this.toast('保存失败，请稍后再试'); return; }
@@ -2294,7 +2280,6 @@ export class GameFlow extends Component {
             return;
         }
         const round = this._assistRoundVersion;
-        if (this.platform.adsEnabled === false) { this.toast('加时道具不足'); return; }
         await this.requestReward('add-time', () => {
             if (!this.save.grantAssist('add-time')) { this.toast('保存失败，请稍后再试'); return; }
             if (round === this._assistRoundVersion && !this._isGameOver && this.game?.node.activeInHierarchy
@@ -2382,7 +2367,7 @@ export class GameFlow extends Component {
                 foundCount: this._foundIds.size,
                 failReason: win ? undefined : failReason,
                 level,
-                canRevive: this.platform.adsEnabled !== false && !win && !this._reviveUsed,
+                canRevive: !win && !this._reviveUsed,
                 hasNext: win && this.findNextLevel(level) !== null,
             });
             if (!modal.node.activeInHierarchy) return;
@@ -2390,8 +2375,7 @@ export class GameFlow extends Component {
             // 胜利波浪结束、成功面板打开后才返还体力；成绩与奖励仍原子保存。
             if (win) {
                 if (this.save.completeLevel(level.key, stars, Math.max(1, Math.round(this._elapsedTime)), true)) {
-                    if (this.platform.supportsRanking !== false)
-                        this.rankProvider.submitScore(this.save.totalScore, stars, Math.max(1, Math.round(this._elapsedTime)));
+                    this.rankProvider.submitScore(this.save.totalScore, stars, Math.max(1, Math.round(this._elapsedTime)));
                 } else this.toast('通关记录与体力奖励保存失败，请检查存储空间');
             }
             if (win && !alreadyCollected && (level.type === 'food' || this._foods.some(food => food.levelKey === level.key))) this.showFoodTips(level, true);
@@ -2451,7 +2435,6 @@ export class GameFlow extends Component {
         if (!this.isCityUnlocked(cityIndex) || !Number.isInteger(levelIndex)
             || levelIndex < 0 || levelIndex >= city.levels.length) return false;
         if (this.isLevelUnlocked(cityIndex, levelIndex)) return true;
-        if (this.platform.adsEnabled === false) { this.toast('请先通关上一关'); return false; }
         if (!this._eventTips?.isValid) {
             this.toast('解锁弹窗暂不可用，请稍后重试');
             return false;
@@ -2482,7 +2465,6 @@ export class GameFlow extends Component {
     }
 
     public async requestReward(placement: RewardPlacement, onReward: () => void): Promise<void> {
-        if (this.platform.adsEnabled === false) { this.toast('广告激励功能暂未开放'); return; }
         if (this.feed?.isPreview) return;
         // 广告并发单独保护，包含结算后的复活请求。
         const isUnlock = placement === 'unlock-level' || placement === 'unlock-chapter' || placement === 'unlock-city' || placement === 'level-select' || placement === 'energy' || placement === 'daily-sign-in';

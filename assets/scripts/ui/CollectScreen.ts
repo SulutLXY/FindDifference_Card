@@ -266,7 +266,7 @@ export class CollectScreen extends UIScreen {
 
         // 未获得时显示模板提供的视频激励入口。
         const lock = card.getChildByName('LockIcon');
-        if (lock) lock.active = this.flow.platform.adsEnabled !== false && !obtained;
+        if (lock) lock.active = !obtained;
         const tips = card.getChildByName('TipsIcon');
         if (tips) tips.active = obtained && !this.flow.save.hasViewedCollectible(item.id);
 

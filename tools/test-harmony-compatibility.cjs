@@ -42,8 +42,7 @@ function setup({ info = { platform: 'openHarmony' }, syncError = false, asyncInf
         './PlayerInfoService': players, './SidebarService': sidebarModule,
     }, { globalThis: { tt } });
     const platform = new platformModule.PlatformService();
-    platform.configure({ adsEnabled: true, rankingEnabled: true, favoriteEnabled: true, desktopEnabled: true,
-        douyinRewardedAdUnitId: 'reward', douyinInterstitialAdUnitId: 'interstitial' });
+    platform.configure({ douyinRewardedAdUnitId: 'reward', douyinInterstitialAdUnitId: 'interstitial' });
     return { platform, tt, calls, forbidden, systems, events,
         rewardClose: value => rewardClose(value), interstitialClose: () => interstitialClose() };
 }

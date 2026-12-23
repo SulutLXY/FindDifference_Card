@@ -22,7 +22,7 @@ function setup(kind, stock = 0) {
         require: name => name === 'cc/env' ? { BYTEDANCE: true, WECHAT: false, HTML5: false }
             : name.includes('Sidebar') ? { SidebarService: class {} } : { PlayerInfoService: class {} },
     });
-    const platform = new exports.PlatformService(); platform.configure({ adsEnabled: true, douyinRewardedAdUnitId: 'test-reward' });
+    const platform = new exports.PlatformService(); platform.configure({ douyinRewardedAdUnitId: 'test-reward' });
     const flow = new Flow();
     flow.platform = platform; flow.isValid = true; flow._isGameOver = flow._isPaused = false;
     flow._assistRoundVersion = 1;

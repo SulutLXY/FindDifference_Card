@@ -38,7 +38,7 @@ function setup(access = true) {
     flow.isValid = true;
     flow._secondaryNavigationVersion = flow._levelLoadVersion = flow._comboSoundRequest = 0;
     flow.platform = new platformExports.PlatformService();
-    flow.platform.configure({ ...config, adsEnabled: true });
+    flow.platform.configure(config);
     flow.platform.canShowInterstitial = () => false; // Reproduce protected first round.
     flow.platform._lastInterstitialAttempt = Date.now(); // Navigation must bypass an active local cooldown.
     const screen = active => ({ isValid: true, node: { activeInHierarchy: active }, preloadHero() {},
@@ -58,8 +58,7 @@ function bindScreen(screenName, flow) {
     const cls = ast.statements.find(ts.isClassDeclaration);
     const load = cls.members.find(m => m.name?.getText(ast) === 'onLoad');
     // Execute the actual onLoad bindings and the chosen callback against the real flow/platform.
-    const visibility = cls.members.find(m => m.name?.getText(ast) === '_applyRankVisibility');
-    const Screen = vm.runInNewContext(compile(`class Screen { ${load.getText(ast)} ${visibility?.getText(ast) ?? ''} }; Screen;`), {
+    const Screen = vm.runInNewContext(compile(`class Screen { ${load.getText(ast)} }; Screen;`), {
         EnergyDisplay: { attach() {} }, BlockInputEvents: class {}, Toggle: class {},
         Animation: class {}, Sprite: class {}, LobbyEntries: class {}, FavoriteGift: class {},
     });

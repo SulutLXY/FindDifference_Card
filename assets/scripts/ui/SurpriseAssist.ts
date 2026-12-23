@@ -110,7 +110,6 @@ export class SurpriseAssist {
     }
 
     private _spawn(gift: Gift): void {
-        if (this.flow.platform.adsEnabled === false && gift.kind !== 'life' && gift.amount >= 2) return;
         if (!this._prefab || !this.root.isValid || !this.root.getComponent(UITransform)) return;
         const node = instantiate(this._prefab);
         node.parent = this.root;
@@ -140,7 +139,7 @@ export class SurpriseAssist {
         const number = node.getChildByName('Number')?.getComponent(Label);
         if (number) number.string = `x${gift.amount}`;
         const video = node.getChildByName('icon_videoplay');
-        if (video) video.active = this.flow.platform.adsEnabled !== false && gift.kind !== 'life' && gift.amount >= 2;
+        if (video) video.active = gift.kind !== 'life' && gift.amount >= 2;
         const flight: Flight = { node, gift, elapsed: 0, duration: gift.amount === 1 ? 2.5 : gift.amount === 2 ? 3.5 : 5,
             leftToRight: this.random() < 0.5, height: this.random(), phase: this.random() * Math.PI * 2 };
         this._flight = flight;

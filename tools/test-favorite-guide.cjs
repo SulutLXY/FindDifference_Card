@@ -60,10 +60,8 @@ function setup({ unsupported = false } = {}) {
                 : { PlayerInfoService: class {} },
     });
     const platform = new platformModule.PlatformService();
-    platform.configure({ favoriteEnabled: true });
     const root = new Node('Canvas'), home = new Node('Lobby'); home.parent = root;
     const entry = authored(lobby, lobby.findIndex(node => node.__type__ === 'cc.Node' && node._name === 'CollectGame'));
-    entry.active = true; // This suite deliberately exercises the explicitly enabled feature.
     entry.parent = home; home.children.push(entry); root.children.push(home);
     const modal = authored(scene, scene.findIndex(node => node.__type__ === 'cc.Node' && node._name === 'ADDCollectGame'));
     modal.parent = root; root.children.push(modal);

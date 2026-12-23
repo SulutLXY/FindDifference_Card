@@ -1,23 +1,6 @@
 # weixin2026 微信小游戏适配试验
 
-项目为 Cocos Creator **3.8.8**，不是可以直接交给助手运行的 H5 目录。微信分支沿用现有场景、界面按钮、玩法和素材，提供独立构建、助手预览、微信激励视频与好友分享适配。
-
-## 微信运行时适配（2026-12-20）
-
-2026-12-22 临时关闭：`platform-config.json` 的 `adsEnabled`、`rankingEnabled`、`dailySignInEnabled`、`favoriteEnabled`、`desktopEnabled`、`rewardEntriesEnabled` 均设为 `false`。排行榜入口及成绩上报停用；激励视频、插屏及预加载停用，不自动发放广告奖励。复活、视频补体力、双倍签到、视频解锁和视频型惊喜奖励暂不提供，各页面小视频图标已隐藏。主页七日签到、收藏游戏、添加桌面入口隐藏，签到自动弹窗与收藏回访奖励停用；设置页与结算页底部三个入口隐藏。主页分享、订阅入口及收藏册保留；自然通关、体力自然恢复及已有提示/加时道具继续使用。恢复这些功能时需同时恢复预制体中的入口和图标显示设置。
-
-2026-12-23 修正入口可见性：主页排行榜保留预制体 `BtnRank._active` 的初始状态；打开主页和异步平台检测不会激活预制体里隐藏的按钮。设置、胜利/失败页不再主动显示 `moneyTool`，即使旧配置缺少功能开关，也保留预制体隐藏状态。
-
-0.1.7.2 补充：六个功能开关改为只有明确 `true` 才开启，配置尚未加载、字段缺失、旧配置均默认关闭；即使实际实例中的排行榜、设置/结算入口和体力视频图标初始为显示，也会由运行时代码关闭。预览底部 `FooterEnv` 显示 `0.1.7.2`，启动控制台 `[PlatformService] 平台配置已加载` 输出实际开关值，可核对是否加载新脚本。`test:disabled-features` 增加完整界面类与预制体节点树的生命周期回归；引擎使用替身，不代表已在用户本机 Creator 中完成画面验证。
-
-- AppID：`wx7c7e3f35df755fdf`，构建默认配置已接通。
-- 微信激励视频复用广告实例；每次请求绑定自己的关闭/错误监听，完成、取消、失败时解除监听。重复点击不会启动并发广告。
-- 首次 `show` 失败后最多执行一次 `load → show`；同步异常、Promise 拒绝、无效广告实例均返回失败结果。加载/调起超过 15 秒会取消请求并释放实例，迟到的加载结果不会再次调起广告；展示成功后取消加载计时器，等待真实关闭回调。
-- 仅 `onClose` 明确返回 `isEnded: true` 时发奖。取消、缺少结束状态、错误与超时不发奖；微信不采用历史 `rewardOnAnyClose` 开关。提示、复活、解锁仍经现有 `GameFlow.requestReward` 处理暂停与奖励。
-- 配置加载后注册右上角「发送给朋友」菜单，读取当前关卡作为分享参数；按钮分享同步编码关卡 key，捕获 SDK 异常。分享只表示请求打开面板，不据此判定发送成功或发放奖励。
-- 场景销毁时取消微信广告请求、释放广告实例并解除菜单监听。抖音广告与 H5 无广告流程继续独立处理。
-
-`npm run test:wechat` 同时执行启动模板/构建校验和微信运行时 SDK 模拟测试。另已回归 H5、抖音手机/鸿蒙/PC 广告行为；这些测试不代表真实广告展示、真机分享或引擎构建已完成。
+项目为 Cocos Creator **3.8.8**，不是可以直接交给助手运行的 H5 目录。保留现有场景、界面按钮、玩法、素材和抖音/Web 构建配置；本轮只修复微信启动模板的画布像素比问题，并建立独立构建与助手预览入口。
 
 ## 本机准备
 
@@ -31,7 +14,7 @@ npm install --global @weadmin/minigame-helper
 复制 `config/wechat.example.json` 为 `config/wechat.local.json`，填写：
 
 - `creator`：Creator 3.8.8 可执行文件的绝对路径。
-- `appid`：已配置为 `wx7c7e3f35df755fdf`，并同步到微信构建模板与 `assets/resources/configs/platform-config.json`。本地配置未填写或留空时，构建脚本自动读取平台配置中的 `wechatAppId`；填写其他值可覆盖构建 AppID。此 ID 须对应微信**小游戏**，不能使用抖音 ID 或别人的测试 ID。
+- `appid`：实际微信**小游戏** AppID，不能使用抖音 ID 或别人的测试 ID。
 - `server`：本次微信构建的 HTTPS 资源目录。建议单独使用例如 `https://你的域名/games/ndzdk/wx/0.1.7/`，不直接引用已有抖音产物。
 - `helper`：默认 `minigame-helper`；也可指定 npm 包内 `cli/index.js` 的绝对路径。
 
@@ -80,4 +63,3 @@ npm run wechat:screenshot
 - Cocos 命令行构建：https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-in-command-line.html
 - Cocos 微信构建：https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-wechatgame.html
 - 微信小游戏开发者助手：https://marketplace.visualstudio.com/items?itemName=WeixinMiniGame.weixin-minigame-helper
-- 微信官方 API 类型与示例：https://github.com/wechat-miniprogram/minigame-api-typings/blob/master/test/game.test.ts

@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const ts = require(process.env.TYPESCRIPT_PATH || 'D:/CocosCreator/v3.8.8/resources/resources/3d/engine/node_modules/typescript');
 class Node {
-    constructor(name, children = []) { this.name = name; this.children = children; this.handlers = []; this.isValid = true; this.activeInHierarchy = true; this.active = true; }
+    constructor(name, children = []) { this.name = name; this.children = children; this.handlers = []; this.isValid = true; this.activeInHierarchy = true; }
     getChildByName(name) { return this.children.find(n => n.name === name); }
     on(type, callback) { this.handlers.push(callback); }
     off(type, callback) { this.handlers = this.handlers.filter(handler => handler !== callback); }
@@ -26,7 +26,7 @@ const entries = new output.LobbyEntries();
 let gifts = 0, subscriptions = 0, desktops = 0;
 const gift = { openGift() { gifts++; } };
 const lobbyEntry = new Node('Gameflow'); lobbyEntry.gift = gift;
-entries.flow = { lobby: { node: new Node('Lobby', [lobbyEntry]) }, platform: { rewardEntriesEnabled: true } };
+entries.flow = { lobby: { node: new Node('Lobby', [lobbyEntry]) } };
 entries._openSubscription = () => { subscriptions++; };
 entries._openDesktop = () => { desktops++; };
 for (const outcome of ['win', 'lose']) {
@@ -50,7 +50,7 @@ const tool = new Node('moneyTool', buttons);
 const host = new Node('Canvas'); host.getComponent = () => entries;
 settings.node = new Node('Settings', [new Node('ResultCard', [tool])]);
 settings.node.parent = host; host.children.push(settings.node);
-settings.flow = { node: { parent: host }, save: { data: {} }, platform: entries.flow.platform };
+settings.flow = { node: { parent: host }, save: { data: {} } };
 // The host and gift remain usable while the lobby screen is hidden.
 entries.flow.lobby.node.activeInHierarchy = false;
 for (let visit = 0; visit < 3; visit++) {
@@ -66,40 +66,6 @@ buttons.forEach(button => { button.handlers = []; });
 settings.present(true);
 for (const button of buttons) { assert.equal(button.handlers.length, 1, 'Presentation repairs removed listeners'); button.handlers[0](); }
 assert.equal(gifts, 9); assert.equal(subscriptions, 9); assert.equal(desktops, 9);
-// A prefab-hidden group must stay hidden even with an older config lacking the flag.
-for (const enabled of [undefined, true]) {
-    entries.flow.platform.rewardEntriesEnabled = enabled;
-    tool.active = false;
-    entries._compatibilityActive.delete(tool); // Model a freshly instantiated hidden prefab.
-    for (const inGame of [true, false, true]) {
-        settings.present(inGame);
-        assert.equal(tool.active, false, 'Settings must preserve authored hidden state');
-    }
-}
-// Current release: repeated settings presentation must keep the group hidden and unbound.
-entries.flow.platform.rewardEntriesEnabled = false;
-buttons.forEach(button => { button.handlers = []; });
-for (const inGame of [true, false, true]) {
-    settings.present(inGame);
-    assert.equal(tool.active, false, 'Hidden entry group must not be restored by present()');
-    for (const button of buttons) assert.equal(button.handlers.length, 0);
-}
-// Exercise the actual result present() for both outcomes, without a host entry component.
-const resultTree = ts.createSourceFile('ResultModal.ts', fs.readFileSync('assets/scripts/ui/ResultModal.ts', 'utf8'), ts.ScriptTarget.Latest, true);
-const resultPresent = resultTree.statements.find(ts.isClassDeclaration).members.find(m => m.name?.getText(resultTree) === 'present').getText(resultTree);
-const Result = vm.runInNewContext(ts.transpileModule(`class Result extends UIScreen { ${resultPresent} }; Result;`, {
-    compilerOptions: { target: ts.ScriptTarget.ES2018 },
-}).outputText, { UIScreen });
-for (const enabled of [undefined, true, false]) {
-    const result = new Result(), resultTool = new Node('moneyTool'); resultTool.active = false;
-    result.node = new Node('Result', [resultTool]);
-    result.flow = { node: { parent: null }, platform: { rewardEntriesEnabled: enabled } };
-    result._stopRevivePulse = result._refreshResultDetails = result._refreshShareVisibility = () => {};
-    for (const win of [true, false, true]) {
-        result.present({ win, stars: 0 });
-        assert.equal(resultTool.active, false, 'Result must preserve authored hidden state');
-    }
-}
 const prefab = JSON.parse(fs.readFileSync('assets/PleyGame/prefabs/GameplaySupport.prefab', 'utf8'));
 const settingsNode = prefab.find(n => n.__type__ === 'cc.Node' && n._name === 'Settings');
 function find(root, name) {
@@ -109,11 +75,10 @@ function find(root, name) {
 const actualTool = find(settingsNode, 'moneyTool');
 const actualButtons = actualTool._children.map(ref => prefab[ref.__id__]).sort((a, b) => a._lpos.x - b._lpos.x);
 assert.deepEqual(actualButtons.map(node => node._name), ['Gameflow', 'AddDesktop', 'Subscription']);
-assert.equal(actualTool._active, false, 'Authored entry group starts hidden');
-assert.equal(actualButtons.find(node => node._name === 'AddDesktop')._active, false);
+assert.ok(actualButtons.every(node => node._active), 'All three authored icons are enabled');
 const texts = actualButtons.map(node => {
     const label = find(node, 'Label');
     return label._components.map(ref => prefab[ref.__id__]).find(c => c.__type__ === 'cc.Label')._string;
 });
 assert.deepEqual(texts, ['入口有奖', '添加桌面', '订阅']);
-console.log('PASS: settings/results preserve prefab-hidden groups with missing/enabled/disabled flags; repeated presentation stays hidden; enabled bindings reusable; order/text retained.');
+console.log('PASS: win/lose and home/in-game settings dispatch all three actions, authored left-to-right order and text, hidden lobby, repeated presentations and listener recovery without duplicates.');

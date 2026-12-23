@@ -21,12 +21,6 @@ type InterstitialState = {
 };
 
 const EMPTY_CONFIG: PlatformConfig = {
-    adsEnabled: false,
-    rankingEnabled: false,
-    dailySignInEnabled: false,
-    favoriteEnabled: false,
-    desktopEnabled: false,
-    rewardEntriesEnabled: false,
     cdnBaseUrl: '',
     apiBaseUrl: '',
     shareLandingUrl: '',
@@ -43,20 +37,8 @@ export class PlatformService {
     public readonly sidebar = new SidebarService(this._host);
     public readonly playerInfo = new PlayerInfoService(() => this.kind, this._host);
     private _config: PlatformConfig = EMPTY_CONFIG;
-    // 旧配置可能没有这些字段；只有明确开启才开放功能，不能因字段缺失恢复已屏蔽入口。
-    public get adsEnabled(): boolean { return this._config.adsEnabled === true; }
-    public get dailySignInEnabled(): boolean { return this._config.dailySignInEnabled === true; }
-    public get favoriteEnabled(): boolean { return this._config.favoriteEnabled === true; }
-    public get desktopEnabled(): boolean { return this._config.desktopEnabled === true; }
-    public get rewardEntriesEnabled(): boolean { return this._config.rewardEntriesEnabled === true; }
     private _interstitialBusy = false;
     private _rewardedBusy = false;
-    private _disposed = false;
-    private _wechatRewardedAd: any = null;
-    private _wechatRewardedAdUnitId = '';
-    private _cancelWechatReward: (() => void) | null = null;
-    private _wechatShareListener: (() => { title: string; query: string }) | null = null;
-    public shareLevelKey: () => string = () => '1';
     private _finishInterstitial: (() => void) | null = null;
     private _interstitialLoading = false;
     /** 真机未展示的实例不能销毁，保留自动加载状态，下一次入口复用。 */
@@ -159,13 +141,11 @@ export class PlatformService {
     }
 
     public addDesktop(): Promise<string> {
-        if (!this.desktopEnabled) return Promise.resolve('添加桌面功能暂未开放');
         return this._entryCall('addShortcut', {}, () => '桌面添加请求已完成，请检查桌面');
     }
 
     /** 在点击回调内同步发起收藏引导；成功调起与是否收藏分别处理。 */
     public favoriteGame(onGuideShown?: () => void): Promise<string> {
-        if (!this.favoriteEnabled) return Promise.resolve('收藏游戏功能暂未开放');
         return this._entryCall('showFavoriteGuide', { type: 'customize' },
             res => {
                 onGuideShown?.();
@@ -259,7 +239,6 @@ export class PlatformService {
 
     /** 只提前加载，不展示、不暂停玩法；未展示实例保留给下次入口复用。 */
     public preloadInterstitial(): void {
-        if (!this.adsEnabled || this._disposed) return;
         if (!this.canUseInteractiveFeatures() || this.kind !== 'douyin' || this.isPcCompanion
             || this._rewardedBusy || this._finishInterstitial || !this._config.douyinInterstitialAdUnitId) return;
         const tt = this._host.tt;
@@ -312,7 +291,6 @@ export class PlatformService {
     /** immediate 入口直接调用 SDK.show，不等待 load，也不安排加载完成后补弹。 */
     public async showInterstitial(canShow: () => boolean, bypassCooldown = false, bypassRoundProtection = false,
         placement = 'secondary-page', immediate = false): Promise<void> {
-        if (!this.adsEnabled || this._disposed) return;
         if (!this.canUseInteractiveFeatures()) return;
         const tt = this._host.tt;
         const adUnitId = this._config.douyinInterstitialAdUnitId;
@@ -441,7 +419,7 @@ export class PlatformService {
         return this.kind !== 'douyin' || (this.playerInfo.systemInfoKnown && !this.isHarmony);
     }
     public get supportsFeedSubscription(): boolean { return this.supportsSharing; }
-    public get supportsRanking(): boolean { return this._config.rankingEnabled === true && this.supportsSharing; }
+    public get supportsRanking(): boolean { return this.supportsSharing; }
 
     private _harmonyPending: Promise<boolean> | null = null;
 
@@ -455,23 +433,9 @@ export class PlatformService {
     }
 
     public configure(config: Partial<PlatformConfig>): void {
-        if (this._disposed) return;
-        if (this._wechatRewardedAdUnitId && this._wechatRewardedAdUnitId !== config.wechatRewardedAdUnitId)
-            this._releaseWechatRewardedAd();
         this._config = { ...EMPTY_CONFIG, ...config };
-        if (!this.adsEnabled) {
-            this._releaseWechatRewardedAd();
-            this._finishInterstitial?.();
-        }
-        this._initWechatSharing();
-        console.info('[PlatformService] 平台配置已加载', {
+        console.info('[PlatformService] 广告配置已加载', {
             platform: this.kind,
-            adsEnabled: this.adsEnabled,
-            rankingEnabled: this.supportsRanking,
-            dailySignInEnabled: this.dailySignInEnabled,
-            favoriteEnabled: this.favoriteEnabled,
-            desktopEnabled: this.desktopEnabled,
-            rewardEntriesEnabled: this.rewardEntriesEnabled,
             douyinRewardedAdUnitId: this._config.douyinRewardedAdUnitId,
             douyinInterstitialAdUnitId: this._config.douyinInterstitialAdUnitId,
             wechatRewardedAdUnitId: this._config.wechatRewardedAdUnitId,
@@ -490,8 +454,6 @@ export class PlatformService {
     }
 
     public async showRewardedAd(_placement: RewardPlacement): Promise<RewardResult> {
-        if (!this.adsEnabled) return { success: false, completed: false, simulated: false, reason: '广告功能暂未开放' };
-        if (this._disposed) return { success: false, completed: false, simulated: false, reason: '游戏已退出' };
         if (!this.canUseInteractiveFeatures()) return { success: false, completed: false, simulated: false, reason: '请进入游戏后再操作' };
         if (this.kind === 'h5') {
             return { success: true, completed: true, simulated: true };
@@ -532,9 +494,6 @@ export class PlatformService {
         }
 
         this._rewardedBusy = true;
-        if (kind === 'wechat') {
-            return this._showWechatRewardedAd(sdk, adUnitId).finally(() => { this._rewardedBusy = false; });
-        }
         return new Promise<RewardResult>((resolve) => {
             let settled = false;
             const finish = (result: RewardResult) => {
@@ -579,112 +538,12 @@ export class PlatformService {
         }).finally(() => { this._rewardedBusy = false; });
     }
 
-    /** 微信广告是全局单例；复用实例，每次请求只保留自己的监听和一次重试。 */
-    private _showWechatRewardedAd(sdk: any, adUnitId: string): Promise<RewardResult> {
-        return new Promise(resolve => {
-            let settled = false;
-            let ad: any = null;
-            const finish = (result: RewardResult) => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(timer);
-                this._cancelWechatReward = null;
-                try { ad?.offClose?.(onClose); } catch { /* 仍需完成错误监听清理。 */ }
-                try { ad?.offError?.(onError); } catch { /* SDK 清理失败不能阻塞玩法恢复。 */ }
-                resolve(result);
-            };
-            const fail = (error: any) => finish({ success: false, completed: false, simulated: false,
-                reason: error?.errMsg || error?.message || '微信广告暂时不可用，请稍后重试' });
-            const onClose = (result?: { isEnded?: boolean }) => {
-                const completed = result?.isEnded === true;
-                finish({ success: completed, completed, simulated: false,
-                    ...(completed ? {} : { reason: '完整观看视频后才能领取奖励' }) });
-            };
-            const onError = (error: any) => fail(error);
-            // 只限制加载和调起耗时，展示后必须等真实 onClose，不能按计时器发奖或解锁。
-            const timer = setTimeout(() => {
-                fail({ errMsg: '微信广告加载超时，请稍后重试' });
-                this._releaseWechatRewardedAd();
-            }, 15000);
-            this._cancelWechatReward = () => fail({ errMsg: '微信广告请求已取消' });
-            try {
-                if (!this._wechatRewardedAd) {
-                    this._wechatRewardedAd = sdk.createRewardedVideoAd({ adUnitId });
-                    this._wechatRewardedAdUnitId = adUnitId;
-                }
-                ad = this._wechatRewardedAd;
-                if (!ad || typeof ad.onClose !== 'function' || typeof ad.onError !== 'function' || typeof ad.show !== 'function') {
-                    fail({ errMsg: '当前环境未提供可用的微信广告实例' });
-                    this._releaseWechatRewardedAd();
-                    return;
-                }
-                ad.onClose(onClose);
-                ad.onError(onError);
-                if (settled) return;
-                // 首次 show 在点击调用栈内执行，避免失去用户手势。
-                Promise.resolve(ad.show()).catch(error => {
-                    if (settled) return;
-                    if (typeof ad.load !== 'function') throw error;
-                    return Promise.resolve(ad.load()).then(() => {
-                        if (!settled) return ad.show();
-                    });
-                }).then(() => {
-                    if (!settled) clearTimeout(timer);
-                }).catch(fail);
-            } catch (error) {
-                fail(error);
-                this._releaseWechatRewardedAd();
-            }
-        });
-    }
-
-    private _releaseWechatRewardedAd(): void {
-        this._cancelWechatReward?.();
-        const ad = this._wechatRewardedAd;
-        this._wechatRewardedAd = null;
-        this._wechatRewardedAdUnitId = '';
-        try { ad?.destroy?.(); } catch { /* 已解除业务监听，销毁失败不阻塞退出。 */ }
-    }
-
-    private _shareData(levelKey: string): { title: string; query: string } {
-        return { title: '来挑战我的找茬成绩！',
-            query: `level=${encodeURIComponent(levelKey)}&from=share&campaign=default` };
-    }
-
-    private _initWechatSharing(): void {
-        if (this.kind !== 'wechat') return;
-        const wx = this._host.wx;
-        if (!this._wechatShareListener && this._supportsApi(wx, 'onShareAppMessage')
-            && typeof wx.offShareAppMessage === 'function') {
-            const listener = () => this._shareData(this.shareLevelKey());
-            try { wx.onShareAppMessage(listener); this._wechatShareListener = listener; }
-            catch (error) { console.warn('[WeChatShare] 菜单分享初始化失败', error); }
-        }
-        if (this._wechatShareListener && this._supportsApi(wx, 'showShareMenu')) {
-            try { wx.showShareMenu({ menus: ['shareAppMessage'],
-                fail: (error: any) => console.warn('[WeChatShare] 分享菜单暂不可用', error) }); }
-            catch (error) { console.warn('[WeChatShare] 分享菜单暂不可用', error); }
-        }
-    }
-
-    public dispose(): void {
-        if (this._disposed) return;
-        this._disposed = true;
-        this._releaseWechatRewardedAd();
-        if (this._wechatShareListener) {
-            try { this._host.wx?.offShareAppMessage?.(this._wechatShareListener); }
-            catch { /* 不阻塞场景退出。 */ }
-            this._wechatShareListener = null;
-        }
-    }
-
     public share(levelKey: string): boolean {
-        if (this._disposed || !this.canUseInteractiveFeatures()) return false;
-        const { title, query } = this._shareData(levelKey);
+        if (!this.canUseInteractiveFeatures()) return false;
+        const query = `level=${levelKey}&from=share&campaign=default`;
         if (this.kind === 'wechat') {
             if (!this._supportsApi(this._host.wx, 'shareAppMessage')) return false;
-            try { this._host.wx.shareAppMessage({ title, query }); }
-            catch { return false; }
+            this._host.wx.shareAppMessage({ title: '来挑战我的找茬成绩！', query });
             return true;
         }
         if (this.kind === 'douyin') {
