@@ -169,7 +169,7 @@ export interface CollectItem {
 }
 
 export interface PlatformConfig {
-    /** 临时功能开关：关闭后不调用广告 SDK、不模拟发奖。 */
+    /** 以下功能开关默认关闭；只有明确设置 true 才开启。广告关闭后不调用 SDK、不模拟发奖。 */
     adsEnabled?: boolean;
     rankingEnabled?: boolean;
     dailySignInEnabled?: boolean;

@@ -24,6 +24,7 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('assets/scripts/services/P
 });
 (async () => {
     const service = new output.PlatformService();
+    service.configure({ desktopEnabled: true, favoriteEnabled: true });
     assert.match(await service.addDesktop(), /请求已完成/);
     assert.equal(await service.favoriteGame(), '暂未收藏游戏');
     assert.match(await service.subscribeFeed(), /登录/);
@@ -66,6 +67,7 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('assets/scripts/services/P
         service.share('city/level'); assert.equal(share.templateId, id);
     });
     pc = true;
+    service.configure({ ...config, favoriteEnabled: true });
     assert.equal(service.isPcCompanion, true);
     assert.match(await service.favoriteGame(), /直播伴侣/);
     share = null; service.share('level'); assert.equal(share, null);

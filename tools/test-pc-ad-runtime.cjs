@@ -18,7 +18,7 @@ function fixture(info = {}, scene = '', options = {}) {
             ? {SidebarService: class {}} : {PlayerInfoService: class {}},
     });
     const platform = new exports.PlatformService();
-    platform.configure({douyinRewardedAdUnitId: 'reward', douyinInterstitialAdUnitId: 'interstitial'});
+    platform.configure({ adsEnabled: true, douyinRewardedAdUnitId: 'reward', douyinInterstitialAdUnitId: 'interstitial'});
     return {platform, created: () => created, close: value => close(value), error: value => error(value)};
 }
 const tree = ts.createSourceFile('flow.ts', fs.readFileSync('assets/scripts/GameFlow.ts', 'utf8'), ts.ScriptTarget.Latest, true);

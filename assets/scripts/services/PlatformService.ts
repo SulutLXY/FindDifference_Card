@@ -21,6 +21,12 @@ type InterstitialState = {
 };
 
 const EMPTY_CONFIG: PlatformConfig = {
+    adsEnabled: false,
+    rankingEnabled: false,
+    dailySignInEnabled: false,
+    favoriteEnabled: false,
+    desktopEnabled: false,
+    rewardEntriesEnabled: false,
     cdnBaseUrl: '',
     apiBaseUrl: '',
     shareLandingUrl: '',
@@ -37,11 +43,12 @@ export class PlatformService {
     public readonly sidebar = new SidebarService(this._host);
     public readonly playerInfo = new PlayerInfoService(() => this.kind, this._host);
     private _config: PlatformConfig = EMPTY_CONFIG;
-    public get adsEnabled(): boolean { return this._config.adsEnabled !== false; }
-    public get dailySignInEnabled(): boolean { return this._config.dailySignInEnabled !== false; }
-    public get favoriteEnabled(): boolean { return this._config.favoriteEnabled !== false; }
-    public get desktopEnabled(): boolean { return this._config.desktopEnabled !== false; }
-    public get rewardEntriesEnabled(): boolean { return this._config.rewardEntriesEnabled !== false; }
+    // 旧配置可能没有这些字段；只有明确开启才开放功能，不能因字段缺失恢复已屏蔽入口。
+    public get adsEnabled(): boolean { return this._config.adsEnabled === true; }
+    public get dailySignInEnabled(): boolean { return this._config.dailySignInEnabled === true; }
+    public get favoriteEnabled(): boolean { return this._config.favoriteEnabled === true; }
+    public get desktopEnabled(): boolean { return this._config.desktopEnabled === true; }
+    public get rewardEntriesEnabled(): boolean { return this._config.rewardEntriesEnabled === true; }
     private _interstitialBusy = false;
     private _rewardedBusy = false;
     private _disposed = false;
@@ -434,7 +441,7 @@ export class PlatformService {
         return this.kind !== 'douyin' || (this.playerInfo.systemInfoKnown && !this.isHarmony);
     }
     public get supportsFeedSubscription(): boolean { return this.supportsSharing; }
-    public get supportsRanking(): boolean { return this._config.rankingEnabled !== false && this.supportsSharing; }
+    public get supportsRanking(): boolean { return this._config.rankingEnabled === true && this.supportsSharing; }
 
     private _harmonyPending: Promise<boolean> | null = null;
 
@@ -457,8 +464,14 @@ export class PlatformService {
             this._finishInterstitial?.();
         }
         this._initWechatSharing();
-        console.info('[PlatformService] 广告配置已加载', {
+        console.info('[PlatformService] 平台配置已加载', {
             platform: this.kind,
+            adsEnabled: this.adsEnabled,
+            rankingEnabled: this.supportsRanking,
+            dailySignInEnabled: this.dailySignInEnabled,
+            favoriteEnabled: this.favoriteEnabled,
+            desktopEnabled: this.desktopEnabled,
+            rewardEntriesEnabled: this.rewardEntriesEnabled,
             douyinRewardedAdUnitId: this._config.douyinRewardedAdUnitId,
             douyinInterstitialAdUnitId: this._config.douyinInterstitialAdUnitId,
             wechatRewardedAdUnitId: this._config.wechatRewardedAdUnitId,

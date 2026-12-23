@@ -55,7 +55,7 @@ vm.runInNewContext(ts.transpileModule(source, {
 });
 (async () => {
     const p = new exportsObject.PlatformService();
-    p.configure({ douyinInterstitialAdUnitId: 'native-ad', douyinRewardedAdUnitId: 'reward' });
+    p.configure({ adsEnabled: true, douyinInterstitialAdUnitId: 'native-ad', douyinRewardedAdUnitId: 'reward' });
     // First entry: auto-load only; a real frequency rejection must not strand the instance.
     rejectShow = true;
     const first = p.showInterstitial(() => true, true, true, 'return-home');

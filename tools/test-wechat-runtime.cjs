@@ -45,7 +45,7 @@ function fixture({ kind = 'wechat', configured = true, rewardOnAnyClose = false 
             : name.includes('Sidebar') ? { SidebarService: class {} } : { PlayerInfoService: class {} },
     });
     const p = new exports.PlatformService();
-    const config = { wechatRewardedAdUnitId: configured ? 'wx-reward' : '', rewardOnAnyClose };
+    const config = { adsEnabled: true, wechatRewardedAdUnitId: configured ? 'wx-reward' : '', rewardOnAnyClose };
     p.configure(config);
     return { p, wx, config, ads, menu, shares, timers,
         created: () => created, destroyed: () => destroyed, shows: () => shows, loads: () => loads,

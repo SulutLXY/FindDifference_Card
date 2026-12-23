@@ -1,12 +1,12 @@
 {
   "name": "FindDifference",
   "uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-  "version": "0.1.7.1",
+  "version": "0.1.7.2",
   "creator": {
     "version": "3.8.8"
   },
   "scripts": {
-    "test:disabled-features": "node tools/test-disabled-features.cjs",
+    "test:disabled-features": "node tools/test-disabled-features.cjs && node tools/test-feature-entry-lifecycle.cjs",
     "version:sync": "node tools/sync-app-version.cjs",
     "test:version": "node tools/test-app-version.cjs",
     "web:package": "node tools/package-web-release.cjs",
