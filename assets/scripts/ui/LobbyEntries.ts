@@ -70,6 +70,7 @@ export class LobbyEntries extends UIScreen {
         }
         const visit = (node: Node) => {
             if (node.name === 'moneyTool') {
+                if (this.flow.platform.rewardEntriesEnabled === false) { node.active = false; return; }
                 this._bind('Gameflow', () => { this._caller = node; this._gift?.openGift(node); }, node);
                 this._bind('Subscription', () => { this._caller = node; void this._openSubscription(); }, node);
                 this._bind('AddDesktop', () => { this._caller = node; this._openDesktop(); }, node);
@@ -86,7 +87,12 @@ export class LobbyEntries extends UIScreen {
         const apply = () => {
             if (this.isValid === false || root.isValid === false) return;
             const visit = (node: Node) => {
-                const allowed = node.name === 'Subscription' ? platform?.supportsFeedSubscription !== false
+                const allowed = node.name === 'moneyTool' ? platform?.rewardEntriesEnabled !== false
+                    : node.name === 'AddDesktop' ? platform?.desktopEnabled !== false
+                    : node.name === 'CollectGame' ? platform?.favoriteEnabled !== false
+                    : ['SevenDay', 'BtnDailySignIn', 'DailySignInEntry'].includes(node.name) ? platform?.dailySignInEnabled !== false
+                    : node.name === 'BtnRank' ? platform?.supportsRanking !== false
+                    : node.name === 'Subscription' ? platform?.supportsFeedSubscription !== false
                     : node.name === 'Shar' ? platform?.supportsSharing !== false
                         : node.name === 'LiveStreamingCompanion' ? !platform?.isHarmony : null;
                 if (allowed !== null) {

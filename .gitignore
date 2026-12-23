@@ -5,6 +5,7 @@ build/
 local/
 node_modules/
 config/wechat.local.json
+/tools/package-private-keys/
 
 # 共享主工程的抖音与 Web 手机端构建配置，其余 Creator 本机设置继续忽略
 profiles/

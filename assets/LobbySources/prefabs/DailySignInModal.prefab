@@ -8897,7 +8897,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -154,
+      "x": 0,
       "y": -365.514,
       "z": 0
     },
@@ -9024,7 +9024,7 @@
       "b": 14,
       "a": 255
     },
-    "_string": "普通领取",
+    "_string": "马上领取",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 32,
@@ -9097,7 +9097,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 282,
+      "width": 600,
       "height": 110
     },
     "_anchorPoint": {
@@ -9134,7 +9134,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "3d39d463-d54b-4fa4-b27f-c772e828f8aa@f9941",
+      "__uuid__": "f2f7ab03-6861-4f0f-a2b6-9a44c9842dd7@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -9270,7 +9270,7 @@
         "__id__": 372
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 378
@@ -10164,7 +10164,7 @@
         "__id__": 414
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 420

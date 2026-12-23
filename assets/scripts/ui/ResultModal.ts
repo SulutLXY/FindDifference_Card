@@ -127,7 +127,8 @@ export class ResultModal extends UIScreen {
         const entries = host?.getComponent(LobbyEntries) ?? host?.addComponent(LobbyEntries);
         entries?.bindRewardEntries(this.node);
         const moneyTool = this.findChildDeep(this.node, 'moneyTool');
-        if (moneyTool) moneyTool.active = true;
+        // 只允许平台开关隐藏入口，保留预制体和 LobbyEntries 已确定的隐藏状态。
+        if (moneyTool && this.flow.platform.rewardEntriesEnabled === false) moneyTool.active = false;
         this._refreshResultDetails(payload);
 
         // 金星按评级激活：Summary 下 icon_starL-00X 灰星底常显，盖住它的 icon_starW 金星按星级点亮，失败全灭
@@ -139,7 +140,7 @@ export class ResultModal extends UIScreen {
 
         const revive = this.resolveNode(this.btnRevive, 'BtnRevive');
         if (revive) {
-            revive.active = !payload.win && payload.canRevive;
+            revive.active = this.flow.platform.adsEnabled !== false && !payload.win && payload.canRevive;
         }
 
         const share = this.resolveNode(this.btnShare, 'BtnShare');

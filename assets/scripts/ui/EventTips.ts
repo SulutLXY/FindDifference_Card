@@ -26,6 +26,7 @@ export class EventTips extends UIScreen {
     }
 
     public present(city: CityConfig, levelIndex: number): Promise<boolean> {
+        if (this.flow.platform.adsEnabled === false) return Promise.resolve(false);
         if (this._resolve) return Promise.resolve(false);
         this._city = city;
         this._levelIndex = levelIndex;

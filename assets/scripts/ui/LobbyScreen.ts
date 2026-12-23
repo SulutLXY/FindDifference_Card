@@ -61,8 +61,10 @@ export class LobbyScreen extends UIScreen {
     private _heroPlaceholder: SpriteFrame | null = null;
     private _heroPlaceholders: Array<{ sprite: Sprite; frame: SpriteFrame | null; enabled: boolean }> = [];
     private _heroReleaseTimer: ReturnType<typeof setTimeout> | null = null;
+    private readonly _rankEntryActive = new WeakMap<Node, boolean>();
 
     protected onLoad(): void {
+        this._applyRankVisibility();
         void EnergyDisplay.attach(this.node);
         const hero = this.node.getChildByName('bg_showIcon');
         this._heroAnimation = hero?.getComponent(Animation) ?? null;
@@ -103,8 +105,7 @@ export class LobbyScreen extends UIScreen {
         void this._attachDailyEntry();
         this._refreshLevelSelectEntry();
         this._refreshDailyEntry();
-        const rankButton = this.resolveNode(this.btnRank, 'BtnRank');
-        if (rankButton) rankButton.active = this.flow.platform.supportsRanking !== false && !this.flow.platform.isHarmony;
+        this._applyRankVisibility();
         void this._refreshRankVisibility();
         this.setLabel(this.footerEnv, 'FooterEnv', `当前环境：${this.flow.platform.kind.toUpperCase()}  |  版本号：${APP_VERSION}`);
         // 只显示开始挑战实际进入的关卡名。
@@ -123,6 +124,10 @@ export class LobbyScreen extends UIScreen {
 
     private _refreshDailyEntry(): void {
         const entry = this._findDailyEntry();
+        if (this.flow.platform.dailySignInEnabled === false) {
+            if (entry) entry.active = false;
+            return;
+        }
         const dot = entry?.getChildByName('Available');
         if (dot) dot.active = this.flow.dailySignInAvailable;
         this.flow.promptDailySignIn();
@@ -138,6 +143,7 @@ export class LobbyScreen extends UIScreen {
     private _attachDailyEntry(): void {
         const entry = this._findDailyEntry();
         if (!entry) return;
+        if (this.flow.platform.dailySignInEnabled === false) { entry.active = false; return; }
         entry.off(Node.EventType.TOUCH_END, undefined, this);
         entry.on(Node.EventType.TOUCH_END, this.buttonTouchHandler(entry, () => { void this.flow.openDailySignIn(); }), this);
         this._refreshDailyEntry();
@@ -299,10 +305,18 @@ export class LobbyScreen extends UIScreen {
         }
     }
 
-    private async _refreshRankVisibility(): Promise<void> {
-        const harmony = await this.flow.platform.detectHarmony();
-        if (!this.isValid) return;
+    /** 平台只限制可见性，不能把预制体里关闭的入口重新打开。 */
+    private _applyRankVisibility(): void {
         const button = this.resolveNode(this.btnRank, 'BtnRank');
-        if (button) button.active = !harmony && this.flow.platform.supportsRanking !== false;
+        if (!button) return;
+        if (!this._rankEntryActive.has(button)) this._rankEntryActive.set(button, button.active);
+        button.active = this._rankEntryActive.get(button)! && this.flow.platform.supportsRanking !== false
+            && !this.flow.platform.isHarmony;
+    }
+
+    private async _refreshRankVisibility(): Promise<void> {
+        await this.flow.platform.detectHarmony();
+        if (!this.isValid) return;
+        this._applyRankVisibility();
     }
 }

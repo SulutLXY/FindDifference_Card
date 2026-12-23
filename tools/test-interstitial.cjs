@@ -12,7 +12,7 @@ vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleK
     require:n=>n==='cc/env'?{BYTEDANCE:true,WECHAT:false}:n.includes('Sidebar')?{SidebarService:class{}}:{PlayerInfoService:class{}},
 });
 (async()=>{
-    const p=new output.PlatformService();p.configure({douyinInterstitialAdUnitId:'14eaqmfhd0gg22d184'});
+    const p=new output.PlatformService();p.configure({ adsEnabled: true, douyinInterstitialAdUnitId:'14eaqmfhd0gg22d184'});
     const tick=()=>new Promise(resolve=>setImmediate(resolve));
     let resolved=false;const first=p.showInterstitial(()=>true,true).then(()=>resolved=true);
     await tick();assert.equal(shown,1,'generic entry displays after load');assert.equal(resolved,false,'wait for native close');
@@ -32,7 +32,7 @@ vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleK
     p.recoverInterstitialOnTouch();await missingClose;
     assert.equal(p.interstitialBusy,false,'Engine button touch recovers a missing native close callback');
     host.tt.createRewardedVideoAd=()=>({onClose(f){this.close=f;},onError(){},offClose(){},offError(){},show(){this.close({isEnded:true});return Promise.resolve();}});
-    p.configure({douyinInterstitialAdUnitId:'14eaqmfhd0gg22d184',douyinRewardedAdUnitId:'reward'});
+    p.configure({ adsEnabled: true, douyinInterstitialAdUnitId:'14eaqmfhd0gg22d184',douyinRewardedAdUnitId:'reward'});
     assert.equal((await p.showRewardedAd('revive')).completed,true,'Revive can show a real rewarded ad after recovery');
     now+=60000;
     const next=p.showInterstitial(()=>true);await tick();staleClose();

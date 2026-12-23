@@ -14,7 +14,7 @@ function platform(env, host) {
             ? { SidebarService: class {} } : { PlayerInfoService: class {} },
     });
     const p = new exports.PlatformService();
-    p.configure({ douyinRewardedAdUnitId: 'douyin', wechatRewardedAdUnitId: 'wechat', douyinInterstitialAdUnitId: 'interstitial' });
+    p.configure({ adsEnabled: true, douyinRewardedAdUnitId: 'douyin', wechatRewardedAdUnitId: 'wechat', douyinInterstitialAdUnitId: 'interstitial' });
     return p;
 }
 const flowSource = fs.readFileSync('assets/scripts/GameFlow.ts', 'utf8');

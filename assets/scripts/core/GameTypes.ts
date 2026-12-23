@@ -169,6 +169,13 @@ export interface CollectItem {
 }
 
 export interface PlatformConfig {
+    /** 以下功能开关默认关闭；只有明确设置 true 才开启。广告关闭后不调用 SDK、不模拟发奖。 */
+    adsEnabled?: boolean;
+    rankingEnabled?: boolean;
+    dailySignInEnabled?: boolean;
+    favoriteEnabled?: boolean;
+    desktopEnabled?: boolean;
+    rewardEntriesEnabled?: boolean;
     playStats?: import('./PlayStats').PlayStatsConfig;
     feed?: import('./Feed').FeedConfig;
     cdnBaseUrl: string;

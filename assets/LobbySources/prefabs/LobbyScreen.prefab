@@ -857,7 +857,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 511,
-      "height": 222.185594
+      "height": 279
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -893,12 +893,12 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "9ea9e714-f1c9-48ba-bf87-08ec752290f9@f9941",
+      "__uuid__": "5d4732b2-7453-415d-a79b-617785a4731f@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 0,
+    "_sizeMode": 1,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -4765,7 +4765,7 @@
         "__id__": 205
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 211
@@ -5252,7 +5252,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 95,
+      "x": 0,
       "y": -545.662,
       "z": 0
     },
@@ -6046,7 +6046,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -311,
-      "y": 480,
+      "y": 330,
       "z": 0
     },
     "_lrot": {
@@ -6424,7 +6424,7 @@
         "__id__": 276
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 282
@@ -6846,7 +6846,7 @@
         "__id__": 294
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 300
@@ -7268,7 +7268,7 @@
         "__id__": 312
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 318
@@ -8080,7 +8080,7 @@
         "__id__": 344
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 350
@@ -8880,7 +8880,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 750.0000000000001,
+      "width": 750,
       "height": 1334
     },
     "_anchorPoint": {
@@ -8921,6 +8921,9 @@
     "btnCollect": {
       "__id__": 218
     },
+    "btnCat": {
+      "__id__": 366
+    },
     "btnDailySignIn": {
       "__id__": 251
     },
@@ -8930,10 +8933,7 @@
     "footerEnv": {
       "__id__": 139
     },
-    "_id": "",
-    "btnCat": {
-      "__id__": 366
-    }
+    "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",

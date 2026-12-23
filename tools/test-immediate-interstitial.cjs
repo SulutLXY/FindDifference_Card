@@ -27,7 +27,7 @@ const names = ['_prioritizeAssetDownloads','showSettings', '_showNativeRank', 'f
 const body = ast.statements.find(ts.isClassDeclaration).members.filter(m => names.includes(m.name?.getText(ast))).map(m => m.getText(ast)).join('\n');
 const Flow = vm.runInNewContext(compile(`class Flow {${body}}; Flow;`), { console, sidebarDay:()=> '2026-11-19' });
 (async () => {
-    const p = new exports_.PlatformService(); p.configure({ douyinInterstitialAdUnitId: 'ad' });
+    const p = new exports_.PlatformService(); p.configure({ adsEnabled: true, dailySignInEnabled: true, douyinInterstitialAdUnitId: 'ad' });
     p.canShowInterstitial = () => false; p._lastInterstitialAttempt = now;
     p.preloadInterstitial(); p.preloadInterstitial();
     assert.equal(creates, 1); assert.equal(loads, 0); assert.equal(shown, 0); assert.equal(p.interstitialBusy, false);
