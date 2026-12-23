@@ -25,7 +25,8 @@ export class SettingsModal extends UIScreen {
         const entries = host?.getComponent(LobbyEntries) ?? host?.addComponent(LobbyEntries);
         entries?.bindRewardEntries(this.node);
         const moneyTool = this.findChildDeep(this.node, 'moneyTool');
-        if (moneyTool) moneyTool.active = this.flow.platform.rewardEntriesEnabled !== false;
+        // 只允许平台开关隐藏入口，保留预制体和 LobbyEntries 已确定的隐藏状态。
+        if (moneyTool && this.flow.platform.rewardEntriesEnabled === false) moneyTool.active = false;
         this.open();
         this.node.setSiblingIndex(this.node.parent!.children.length - 1);
         for (const [name, active] of [['show', !inGame], ['BtnClose', true], ['BtnHome', inGame], ['BtnPrimary', inGame]] as const) {

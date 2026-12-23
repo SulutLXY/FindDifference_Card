@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const ts = require(process.env.TYPESCRIPT_PATH || 'D:/CocosCreator/v3.8.8/resources/resources/3d/engine/node_modules/typescript');
 class Node {
-    constructor(name, children = []) { this.name = name; this.children = children; this.handlers = []; this.isValid = true; this.activeInHierarchy = true; }
+    constructor(name, children = []) { this.name = name; this.children = children; this.handlers = []; this.isValid = true; this.activeInHierarchy = true; this.active = true; }
     getChildByName(name) { return this.children.find(n => n.name === name); }
     on(type, callback) { this.handlers.push(callback); }
     off(type, callback) { this.handlers = this.handlers.filter(handler => handler !== callback); }
@@ -66,6 +66,16 @@ buttons.forEach(button => { button.handlers = []; });
 settings.present(true);
 for (const button of buttons) { assert.equal(button.handlers.length, 1, 'Presentation repairs removed listeners'); button.handlers[0](); }
 assert.equal(gifts, 9); assert.equal(subscriptions, 9); assert.equal(desktops, 9);
+// A prefab-hidden group must stay hidden even with an older config lacking the flag.
+for (const enabled of [undefined, true]) {
+    entries.flow.platform.rewardEntriesEnabled = enabled;
+    tool.active = false;
+    entries._compatibilityActive.delete(tool); // Model a freshly instantiated hidden prefab.
+    for (const inGame of [true, false, true]) {
+        settings.present(inGame);
+        assert.equal(tool.active, false, 'Settings must preserve authored hidden state');
+    }
+}
 // Current release: repeated settings presentation must keep the group hidden and unbound.
 entries.flow.platform.rewardEntriesEnabled = false;
 buttons.forEach(button => { button.handlers = []; });
@@ -73,6 +83,22 @@ for (const inGame of [true, false, true]) {
     settings.present(inGame);
     assert.equal(tool.active, false, 'Hidden entry group must not be restored by present()');
     for (const button of buttons) assert.equal(button.handlers.length, 0);
+}
+// Exercise the actual result present() for both outcomes, without a host entry component.
+const resultTree = ts.createSourceFile('ResultModal.ts', fs.readFileSync('assets/scripts/ui/ResultModal.ts', 'utf8'), ts.ScriptTarget.Latest, true);
+const resultPresent = resultTree.statements.find(ts.isClassDeclaration).members.find(m => m.name?.getText(resultTree) === 'present').getText(resultTree);
+const Result = vm.runInNewContext(ts.transpileModule(`class Result extends UIScreen { ${resultPresent} }; Result;`, {
+    compilerOptions: { target: ts.ScriptTarget.ES2018 },
+}).outputText, { UIScreen });
+for (const enabled of [undefined, true, false]) {
+    const result = new Result(), resultTool = new Node('moneyTool'); resultTool.active = false;
+    result.node = new Node('Result', [resultTool]);
+    result.flow = { node: { parent: null }, platform: { rewardEntriesEnabled: enabled } };
+    result._stopRevivePulse = result._refreshResultDetails = result._refreshShareVisibility = () => {};
+    for (const win of [true, false, true]) {
+        result.present({ win, stars: 0 });
+        assert.equal(resultTool.active, false, 'Result must preserve authored hidden state');
+    }
 }
 const prefab = JSON.parse(fs.readFileSync('assets/PleyGame/prefabs/GameplaySupport.prefab', 'utf8'));
 const settingsNode = prefab.find(n => n.__type__ === 'cc.Node' && n._name === 'Settings');
@@ -90,4 +116,4 @@ const texts = actualButtons.map(node => {
     return label._components.map(ref => prefab[ref.__id__]).find(c => c.__type__ === 'cc.Label')._string;
 });
 assert.deepEqual(texts, ['入口有奖', '添加桌面', '订阅']);
-console.log('PASS: enabled-mode bindings remain reusable; disabled-mode settings groups stay hidden and unbound on repeated presentation; authored group hidden, order/text retained.');
+console.log('PASS: settings/results preserve prefab-hidden groups with missing/enabled/disabled flags; repeated presentation stays hidden; enabled bindings reusable; order/text retained.');

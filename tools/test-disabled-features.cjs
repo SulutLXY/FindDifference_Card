@@ -101,6 +101,32 @@ async function main() {
     await daily._claim(true); // Must return before inspecting or granting any reward.
     daily.flow.platform.dailySignInEnabled = false; await daily._claim(false);
 
+    // Opening the lobby and late OS detection must respect the prefab, even with old config.
+    const Lobby = methods('assets/scripts/ui/LobbyScreen.ts', ['onOpen', '_applyRankVisibility', '_refreshRankVisibility'], { APP_VERSION: 'test' });
+    for (const authored of [false, true]) for (const supported of [undefined, true, false]) {
+        let completeDetection;
+        const detection = new Promise(resolve => { completeDetection = resolve; });
+        const button = { active: authored }, lobbyScreen = new Lobby();
+        lobbyScreen._rankEntryActive = new WeakMap(); lobbyScreen.isValid = true;
+        lobbyScreen.flow = { node: { parent: null }, platform: {
+            supportsRanking: supported, isHarmony: false, kind: 'wechat', detectHarmony: () => detection,
+        } };
+        lobbyScreen.resolveNode = () => button;
+        for (const method of ['_cancelHeroRelease', '_attachDailyEntry', '_refreshLevelSelectEntry',
+            '_refreshDailyEntry', 'setLabel', '_refreshContinueLabel', '_showHero']) lobbyScreen[method] = () => {};
+        for (let visit = 0; visit < 3; visit++) {
+            lobbyScreen.onOpen();
+            assert.equal(button.active, authored && supported !== false, 'Lobby preserves authored rank visibility');
+        }
+        completeDetection(false); await detection; await new Promise(setImmediate);
+        assert.equal(button.active, authored && supported !== false, 'Late detection must preserve hidden rank');
+        lobbyScreen.flow.platform.isHarmony = true;
+        await lobbyScreen._refreshRankVisibility(); assert.equal(button.active, false);
+        lobbyScreen.flow.platform.isHarmony = false;
+        await lobbyScreen._refreshRankVisibility();
+        assert.equal(button.active, authored && supported !== false, 'Platform visibility cannot override prefab');
+    }
+
     const Entries = methods('assets/scripts/ui/LobbyEntries.ts', ['_refreshPlatformEntries']);
     const makeNode = (name, children = []) => {
         const node = { name, children, active: true, isValid: true };
